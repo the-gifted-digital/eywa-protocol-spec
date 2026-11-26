@@ -100,10 +100,10 @@ flowchart LR
 - **ตาราง:** แถว locale ใน `seo_website_page_master` · CHECK `chk_page_master_translation_status` · `v_translation_freshness`
 - **ต่อกับ:** hreflang · Person Authority (`@id` ต่อภาษา) · Ayrel (og card ต่อภาษา)
 
-### 🖼️ Ayrel — ภาพ AI · og card · ทะเบียนสื่อ · 🟡 Pilot (ยังไม่ merge เข้า main)
+### 🖼️ Ayrel — ภาพ AI · og card · ทะเบียนสื่อ · 🟢 Official (นำร่อง vth; merge เข้า main 2026-11-27)
 - **ทำอะไร:** ภาพเดียวใช้ได้ทุกช่อง · og card 1 หน้า × 1 ภาษา × 1 ภาพ · ทะเบียนภาพ/วิดีโอกลางพร้อม alt ต่อภาษา · ภาพบุคคลที่ต้องมี consent อยู่ใน bucket ส่วนตัว เสิร์ฟผ่าน media gate + daily takedown sweep · `ayrel:doctor` ตรวจความพร้อมก่อนใช้
-- **มาจาก:** eywa-deezy (+ vth-biodent) · **สถานะ:** DR-084, DR-085 (+DR-086 citation_tier trigger) และ Ayrel SOP v1.7 อยู่บน branch `origin/ccr-1d8144ea-ma9odj` · migrations บน branch ระบุว่า applied แล้ว แต่ `main` ยังไม่มี → **ต้อง merge ก่อนแบรนด์ที่สามใช้**
-- **เอกสาร (บน branch):** Ayrel SOP · `templates/folder-skeleton/design/ayrel.json` · `migrations/2026-11-20b…d` · BROADCAST 2026-11-21
+- **มาจาก:** eywa-deezy (+ vth-biodent) · **สถานะ:** DR-084, DR-085 (+DR-086 citation_tier trigger) และ Ayrel SOP v1.7 อยู่บน `main` แล้ว (merge 2026-11-27) · migrations applied 2026-11-20 · แบรนด์อื่นเริ่มจาก SOP Part 0 (`ayrel:doctor`)
+- **เอกสาร:** `Ayrel_Image_System_SOP_v1_0.md` · `templates/folder-skeleton/design/ayrel.json` · `migrations/2026-11-20b…d` · BROADCAST 2026-11-21
 - **โค้ดอ้างอิง:** `brands/eywa-deezy/web/scripts/ayrel/` · `web/worker/media-gate.ts` · `.github/workflows/media-sweep.yml`
 - **ต่อกับ:** Design System (imagery) · Lì'fya · Media/R2 (DR-035/038/040)
 
@@ -178,7 +178,7 @@ flowchart LR
 
 | # | ของ | ทำอะไร | อยู่ที่ (`repos/brands/…`) | ทำไมควรขึ้นบ้าน |
 |---|---|---|---|---|
-| K-01 | **Ayrel ทั้งชุด** | ดู §2 | `eywa-deezy/web/scripts/ayrel/`, branch `ccr-1d8144ea-ma9odj` | มี DR + SOP พร้อม แค่ยังไม่ merge |
+| K-01 | **Ayrel ทั้งชุด** | ดู §2 | `eywa-deezy/web/scripts/ayrel/` | ✅ DR + SOP อยู่บน main แล้ว (2026-11-27) · ตัว builder ยังอยู่ใน repo แบรนด์ — ยกเป็น script กลางเมื่อแบรนด์ที่สามใช้ |
 | K-02 | **Tsaheylu client tag** | GTM tag ES5 ส่ง `sendBeacon` ไป `tsa_bond` ไม่ redirect ไม่มี PII | `eywa-vitalsleep-wellness/tools/tsa/client.js` (+test) | ทุกแบรนด์ที่ติด Tsaheylu ต้องใช้ ตอนนี้ไม่มีชุดกลาง |
 | K-03 | **Call matcher (Clarity/3CX → bond → GA4)** | จับคู่สายเข้ากับการแตะบนเว็บ | `eywa-vitalsleep-wellness/tools/clarity/match-calls.js` · `eywa-vth-biodent/web/worker/match-calls.ts` · `eywa-connect-app/scripts/threecx-relay.mjs` | มีสองสำเนากฎเดียวกัน ต้องเลือกตัว canonical · ขัดกับ MSW-DR-011 (mousai ไม่ track สาย) — ต้องเป็น opt-in |
 | K-04 | **GTM container generator** | สร้าง GTM import JSON + self-check ทุก `{{ref}}` | `eywa-vitalsleep-wellness/tools/gen-gtm-container.py` | กันบั๊ก event name หายเงียบ |
@@ -215,7 +215,7 @@ flowchart LR
 | **Phase A** | BGP | DNAi (เมื่อสร้างเสร็จ) |
 | **Phase B (ผังไซต์)** | Page System · Sitemap viability · Entity Graph (Reuse-First!) · Keyword Assignment · Sensitive Topic · Vocabulary governance | Local SEO · multi-center |
 | **Phase D–E (โครงหน้า + หลักฐาน)** | Content templates · Citation Pool + tiers · Entity Identity | Clinical layer (แบรนด์การแพทย์) · Person Authority |
-| **Phase F (เขียน + publish)** | Pamrel + writer brief · Gate suites · Heading & DOM · Schema generation | Ayrel (หลัง merge) · Lì'fya (เมื่อเปิดภาษาที่สอง) |
+| **Phase F (เขียน + publish)** | Pamrel + writer brief · Gate suites · Heading & DOM · Schema generation | Ayrel · Lì'fya (เมื่อเปิดภาษาที่สอง) |
 | **Deploy / live** | AI crawler policy · Web performance method · Page change history caller · Tsaheylu (ถ้ามี CTA) | — |
 | **ต่อเนื่อง** | KG quality views · Authority Scoring · Data-quality KPIs | — |
 
@@ -223,7 +223,7 @@ flowchart LR
 
 ## §6 เรื่องค้างของทะเบียน
 
-1. **Ayrel + DR-084..086 อยู่นอก `main`** — merge branch `origin/ccr-1d8144ea-ma9odj` (ต้อง operator อนุมัติ) แล้วเปลี่ยนการ์ดเป็น 🟢
+1. ~~**Ayrel + DR-084..086 อยู่นอก `main`**~~ — ✅ merge แล้ว 2026-11-27 (DR v1.54, Schema v1.33)
 2. **Kameie ไม่มี DR** — ล็อก contract `console_api` + กฎ no-PII
 3. **คำว่า "Tier" มีอย่างน้อย 5 ความหมาย** (authority tier §3.3 · schema tiers · CPT tiers · citation tiers · sensitive tier matrix + `content_topic_tier`) — ต้องตั้งชื่อแยกให้ชัด
 4. **ชื่อไฟล์ ≠ เวอร์ชัน:** `EYWA_PROTOCOL_v3_33.md` คือ v3.44 · `Schema_Overview_EYWA_v1_23.md` คือ v1.30 · `Keyword_Assignment_SOP_v1_0.md` header เขียน v1.1 แต่ changelog ถึง v2.1 · Schema บอก 11 groups แต่ Bible §5.2 บอก 9

@@ -51,18 +51,18 @@
 - **ได้อะไร:** ทุกแบรนด์แปลแบบเดียวกัน ตรวจได้ด้วยเกตเดียวกัน และรู้ว่าหน้าแปลไหนตามต้นฉบับไม่ทัน
 - **แบรนด์ต้องทำ:** แปลผ่าน `/lifya` เท่านั้น · สร้าง `multilingual/glossary.md` (vth เป็นตัวอย่าง) · ต่อ `scripts/i18n-gates/` เข้า CI
 
-### TV-032 · 2026-11-21 · 🆕 Ayrel — og card · ทะเบียนสื่อ · ภาพที่ต้องมี consent ⚠️ ยังไม่อยู่บน `main`
-- **จาก:** eywa-deezy · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-084, DR-085 + Ayrel SOP v1.7 + BROADCAST 2026-11-21 — **ทั้งหมดอยู่บน branch `origin/ccr-1d8144ea-ma9odj`**
+### TV-032 · 2026-11-21 · 🆕 Ayrel — og card · ทะเบียนสื่อ · ภาพที่ต้องมี consent
+- **จาก:** eywa-deezy · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-084, DR-085 + Ayrel SOP v1.7 + BROADCAST 2026-11-21 (merge เข้า `main` 2026-11-27)
 - **ทำไม:** แต่ละหน้าต้องการภาพหลายขนาดหลายภาษา และภาพบุคคลต้องถอดได้เมื่อ consent หมด
 - **เปลี่ยนอะไร:** ภาพเดียวใช้ได้ทุกช่อง · og card 1 หน้า × 1 ภาษา × 1 ภาพ · ทะเบียนสื่อกลางพร้อม alt ต่อภาษา · ภาพบุคคลเสิร์ฟผ่าน media gate + takedown sweep รายวัน · `ayrel:doctor` ตรวจความพร้อม
 - **ได้อะไร:** ไม่ต้องทำภาพซ้ำต่อหน้า/ภาษา · ลดความเสี่ยง PDPA เรื่องภาพบุคคล
-- **แบรนด์ต้องทำ:** **ยังไม่ต้อง** — รอ operator merge branch เข้า `main` ก่อน (เลข DR-084..086 ถูกจองแล้ว ห้ามใช้ซ้ำ)
+- **แบรนด์ต้องทำ:** อ่าน `BROADCAST-2026-11-21-ayrel-og-cards-and-media-registry.md` · เริ่ม Ayrel SOP Part 0 (`ayrel:doctor`) เมื่อพร้อมทำภาพ · คอลัมน์ og ว่างได้ ไม่บังคับย้อนหลัง
 
-### TV-031 · 2026-11-20 · 🔧 `citation_tier` บังคับตาม `citation_type` ด้วย trigger ⚠️ ยังไม่อยู่บน `main`
-- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-086 (branch เดียวกับ TV-032) · `migrations/2026-11-20d_citation_tier_by_type.sql`
+### TV-031 · 2026-11-20 · 🔧 `citation_tier` บังคับตาม `citation_type` ด้วย trigger
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-086 · `BROADCAST-2026-11-21-citation-tier-enforced-on-write.md` · `migrations/2026-11-20d_citation_tier_by_type.sql`
 - **ทำไม:** tier ผิดเคยถูกจับได้แค่ใน CI — ข้อมูลผิดเข้าตารางได้ก่อน
 - **เปลี่ยนอะไร:** trigger ตั้ง tier ตอนเขียนแถว
-- **แบรนด์ต้องทำ:** ไม่ต้องทำ (บังคับที่ DB กลาง · migration บน branch ระบุว่า applied แล้ว)
+- **แบรนด์ต้องทำ:** ไม่ต้องทำ (บังคับที่ DB กลาง · applied 2026-11-20) — แต่ถ้าแบรนด์เขียน `seo_citations` ด้วยสเกลอื่น insert จะ fail: ใช้ `citation_type` ตาม §23.1
 
 ### TV-030 · 2026-11-17 · ⚖️ แถวภาษาอื่นใน page_master ใช้ข้อตกลงเดียวกันทุกแบรนด์
 - **จาก:** vth-biodent · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** `BROADCAST-2026-11-17-multilingual-rows.md` · `migrations/2026-11-17_translation_status_vocab.sql`

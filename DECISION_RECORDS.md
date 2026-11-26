@@ -2,8 +2,8 @@
 
 > **Append-only architectural decision log.** Each record explains WHY a decision was made — not just WHAT.
 
-**Document Version:** 1.51  
-**Last Updated:** 2026-11-26 — DR-087 accepted (Lì'fya translation system: one page_master row per page per language, transcreation, two-layer review, per-brand glossary, gates; replaces DR-009 Tier 2 for pages; SOP `Lifya_Translation_SOP_v1_0.md`). Previous: 2026-10-31 — DR-083 accepted in principle (Person Authority Layer: canonical Person @id on the doctor's entity home + per-brand profile nodes linked by sameAs; reviewer scope as a gate; sameAs registry; referral pathways for cross-brand links; schema P1a/P1b pending operator apply). Previous: 2026-10-24 — DR-082 accepted (site-wide quick-win triage W38–W39 on 4 brands: unbound Live pages get a target from GSC → registry → DataForSEO or a written reason; owner of a contested intent = the page Google already ranks for it; merges are recorded in page_master with a fixed convention; hold/override rules for pages edited in the last 14 days; schema type follows page subject, not cluster) · previously DR-081 accepted (knowledge-graph quality round 3 W3.4a–c: keyword→entity and page→entity links repaired and reviewed, `primary_entity_name` on the keyword table is now a trigger-maintained copy of the graph name, brand-repo same-round checklist extended, `ANALYZE` ops note) · previously DR-080 accepted (knowledge-graph quality round 2: `entity_type` decision rule + 12 retypes, daily pg_cron refresh of the quality MVs, page priority score `v_page_priority`, near-duplicate MV + orphan view; merge/retype checklist now includes brand-repo regeneration) · previously DR-079 accepted (knowledge-graph data-quality round W3.0–W3.3: codes stay in DR-050 stores, MeSH for procedure/device, dedupe, edge verification; migration headers say DR-078 = renumbered) · previously DR-078 accepted (page change history: live-crawl SEO change log, GitHub Actions, central code + brand-owned caller; renumbered after merge) · previously 2026-10-22 — DR-077 accepted (citation tier criteria: in vitro T6, cohort_study T5, `other` = unclassified, SR-guideline by conduct, unmapped study types) · DR-076 accepted (data-quality round 1: "one intent = one URL" enforced on semantic keywords by trigger · keyword conversion view is organic-only and keyword-level · `keyword_use_as` reconciled and released on delete) — applied to production 2026-10-21/22; amends brand DR `DR-EYWA-TSA-003` guidance
+**Document Version:** 1.54  
+**Last Updated:** 2026-11-27 — merged the Ayrel branch (DR-084..086, DR v1.52–1.53) with main (DR-087, v1.51); no decision changed. Previous (main): 2026-11-26 — DR-087 accepted (Lì'fya translation system: one page_master row per page per language, transcreation, two-layer review, per-brand glossary, gates; replaces DR-009 Tier 2 for pages; SOP `Lifya_Translation_SOP_v1_0.md`). Previous: 2026-10-31 — DR-083 accepted in principle (Person Authority Layer: canonical Person @id on the doctor's entity home + per-brand profile nodes linked by sameAs; reviewer scope as a gate; sameAs registry; referral pathways for cross-brand links; schema P1a/P1b pending operator apply). Previous: 2026-10-24 — DR-082 accepted (site-wide quick-win triage W38–W39 on 4 brands: unbound Live pages get a target from GSC → registry → DataForSEO or a written reason; owner of a contested intent = the page Google already ranks for it; merges are recorded in page_master with a fixed convention; hold/override rules for pages edited in the last 14 days; schema type follows page subject, not cluster) · previously DR-081 accepted (knowledge-graph quality round 3 W3.4a–c: keyword→entity and page→entity links repaired and reviewed, `primary_entity_name` on the keyword table is now a trigger-maintained copy of the graph name, brand-repo same-round checklist extended, `ANALYZE` ops note) · previously DR-080 accepted (knowledge-graph quality round 2: `entity_type` decision rule + 12 retypes, daily pg_cron refresh of the quality MVs, page priority score `v_page_priority`, near-duplicate MV + orphan view; merge/retype checklist now includes brand-repo regeneration) · previously DR-079 accepted (knowledge-graph data-quality round W3.0–W3.3: codes stay in DR-050 stores, MeSH for procedure/device, dedupe, edge verification; migration headers say DR-078 = renumbered) · previously DR-078 accepted (page change history: live-crawl SEO change log, GitHub Actions, central code + brand-owned caller; renumbered after merge) · previously 2026-10-22 — DR-077 accepted (citation tier criteria: in vitro T6, cohort_study T5, `other` = unclassified, SR-guideline by conduct, unmapped study types) · DR-076 accepted (data-quality round 1: "one intent = one URL" enforced on semantic keywords by trigger · keyword conversion view is organic-only and keyword-level · `keyword_use_as` reconciled and released on delete) — applied to production 2026-10-21/22; amends brand DR `DR-EYWA-TSA-003` guidance Previous (Ayrel branch): 2026-11-20 — DR-086 accepted and applied (**citation tier enforced on write**: a trigger on `seo_citations` fills or derives `citation_tier` from `citation_type` and refuses a mismatch, so a brand writing the shared pool with another evidence scale fails at its own insert instead of breaking other brands' deploys through gate G5; myobrace-center 20 rows + 1 vth row normalised). Previous: 2026-11-20 — DR-085 accepted in principle (**Ayrel media registry**: one register for every image/video, alt per locale, reuse across pages, person media taken down the day before consent ends, warnings 15/7/3, L3 gated Worker + L2 private quarantine 90 days, five anti-backflow layers; migration tested 53/53 and applied 2026-11-20). Previous: 2026-11-20 — DR-084 accepted and applied (**Ayrel** og card: one designed 1200x630 og:image per page per language, built from the page's own photo; `og_display` defaults to the entity name, `og_tagline` to the page title; per-template hero slot spec in each brand repo decides crops; 5 nullable columns + view on page_master applied 2026-11-20; pilot vth-biodent). Previous: 2026-10-31 — DR-083 accepted in principle (Person Authority Layer: canonical Person @id on the doctor's entity home + per-brand profile nodes linked by sameAs; reviewer scope as a gate; sameAs registry; referral pathways for cross-brand links; schema P1a/P1b pending operator apply). Previous: 2026-10-24 — DR-082 accepted (site-wide quick-win triage W38–W39 on 4 brands: unbound Live pages get a target from GSC → registry → DataForSEO or a written reason; owner of a contested intent = the page Google already ranks for it; merges are recorded in page_master with a fixed convention; hold/override rules for pages edited in the last 14 days; schema type follows page subject, not cluster) · previously DR-081 accepted (knowledge-graph quality round 3 W3.4a–c: keyword→entity and page→entity links repaired and reviewed, `primary_entity_name` on the keyword table is now a trigger-maintained copy of the graph name, brand-repo same-round checklist extended, `ANALYZE` ops note) · previously DR-080 accepted (knowledge-graph quality round 2: `entity_type` decision rule + 12 retypes, daily pg_cron refresh of the quality MVs, page priority score `v_page_priority`, near-duplicate MV + orphan view; merge/retype checklist now includes brand-repo regeneration) · previously DR-079 accepted (knowledge-graph data-quality round W3.0–W3.3: codes stay in DR-050 stores, MeSH for procedure/device, dedupe, edge verification; migration headers say DR-078 = renumbered) · previously DR-078 accepted (page change history: live-crawl SEO change log, GitHub Actions, central code + brand-owned caller; renumbered after merge) · previously 2026-10-22 — DR-077 accepted (citation tier criteria: in vitro T6, cohort_study T5, `other` = unclassified, SR-guideline by conduct, unmapped study types) · DR-076 accepted (data-quality round 1: "one intent = one URL" enforced on semantic keywords by trigger · keyword conversion view is organic-only and keyword-level · `keyword_use_as` reconciled and released on delete) — applied to production 2026-10-21/22; amends brand DR `DR-EYWA-TSA-003` guidance
 **Format:** Reverse chronological (newest first)
 
 ---
@@ -60,6 +60,120 @@
 - vth `brand-config.json` `live_languages` ยังเป็น `['th']` — แก้ใน vth session
 
 **References:** `Lifya_Translation_SOP_v1_0.md` · `BROADCAST-2026-11-17-multilingual-rows.md` · DR-009 · DR-048 · DR-076 · DR-083 · vth-biodent commits `ccb3f03` → `990d414`
+
+---
+
+### [DR-086] — citation_tier บังคับตาม citation_type ตอนเขียน (trigger) · ไม่ใช่แค่ใน CI (2026-11-20)
+
+**Status:** **Accepted & applied** (2026-11-20) · Scope: **UNIVERSAL** (คลัง `seo_citations` ใช้ร่วมทุกแบรนด์)
+**Bible Reference:** §23.1 (ไม่เปลี่ยนสเกล — เปลี่ยนแค่จุดที่บังคับ)
+**Schema Reference:** v1.33 — `migrations/2026-11-20d_citation_tier_by_type.sql` · ต่อยอด DR-057 §4 (COMMENT = ฉบับจริง) · DR-063 · DR-077
+
+**Context:**
+- กฎ "tier ตาม citation_type" อยู่แค่ใน COMMENT ของคอลัมน์ + gate G5 ใน CI ของแต่ละแบรนด์ · ตารางเองมีแค่ CHECK 1–6 → ใครเขียนตรงเข้าตารางโดยไม่รัน gate ใส่ tier อะไรก็ได้
+- 2026-11-20 17:50 myobrace-center ลง 20 แถวจากไฟล์ content-plan ด้วย**สเกลพีระมิดอีกแบบ** (guideline = 1 · SR/MA = 2 · cohort/cross-sectional = 3 · case series = 4 · patient resource = 3) และ `study_type` เป็นข้อความอิสระ ("Uncontrolled (n=23)", "Content analysis") · repo ของแบรนด์ยังว่าง (โหลดจาก session ที่ไม่ได้ push) — ไม่มีโค้ดต้นทางให้แก้
+- G5 ตรวจทั้งคลังกลาง (ตั้งใจ — tier ผิดหนึ่งแถวกระทบทุกแบรนด์ที่อ้าง) → **deploy ของ vth-biodent ล้ม 3 รอบ (454–456)** ขณะที่แบรนด์ที่เขียนผิดไม่รู้เลย · ก่อนหน้านั้นในวันเดียวกัน vth เองก็ลง expert_opinion เป็น T2 หนึ่งแถว (vth-4.4.2)
+- ปัญหาเชิงระบบ: **คนที่ถูกลงโทษไม่ใช่คนที่ทำผิด** และกฎไม่ปรากฏตรงจุดที่เขียน
+
+**Decision (operator 2026-11-20):**
+1. **บังคับที่ฐานข้อมูล:** `fn_citation_tier_for_type(text)` (immutable) = แผนที่เดียวกับ `TIER_BY_TYPE` · trigger `trg_citation_tier_by_type` BEFORE INSERT / UPDATE OF citation_type, citation_tier:
+   - ไม่ใส่ tier → เติมจาก type
+   - UPDATE เปลี่ยน type แต่ไม่แตะ tier → tier ตาม type ใหม่ (จัดประเภทใหม่ได้ในคำสั่งเดียว)
+   - ไม่ตรงแบบอื่น → **ปฏิเสธ** (23514) พร้อม tier ที่ถูกและ hint
+   - type ที่ไม่มี tier ตายตัว (`other`, `news_article`) → ผู้เขียนใส่เอง เหมือน G5
+2. **G5 ยังอยู่** — ตรวจซ้ำใน CI · ต่อจากนี้ถ้า G5 ล้มแปลว่ามีคนปิด trigger หรือแผนที่สองฝั่งไม่ตรงกัน
+3. **แผนที่มีสองที่ ต้องแก้คู่กัน:** SQL function กับ `TIER_BY_TYPE` ใน `run-citation-qa-gates.py` (comment ทั้งสองฝั่งชี้หากัน)
+4. **ข้อมูลที่แก้แล้ว (2026-11-20):** myobrace-center 20 แถว — tier ตาม type · AAO "first orthodontic check-up by age 7" type `expert_opinion` → `clinical_guideline` (T3) · `study_type` ข้อความอิสระ → ค่ามาตรฐาน · ค่าเดิมทุกตัวเก็บใน `maintenance_log` · vth `cite_4A98405E392920CE` T2 → T6 · หลังแก้: 0 แถวขัดกฎทั้งคลัง
+5. **ยังไม่บังคับ `study_type` ที่ฐานข้อมูล** (G14u เตือน ~29 แถวสะกดนอกมาตรฐาน) — ทำเมื่อเก็บกวาดครบ
+
+**Consequences:**
+- ✅ แบรนด์ที่เขียนผิดล้มที่ตัวเองทันที พร้อมข้อความบอกค่าที่ถูก · deploy ของแบรนด์อื่นไม่ถูกลากล้ม
+- ✅ ETL ไม่ต้องคำนวณ tier เอง — ไม่ส่งมาก็ได้
+- ⚠️ ETL ที่ส่ง tier ผิดมาด้วยจะล้ม (ตั้งใจ) — ต้องแก้ที่ ETL ไม่ใช่ปิด trigger
+- ↩️ Rollback อยู่ใน header ของ migration
+
+---
+
+### [DR-085] — Ayrel media registry: ทะเบียนภาพ/วิดีโอกลาง · alt ต่อภาษา · ใช้ซ้ำข้ามหน้า · ภาพบุคคลปลดอัตโนมัติก่อนหมดอายุ 1 วัน · quarantine 90 วัน · กันไหลย้อน (2026-11-20)
+
+**Status:** **Accepted** (2026-11-20) · DB migration **applied 2026-11-20** (cron job `eywa-media-daily-sweep` id 10) · ฝั่งแบรนด์ (Worker / quarantine / build gate) นำร่อง vth-biodent · Scope: **UNIVERSAL**
+**Bible Reference:** — (เพิ่มหลังนำร่องนิ่ง)  
+**Schema Reference:** v1.32 — `migrations/2026-11-20c_media_registry_ayrel.sql` · ต่อยอด DR-038 (`seo_media_assets`) · คืนสิ่งที่ SS-DR-015/016 ออกแบบไว้แต่ DR-038 ไม่ได้นำเข้า
+
+**Context:**
+- `seo_media_assets` (DR-038) มีวงจรความยินยอม (`is_patient_image`, `consent_status`, `use_forever`, `use_until`) + `pdpa_active_consent_gate` แต่ **0 แถว** และ**ไม่มีอะไรทำงาน**: ไม่มี cron (มีแค่ index เตรียมไว้) · ไม่มี view ที่เว็บต้องอ่าน · ไม่มีการถอดไฟล์ออกจาก CDN · ไม่รู้ว่าภาพไหนอยู่หน้าไหน
+- SmileScape (SS-DR-015/016, 2026-06-07) ออกแบบไว้ครบกว่า: `servable_media` view · sweep รายวัน 00:05 ICT ย้ายไฟล์ไป `_quarantine/` + purge cache + rebuild + แจ้งทีม · L2 แทน L3 · grace 30 วัน — ตอนยกเป็นของกลาง (DR-038) เหลือแค่ตารางกับ CHECK · และ `_quarantine/` อยู่ใน bucket public เดียวกัน (รู้ key ก็เปิดได้)
+- Ayrel (DR-084) ต้องการ alt ต่อภาษา (alt_th/alt_en รองรับ 2 ภาษา ขณะ vth มี 10) · ภาพ AI ต้องรู้ที่มา · ภาพจำลองผลลัพธ์ต้องติดป้าย (A10) · ภาพเดียวใช้หลายหน้า
+- ภาพบุคคลจริงกระจัดกระจาย: `seo_authors_reviewers.photo_url` (รูปแพทย์ผู้ review — มีค่า 1/184 แถว) · `seo_reviews.review_photos` + `consent_record_id` (0 แถว) — ไม่มีวันหมดอายุ
+
+**Decision (operator 2026-11-20):**
+1. **ทะเบียนเดียวสำหรับทุกไฟล์ภาพ/วิดีโอ** = `seo_media_assets` (ขยาย ไม่สร้างใหม่) · แยก 4 มิติ: `media_type` (ภาพของอะไร — เดิม) · `asset_format` image/video/animated_image/vector · `origin` photo/ai_generated/ai_edited/illustration/render/screenshot · `kind` hero · illustration · diagram · icon · equipment · clinic_space · portrait · case_before_after · review_photo · testimonial · result_simulation · og_card · logo · video_hero_loop · video_explainer · video_testimonial · วิดีโออยู่ตารางเดียวกัน (`duration_seconds`, `has_audio`, `poster_asset_id`)
+2. **ภาพแพทย์อยู่ในทะเบียนนี้** ผูกคนด้วย `person_fp` → `seo_authors_reviewers` · "แพทย์ทั่วไป" กับ "แพทย์ผู้ review" เป็น**บทบาทของคน** (assignments / reviewer scope) ไม่ใช่ชนิดภาพ — ช่องที่ภาพไปวางบอกด้วย usage slot (`portrait`, `reviewer_badge`) · หนึ่งคนมีภาพได้แบรนด์ละแถว (DR-040)
+3. **ใครอยู่ในภาพ** = `consent_subject` none/patient/staff/customer/model · ไม่ใช่ none ⇒ ต้อง Obtained + (use_forever หรือ use_until) · ต้องส่งผ่าน `gated_worker` · kind ที่เป็นคนจริงโดยนิยามห้ามเป็น none · ภาพ AI ห้ามเป็นเคส/รีวิว/testimonial · `result_simulation` ต้องเป็นภาพ AI
+4. **ปลดก่อนวันหมดอายุ 1 วัน:** `remove_on = use_until − 1` (generated) · วัด "วันนี้" ตามเวลา Asia/Bangkok (`fn_media_today()`) · กันข้อพิพาทเรื่องชั่วโมง/นาที/timezone
+5. **แจ้งเตือน 15 / 7 / 3 วัน** ก่อนวันปลด → event ครั้งเดียวต่อระดับ + view `v_media_expiry_alerts` สำหรับ dashboard ของแต่ละแบรนด์ (ยังไม่ส่ง LINE/อีเมล)
+6. **ระดับสูงสุด (L3 + L2) — ภาพบุคคล:**
+   - **L3** เสิร์ฟผ่าน Worker ที่เช็ก manifest ของภาพที่ใช้ได้ทุกคำขอ → ปลดได้ทันทีโดยไม่รอ build หรือ cache
+   - **L2** วันปลด: ย้ายไฟล์ไป **private bucket แยก** (ไม่ใช่ prefix ใน bucket public) · ลบไฟล์เดิม · purge cache
+   - **เก็บใน quarantine 90 วัน** แล้วลบถาวร · ประวัติในฐานข้อมูลเก็บตลอด
+7. **กันไหลย้อน (5 ชั้น):**
+   - **DB:** Expired/Revoked กลับเป็น Active/Pending ไม่ได้ · ต่อความยินยอม = **แถวใหม่ + key ใหม่** (`supersedes_asset_id`) · key ใช้ได้ครั้งเดียวตลอดกาล (`uq_media_r2_key` รวมแถวที่ถูกปลดแล้ว) · ไฟล์ที่เคยเสิร์ฟแล้วเปลี่ยน key ไม่ได้ · แถวที่ purge แล้วแก้ไม่ได้ · ยินยอมถูกเพิกถอน → สถานะเป็น Revoked ในคำสั่งเดียวกัน · แถวที่ Active แต่เลยวันปลด → แก้อะไรก็จะถูกเปลี่ยนเป็น Expired
+   - **View:** เว็บและ Worker อ่านได้จาก `seo_servable_media` เท่านั้น
+   - **Build gate:** `v_media_usage_blocked` มีแถว = build ล้ม
+   - **ตรวจซ้ำรายวัน:** key ใน quarantine ต้องตอบ 404 บน CDN · ไม่มีหน้าไหนอ้างถึง · ไม่ผ่าน = event `leak_detected` → `v_media_quarantine.open_leak`
+   - **Audit:** `seo_media_asset_events` append-only (UPDATE/DELETE ถูกปฏิเสธ) · trigger เขียนเองทุกการลงทะเบียน/เปลี่ยนสถานะ/quarantine/purge
+8. **alt / caption / transcript ต่อภาษา** = `seo_media_asset_texts` (asset × locale) ผูก `written_for_key` · `v_media_text_issues` รายงาน: ขาด alt ในภาษาที่หน้านั้นมี (usage ที่ไม่ระบุ locale = ทุกแถวภาษาของหน้า) · alt เก่า (เขียนให้ key อื่น) · ภาพจำลองผลลัพธ์ไม่มีป้าย AI (A10) · `alt_th`/`alt_en` เดิมคงไว้ให้ Notion mirror เท่านั้น
+9. **ใช้ซ้ำข้ามหน้า** = `seo_media_asset_usages` (asset × page × slot × locale) · ลบ asset ที่ยังมีหน้าใช้ไม่ได้ (RESTRICT)
+10. **ใครทำอะไร:** DB (pg_cron `eywa-media-daily-sweep` 00:05 ICT, ทุกแบรนด์) = เตือน + เปลี่ยนสถานะ + ทำรายการปลด · **repo แบรนด์ (GitHub Actions รายวัน หลัง 00:05)** = R2 quarantine · purge cache · อัปเดต manifest ของ Worker · rebuild · ตรวจ 404 · ลบถาวรหลัง 90 วัน · เขียนผลกลับเป็น event (รูปแบบ "โค้ดกลาง + แบรนด์เรียก" เดียวกับ DR-078) · Notion sync เลื่อนไปทีหลัง
+
+**Rationale:** ปลดก่อน 1 วันทำให้ "เวลาที่ sweep รัน" ไม่สำคัญอีกต่อไป และครอบช่วงห่างระหว่าง DB sweep กับงานของแบรนด์ · L3 ทำให้การปลดมีผลทันทีแม้ HTML/cache ยังเก่า · L2 ทำให้ไฟล์ไม่มีอยู่ใน bucket public อีก · ห้ามใช้ key ซ้ำเพราะ cache/bookmark ของ URL เก่าคือทางที่ภาพจะ "ไหลย้อน" ได้ง่ายที่สุด · บังคับในฐานข้อมูลเพราะงานแบบนี้ไม่มีใครตรวจทุกวัน (เหตุผลเดียวกับ SS-DR-016 และ DR-038)
+
+**Consequences:**
+- Schema v1.32: `seo_media_assets` +17 คอลัมน์ (1 generated) · +14 CHECK · 4 index · 3 ตารางใหม่ (`seo_media_asset_texts`, `seo_media_asset_usages`, `seo_media_asset_events`; RLS on, ไม่มี policy ตาม K0a) · 6 view · 5 function · 4 trigger · pg_cron 1 งาน · base tables +3
+- ทดสอบกับ Postgres 16 บนโครงตารางจำลองจาก DDL จริง: **53/53 ผ่าน** (กฎลงทะเบียน · วันปลด · เตือน 3 ระดับไม่ซ้ำ · เดินเวลา +3/+94 วัน · กันไหลย้อน · append-only · revoke · quarantine/purge · re-consent · usage gate · alt ต่อภาษา · ป้าย A10) · เจอและแก้: CHECK ความยินยอมปล่อย NULL ผ่าน
+- ลงทะเบียนแล้ว (2026-11-20): `mda_B6F9C02130644397` hero AI ของ `/teeth-whitening/` + `mda_3D3856E6C01843B9` การ์ด og th · usage 3 (hero, mobile_card, og) · alt th ครบ · `v_media_usage_blocked` / `v_media_text_issues` ว่าง
+- ฝั่ง vth (นำร่อง): Worker gate + manifest · bucket quarantine ส่วนตัว · Action รายวัน · build gate จาก `v_media_usage_blocked` · ลงทะเบียน hero ของ `/teeth-whitening/` เป็นแถวแรก · ย้าย `seo_authors_reviewers.photo_url` (1 แถว) เข้าทะเบียน
+- **Open follow-ups:** Notion sync (เมื่อระบบเราเสร็จ) · `seo_reviews.review_photos` → ทะเบียน · ช่องทางแจ้งเตือน (LINE/อีเมล) เมื่อ dashboard แบรนด์พร้อม · เอกสารยินยอมเก็บที่ไหน (นอก git, นอก bucket public)
+
+**References:** `Ayrel_Image_System_SOP_v1_0.md` v1.2 ส่วนที่ 2 (วิธีทำ + runbook) · DR-038 · DR-035 (คำเตือน PDPA ของ bucket public) · DR-040 · DR-078 (central code + brand caller) · DR-083 (บุคคล/แพทย์) · DR-084 + `Ayrel_Image_System_SOP_v1_0.md` · SmileScape SS-DR-015, SS-DR-016, `docs/SESSION-A-MEDIA-PIPELINE.md`
+
+---
+
+### [DR-084] — Ayrel (og card): ภาพเดียวใช้ได้ทุกช่อง · การ์ด og 1 หน้า 1 ภาษา 1 ภาพ · ค่าเริ่มต้นจาก entity · สเปกช่องภาพ hero ต่อ template (2026-11-20)
+
+**Status:** **Accepted** (2026-11-20) · DB migration **applied 2026-11-20** · Scope: **UNIVERSAL** (คอลัมน์ในตารางแชร์) · นำร่อง vth-biodent ก่อนประกาศให้แบรนด์อื่นใช้
+**Bible Reference:** — (ยังไม่มีหัวข้อ og image ใน Bible · จะเพิ่มหลังนำร่องนิ่ง)  
+**Schema Reference:** v1.31 — `migrations/2026-11-20_page_master_og_card.sql`
+
+> **Ayrel** [aj.ˈrɛl] — Na'vi แปลว่า "ภาพ (หลายภาพ)" (*ay-* พหูพจน์ + *rel* ภาพ) · ภาพที่สร้างครั้งเดียวกลายเป็นหลายภาพ: hero เดสก์ท็อป · การ์ดมือถือ · การ์ด og ทุกภาษา · เข้าชุดกับ **EYWA** · **Tsaheylu** · **Pamrel** (operator ตั้งชื่อ 2026-11-20) · ในโค้ดแบรนด์: `scripts/ayrel/`, `npm run ayrel:build`, Ayrel slot spec = `design/hero-slots.json` · ชื่อคอลัมน์ใน page_master คงชื่อตามหน้าที่ (`og_*`)
+
+**Context:** ทำภาพ hero จริงหน้าแรกของ vth (`/teeth-whitening/`, ภาพจาก AI ผ่าน Higgsfield GPT Image 2.6) แล้วเจอ 4 เรื่อง
+- og:image ของทุกแบรนด์เป็น "ครอปจาก hero" (`socialCard()` = Cloudflare `fit=cover` 1200x630) — hero จัดองค์ประกอบมาเพื่อหน้าเว็บ (จุดเด่นครึ่งขวา ครึ่งซ้ายว่างให้หัวข้อ) ครอปกลางจึงได้ซ้ายว่าง + ตัดจุดเด่นด้านขวา ~10% · แชร์ใน Facebook/LINE แล้วดูไม่ตั้งใจ
+- ภาพ hero แต่ละ template ใช้สัดส่วนต่างกัน (vth: Service 2.4:1 + การ์ดมือถือ 1:1 ที่ object-position 78%/40% · Concern/Technology/Hero/Branch/LocalService 4:3 · News 2:1→5:2 · Quiz ~1.23:1 · Doctor 3:4) และ Knowledge (93) + Procedure (15) **ไม่แสดงภาพ hero เลย** — ภาพมีไว้ให้ og/schema เท่านั้น · ครอปแบบเดียวกันทุก template จึงผิดอย่างน้อยครึ่งหนึ่ง
+- การ์ดมือถือของ Service เบลอ ~4 เท่าบนจอ 3x: srcset บอกความกว้างของภาพเต็ม 2.4:1 แต่กรอบโชว์แค่สี่เหลี่ยมกลางภาพ (แก้แล้วใน vth `0e10fb0` ด้วยการให้ Cloudflare ตัดสี่เหลี่ยมให้ `width=height=N,fit=cover,gravity=X×Y` — **gravity X×Y ของ Cloudflare วางกรอบแบบเดียวกับ CSS object-position**, วัดแล้วต่างกัน 1.75/255) · `ui/Image.astro` มีปัญหาแบบเดียวกันเมื่อสัดส่วนภาพต้นฉบับ ≠ กรอบ (ยังไม่เห็นเพราะหน้ายังเป็น placeholder)
+- page_master เป็น 1 แถว = 1 หน้า 1 ภาษาแล้ว (BROADCAST-2026-11-17) แต่ไม่มีที่เก็บข้อความ og ต่อภาษา
+
+**Decision:**
+1. **ภาพเดียว ใช้ได้มากที่สุด:** สร้างภาพจาก AI ครั้งเดียวต่อหน้า แล้วใช้ทุกช่องของ template นั้น (hero เดสก์ท็อป · การ์ดมือถือ · การ์ด og) และ**ทุกภาษา** · ภาษาที่เพิ่มไม่เสียเครดิต AI (เปลี่ยนแค่ข้อความบนการ์ด)
+2. **การ์ด og (1200x630) แทนการครอปเปล่า:** ภาพเต็มกรอบ จุดเด่นค่อนกลาง · แถบกระจกฝ้าครึ่งล่าง (blur + ลดความอิ่มสี + เกรนทราย + feather ขึ้นบน — สูตรเดียวกับ `LiquidGlassCaption` การ์ดมือถือ) · โลโก้มุมซ้ายบน · **ข้อความ 2 บรรทัดเสมอ**: บรรทัด 1 ภาษาอังกฤษ ฟอนต์ display ของแบรนด์ · บรรทัด 2 tagline ภาษาของแถวนั้น ฟอนต์ของภาษานั้น เล็กกว่า · แต่ละบรรทัดไม่ตัดขึ้นบรรทัดใหม่ — ลดขนาดได้ถึงขั้นต่ำ ถ้ายังไม่พอ **ตัวสร้างล้ม ไม่ตัดบรรทัด** · ไม่มีปุ่ม CTA / badge · **ภาพ AI ทั่วไปไม่ติดป้าย แต่ภาพที่แสดงผลการรักษา (ภาพจำลองผลลัพธ์ · ก่อน/หลัง) ต้องติดป้ายบนภาพ** "ภาพจำลองผลลัพธ์ที่สร้างด้วย AI ไม่ใช่ผลการรักษาจริง ผลลัพธ์ของแต่ละคนแตกต่างกัน" + alt เดียวกัน (operator 2026-11-20 · SOP A10)
+3. **1 หน้า × 1 ภาษา = 1 การ์ด og** ผูกกับแถวของ page_master · ไฟล์ R2 `og/{slug}-v{n}.jpg` (slug ของแถวมี `-<locale>` ต่อท้ายอยู่แล้ว) · key มีเวอร์ชันเสมอ — CDN จำ 404 ของ key ที่เคยถูกเรียกก่อนอัปโหลด (เจอจริง 2026-11-20)
+4. **ค่าเริ่มต้นจากข้อมูลที่มีอยู่ เขียนเฉพาะเมื่อต้องการ override:** `og_display` NULL = `seo_entity_graph.entity_name` ของ `primary_entity_fp` (ไม่คัดลอกชื่อมาเก็บ — เปลี่ยนชื่อ entity แล้วการ์ดตาม) · `og_tagline` NULL = `seo_title` ตัด ` | แบรนด์` ท้าย · resolve ที่เดียวใน `v_page_og_card`
+5. **สไตล์: ค่าเริ่มต้นอยู่ใน repo แบรนด์ override รายหน้าใน `og_style`:** `band` light|dark · `display_color` · `grain` 0..1 · `logo` color|white · `focus` "X% Y%" · กฎตั้งต้น: บรรทัด 1 ใช้**สีหลักของแบรนด์** และเลือกโทนแถบให้ contrast ≥ 3:1 (สีหลักเข้ม → แถบสว่าง · สีหลักอ่อน → แถบเข้ม) · override ที่ทำให้ contrast < 3:1 ตัวสร้างต้องแจ้งเตือน · โลโก้เลือกจากความสว่างของมุมซ้ายบนของภาพที่ครอปแล้ว · เกรนตั้งต้น "มาก" (ฟีดของ Facebook/LINE บีบอัดซ้ำ เกรนอ่อนจะหายหมด)
+6. **สเปกช่องภาพ hero ต่อ template อยู่ใน repo แบรนด์** (ไฟล์เดียวต่อแบรนด์ โครงเหมือนกันทุกแบรนด์ ต่างแค่ตัวเลข): ต่อ template = สัดส่วนต้นฉบับ · กรอบครอปแต่ละช่อง (เดสก์ท็อป / มือถือ / og) พร้อม focus · พื้นที่ที่ข้อความหรือกระจกทับ · **safe zone** ของจุดเด่น = ส่วนที่ทุกครอปเห็นร่วมกัน · template ที่ไม่แสดงภาพ hero (vth: Knowledge, Procedure) สร้างภาพที่ 1.91:1 ตรง ๆ สำหรับ og · ไฟล์นี้ป้อนทั้ง prompt ตอนสร้างภาพ (บอกว่าวางจุดเด่นตรงไหน) และตัวสร้างการ์ด (บอกว่าครอปตรงไหน) · vth Service วัดแล้ว: จุดเด่นต้องอยู่ช่วง ~50–87% ของความกว้าง ภาพเดียวจึงใช้ได้ทั้ง 3 ช่อง
+7. **ลำดับที่เว็บเลือก og:image:** `og_image_url` ของแถว → ครอปจาก hero ของหน้าตาม focus ของ template (ปัจจุบัน vth ใช้ชิดขวา `gravity=1x0.5`, `28e3f49`) → ภาพสำรองของแบรนด์
+7a. **alt ของการ์ด (`og:image:alt` + `twitter:image:alt`) = ข้อความบนการ์ด** ในภาษาของแถว (`บรรทัด 1 — บรรทัด 2`) · override ด้วย `og_image_alt` (เช่น ประโยคภาพจำลองผลลัพธ์ SOP A10) · resolve ใน `v_page_og_card.og_image_alt_resolved` · alt ไม่อยู่บนภาพ จึงไม่ทำให้ต้องสร้างการ์ดใหม่ · ผลต่อ SEO น้อย แต่เก็บครบทุกแถวทุกภาษา (operator 2026-11-20, migration `2026-11-20b`)
+8. **สร้างใหม่เมื่อข้อมูลเปลี่ยน:** แก้ `og_display` / `og_tagline` / `og_style` / `primary_entity_fp` → trigger ล้าง `og_image_generated_at` (= ต้องสร้างใหม่) แต่เก็บ `og_image_url` เดิมไว้ให้เว็บใช้ต่อจนกว่าจะสร้างใหม่ · ตัวสร้างเขียน url + เวลา ในคำสั่งเดียวกัน
+9. **ตัวสร้างการ์ด (Ayrel builder) อยู่ใน repo ของแบรนด์นำร่อง (vth) ก่อน** ทดลองให้นิ่งแล้วค่อยย้ายเป็นของกลางและประกาศ (operator 2026-11-20)
+
+**Rationale:** การ์ดที่ประกอบจาก HTML + design tokens ไม่เสียเครดิต AI ทำซ้ำได้ทุกภาษา และหน้าตาเป็นชุดเดียวกันทั้งแบรนด์ · การสร้างภาพใหม่ต่อ og (AI recompose) เสียเครดิตทุกหน้าทุกภาษาและสไตล์เพี้ยนจาก hero · ขนาด og ตายตัวทุกแพลตฟอร์ม แบรนด์จึงต่างกันแค่ฟอนต์ สี โลโก้ เกรน และ focus — ใช้ template กลางได้แทบไม่ต้องปรับ · ค่า default จาก entity/title ทำให้ทุกแถวมีการ์ดได้ทันทีโดยไม่ต้องกรอก และ override เป็นข้อยกเว้น · เก็บข้อความใน page_master (ไม่ใช่ YAML) เพราะแถวต่อภาษามีอยู่แล้ว ทีมคอนเทนต์แก้ที่เดียว และตรวจได้ข้ามแบรนด์
+
+**Consequences:**
+- Schema v1.31: `seo_website_page_master` +6 คอลัมน์ nullable (`og_display`, `og_tagline`, `og_style`, `og_image_url`, `og_image_generated_at`, `og_image_alt` — ตัวหลังจาก `2026-11-20b`) + 4 CHECK + `trg_page_og_inputs_changed` + view `v_page_og_card` · ไม่มีแถวเดิมเปลี่ยน ไม่มีโค้ดแบรนด์ไหนอ่าน · ทดสอบกับ Postgres 16 บนตารางจำลองก่อน แล้ว **apply กับ GTGT 2026-11-20** · หลัง apply: 3,885 แถว · `og_display_resolved` มีค่า 2,687 แถว — **1,198 แถวไม่มี `primary_entity_fp`** ตัวสร้างการ์ดต้องข้ามหรือขอ `og_display` · `og_tagline_resolved` มีค่า 3,742 แถว
+- vth-biodent (นำร่อง, live 2026-11-20 — `/teeth-whitening/` การ์ดแรก `og/teeth-whitening-v1.jpg`): Ayrel builder `web/scripts/ayrel` (อ่าน `v_page_og_card` → render → R2 → เขียนกลับ) · `gen-page-context` ส่ง `og_image_url` เข้า build · `socialCard()` ใช้ url ก่อน · สเปกช่องภาพ hero ของ vth · หน้าแรก `/teeth-whitening/` ภาษาไทย
+- ฟอนต์ ja/ko ของ vth ถูก subset ตามตัวอักษรที่เว็บใช้ — ตัวสร้างการ์ดต้องใช้ฟอนต์เต็มหรือเช็ก glyph ก่อน ไม่งั้น tagline เป็นกล่องว่าง
+- **Open follow-ups:** (1) `ui/Image.astro` ขอไฟล์ตามความกว้างอย่างเดียว — ภาพที่สัดส่วนไม่ตรงกรอบจะเบลอ ให้ขอ `width`+`height`+`fit=cover`+`gravity` แบบเดียวกับการ์ดมือถือ (vth ก่อนใส่ภาพจริงใน Concern/Technology/Branch) (2) หัวข้อ og ใน Bible + BROADCAST เมื่อนำร่องนิ่ง (3) ย้ายตัวสร้างการ์ดเป็นของกลาง
+
+**References:** `Ayrel_Image_System_SOP_v1_0.md` (วิธีทำทีละขั้น) · BROADCAST-2026-11-17-multilingual-rows (1 แถว = 1 หน้า 1 ภาษา) · DR-035 / DR-040 (R2, key convention) · DR-038 (`seo_media_assets`) · vth-biodent commits `4f8159e` (hero), `0e10fb0` (การ์ดมือถือคม), `28e3f49` (og ชิดขวา) · `templates/folder-skeleton/design/brand-foundation/imagery.md`
 
 ---
 

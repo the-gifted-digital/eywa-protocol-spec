@@ -47,6 +47,7 @@ EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** 
 | `Lifya_Translation_SOP_v1_0.md` | **Lì'fya** — ระบบแปลหน้าเว็บทุกแบรนด์ (DR-087) · หนึ่งแถวหนึ่งภาษา · transcreate · ตรวจสองชั้น · glossary ต่อแบรนด์ · กับดัก 26 ข้อ · เกตกลาง `scripts/i18n-gates/` · เรียกด้วย `/lifya` | ~200 | 🔒 Active (v1.2) |
 | `Person_Authority_SOP_v1_0.md` | SOP — authority ระดับบุคคลของแพทย์ข้ามแบรนด์ (DR-083) · canonical Person `@id` + sameAs registry · reviewer scope เป็นเกต · referral pathway | ~130 | 🔒 Active (v1.0) |
 | `Pamrel_Content_Writing_SOP_v1_0.md` | **PAMREL** — ระบบเขียนคอนเทนต์ทั้งชุด (DR-045) · pipeline 6 ขั้น + หลักการ P1–P12 + keyword veto + สัญญาของเกต | ~230 | 🔒 Active (v1.0) |
+| `Ayrel_Image_System_SOP_v1_0.md` | **AYREL** — ระบบภาพ (DR-084 + DR-085) · ภาพ AI หนึ่งภาพต่อหน้าใช้ได้ทุกช่องและทุกภาษา + ภาพประกอบในเนื้อหาไม่เกิน 3 · การ์ด og · ทะเบียนภาพ (alt ต่อภาษา, ใช้ซ้ำข้ามหน้า) · ภาพบุคคลปลดอัตโนมัติก่อนหมดอายุ 1 วัน + quarantine 90 วัน · หลักการ A1–A18, B1–B11 · ส่วนที่ 0 Bootstrap (โปรไฟล์ · inventory · ayrel:doctor) · runbook · ติดตั้งให้แบรนด์ใหม่ | ~470 | 🌱 Pilot (v1.6) |
 | `verify-citation-locators.py` | ยิง PMID/DOI กลับไปถาม PubMed + Crossref คืน verdict (DR-044 ขั้นที่ 2) | ~150 | 🧰 Tool |
 | `scripts/entity-identity/` | 🧰 ชุดสคริปต์ entity identity (DR-050) — verify Wikidata สามด่าน · harvest ICD/MeSH/UMLS/SNOMED · map ICD-10→ICD-11 จากตาราง WHO · export JSON-LD · embeddings | 5 ไฟล์ | 🧰 Tool |
 | `citation-qa-gates.sql` | QA gate G1–G11 สำหรับสระ citation ต้องคืน 0 แถวทุกข้อ | ~150 | 🧰 Tool |
@@ -65,7 +66,7 @@ EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** 
 ## 🆕 Latest Update — Bible v3.44 (2026-11-26)
 
 **Current spec stack — brands bump to these versions:**
-**Bible v3.44** · **Schema v1.30** · **Handover v1.19** · **Decision Records v1.51** · **Content_Templates v1.9** · **PHASE_1 v1.9** · **Lifya_Translation_SOP v1.3**
+**Bible v3.44** · **Schema v1.33** · **Handover v1.19** · **Decision Records v1.54** · **Content_Templates v1.9** · **PHASE_1 v1.9** · **Lifya_Translation_SOP v1.3** · **Ayrel_Image_System_SOP v1.7**
 
 **🌳 New boards (2026-11-26):** [`KELUTRAL.md`](./KELUTRAL.md) is the official registry of every EYWA system; [`TREE_OF_VOICES.md`](./TREE_OF_VOICES.md) is the board of lessons, decisions and changes with a per-brand acknowledgement matrix. Every brand session starts by reading Tree of Voices entries newer than `brand-config.json → protocol_boards.voices_last_read` (Bootstrap Step 0, templates v1.10). **Every new DR or BROADCAST must add a Tree of Voices entry in the same commit.**
 
