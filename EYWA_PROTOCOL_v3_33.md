@@ -1,8 +1,8 @@
 # 📖 คัมภีร์ EYWA™ PROTOCOL
 ## The Universal Knowledge Graph SEO Specification for the AI Era
 
-**Version:** 3.43  
-**Last Updated:** 2026-10-31  
+**Version:** 3.44  
+**Last Updated:** 2026-11-26  
 **Trademark:** EYWA™ (Class 35+42, DIP Thailand, filed 2026-04-20)  
 **Created by:** The Gifted Digital Marketing Co., Ltd.  
 **Scope:** Universal standard สำหรับการบริหารจัดการ SEO + Knowledge Graph แบบ multi-vertical, multi-brand, multi-specialty, multi-lingual, multi-location, **AI-future-ready** ในยุค AI Search (2026+) — ครอบคลุม healthcare verticals (clinic ทุก specialty, hospital, dental, sleep medicine, aesthetic, wellness, healthcare media) extensible to other regulated YMYL niches  
@@ -143,6 +143,16 @@ Throughout this Bible:
 
 
 ## 📜 Changelog
+
+### v3.44 (2026-11-26) — DR-087: Lì'fya translation system 🌐
+
+Companion to **DR-087 (Accepted 2026-11-26)** and the new **`Lifya_Translation_SOP_v1_0.md`**. Schema unchanged. Replaces **DR-009 Tier 2** for page rows; Part 28 now points to the SOP.
+
+- 🗂️ **One page_master row per page per language** — `<fp>-<locale>`, `<slug>-<locale>`, `zh-cn`, `translation_status` pending/in_progress/live/stale on translation rows only; no `translation_group_id`.
+- ✍️ **Transcreate, not word for word** — same facts, limits and order as the Thai source; names, CV and trademarks per the brand glossary.
+- 🔍 **Two-layer review** (self-check → per-language reviewer → operator ruling recorded in `multilingual/glossary.md`); review level recorded per row.
+- 🚫 **An untranslated locale page does not exist** — 301/noindex, never in hreflang.
+- 🧪 26 traps from the vth-biodent pilot (63 pages, 10 languages): bidi, font subsets, RTL desktop, ja/zh/ko line breaking, joiner across `<br>`, generated column in INSERT…SELECT.
 
 ### v3.43 (2026-10-31) — DR-083: Person Authority Layer — one doctor, many brands 👤🔗
 
@@ -25315,6 +25325,8 @@ phase_F_iteration (post-launch):
 ---
 
 # PART 28: Multilingual Strategy
+
+> 🌐 **Operational rules (v3.44, DR-087):** [`Lifya_Translation_SOP_v1_0.md`](./Lifya_Translation_SOP_v1_0.md) — page rows, transcreation, review, gates. Where this Part disagrees with the SOP on page-level translation, the SOP wins.
 
 > **Why this Part exists:** EYWA brands ส่วนใหญ่ดำเนินงานใน **multilingual context** — Thai เป็นภาษาหลัก แต่รองรับ English (medical tourism, international audience), และ roadmap ระยะยาวมีอีก 6 ภาษา (Chinese, Japanese, Korean, Arabic, French, Spanish). Multilingual ไม่ใช่ "translate ตอนสุดท้าย" — มันส่งผลต่อ **architecture decisions ทั้งระบบ** (entity pattern, scoring, schema, ACF, Elementor templates, AI/LLMO citation, DataForSEO tracking). Part 28 รวบรวม multilingual considerations ทั้งหมดในที่เดียว เพื่อให้ implementer ไม่พลาด
 

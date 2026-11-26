@@ -2,8 +2,8 @@
 
 > **Append-only architectural decision log.** Each record explains WHY a decision was made — not just WHAT.
 
-**Document Version:** 1.50  
-**Last Updated:** 2026-10-31 — DR-083 accepted in principle (Person Authority Layer: canonical Person @id on the doctor's entity home + per-brand profile nodes linked by sameAs; reviewer scope as a gate; sameAs registry; referral pathways for cross-brand links; schema P1a/P1b pending operator apply). Previous: 2026-10-24 — DR-082 accepted (site-wide quick-win triage W38–W39 on 4 brands: unbound Live pages get a target from GSC → registry → DataForSEO or a written reason; owner of a contested intent = the page Google already ranks for it; merges are recorded in page_master with a fixed convention; hold/override rules for pages edited in the last 14 days; schema type follows page subject, not cluster) · previously DR-081 accepted (knowledge-graph quality round 3 W3.4a–c: keyword→entity and page→entity links repaired and reviewed, `primary_entity_name` on the keyword table is now a trigger-maintained copy of the graph name, brand-repo same-round checklist extended, `ANALYZE` ops note) · previously DR-080 accepted (knowledge-graph quality round 2: `entity_type` decision rule + 12 retypes, daily pg_cron refresh of the quality MVs, page priority score `v_page_priority`, near-duplicate MV + orphan view; merge/retype checklist now includes brand-repo regeneration) · previously DR-079 accepted (knowledge-graph data-quality round W3.0–W3.3: codes stay in DR-050 stores, MeSH for procedure/device, dedupe, edge verification; migration headers say DR-078 = renumbered) · previously DR-078 accepted (page change history: live-crawl SEO change log, GitHub Actions, central code + brand-owned caller; renumbered after merge) · previously 2026-10-22 — DR-077 accepted (citation tier criteria: in vitro T6, cohort_study T5, `other` = unclassified, SR-guideline by conduct, unmapped study types) · DR-076 accepted (data-quality round 1: "one intent = one URL" enforced on semantic keywords by trigger · keyword conversion view is organic-only and keyword-level · `keyword_use_as` reconciled and released on delete) — applied to production 2026-10-21/22; amends brand DR `DR-EYWA-TSA-003` guidance
+**Document Version:** 1.51  
+**Last Updated:** 2026-11-26 — DR-087 accepted (Lì'fya translation system: one page_master row per page per language, transcreation, two-layer review, per-brand glossary, gates; replaces DR-009 Tier 2 for pages; SOP `Lifya_Translation_SOP_v1_0.md`). Previous: 2026-10-31 — DR-083 accepted in principle (Person Authority Layer: canonical Person @id on the doctor's entity home + per-brand profile nodes linked by sameAs; reviewer scope as a gate; sameAs registry; referral pathways for cross-brand links; schema P1a/P1b pending operator apply). Previous: 2026-10-24 — DR-082 accepted (site-wide quick-win triage W38–W39 on 4 brands: unbound Live pages get a target from GSC → registry → DataForSEO or a written reason; owner of a contested intent = the page Google already ranks for it; merges are recorded in page_master with a fixed convention; hold/override rules for pages edited in the last 14 days; schema type follows page subject, not cluster) · previously DR-081 accepted (knowledge-graph quality round 3 W3.4a–c: keyword→entity and page→entity links repaired and reviewed, `primary_entity_name` on the keyword table is now a trigger-maintained copy of the graph name, brand-repo same-round checklist extended, `ANALYZE` ops note) · previously DR-080 accepted (knowledge-graph quality round 2: `entity_type` decision rule + 12 retypes, daily pg_cron refresh of the quality MVs, page priority score `v_page_priority`, near-duplicate MV + orphan view; merge/retype checklist now includes brand-repo regeneration) · previously DR-079 accepted (knowledge-graph data-quality round W3.0–W3.3: codes stay in DR-050 stores, MeSH for procedure/device, dedupe, edge verification; migration headers say DR-078 = renumbered) · previously DR-078 accepted (page change history: live-crawl SEO change log, GitHub Actions, central code + brand-owned caller; renumbered after merge) · previously 2026-10-22 — DR-077 accepted (citation tier criteria: in vitro T6, cohort_study T5, `other` = unclassified, SR-guideline by conduct, unmapped study types) · DR-076 accepted (data-quality round 1: "one intent = one URL" enforced on semantic keywords by trigger · keyword conversion view is organic-only and keyword-level · `keyword_use_as` reconciled and released on delete) — applied to production 2026-10-21/22; amends brand DR `DR-EYWA-TSA-003` guidance
 **Format:** Reverse chronological (newest first)
 
 ---
@@ -31,6 +31,35 @@
 ---
 
 ## Decisions Log
+
+### [DR-087] — Lì'fya: ระบบแปลหน้าเว็บของทุกแบรนด์ — หนึ่งแถวหนึ่งภาษา · transcreate · ตรวจสองชั้น · glossary ต่อแบรนด์ (2026-11-26)
+
+**Status:** **Accepted** (2026-11-26) · Scope: **UNIVERSAL** · แทน **DR-009 Tier 2** ส่วน `seo_website_page_master` · ข้อมูลในตารางแชร์ปรับแล้ว 2026-11-17 (`migrations/2026-11-17_translation_status_vocab.sql`) · ต่อยอด Bible **Part 28**, DR-048 (keyword-less pages), DR-076 (one intent = one URL), DR-083 (Person `@id` เดียวข้ามภาษา)
+**Bible Reference:** v3.44 · Part 28 (pointer)
+**Schema Reference:** ไม่มีตารางใหม่ · CHECK `chk_page_master_translation_status` · SOP: `Lifya_Translation_SOP_v1_0.md` · skill: `eywa-lifya` (`/lifya`)
+
+**Context:** DR-009 Tier 2 กำหนด `translation_group_id` ที่ไม่เคยสร้าง; deezy ลง 39 หน้า × 3 ภาษาด้วยข้อตกลงของตัวเอง (`translation_status='published'`); vth ลง `pending` บนแถวไทยทุกแถว. vth-biodent นำร่อง 2026-11-17 → 26: 7 หน้า × 9 ภาษา (en, zh-cn, ar, de, ru, ja, ko, my, mn) = 63 หน้า Live. operator ตัดสินหลายเรื่องระหว่างทาง (transcreate, ชื่อไม่ถอดเสียง, ใบอนุญาตเป็นของไทย, ชื่อโปรแกรมคงอังกฤษ) แต่คำตัดสินอยู่แค่ใน commit message · `multilingual/glossary.md` ยังว่าง · เกต/สคริปต์ (check-fonts, subset-locale-fonts, ส่วน locale ของ stamp-live/check-indexable) อยู่ใน repo vth เท่านั้น · กับดัก 26 ข้อที่แบรนด์อื่นจะเจอซ้ำ (bidi, ฟอนต์ subset, RTL desktop, ตัดคำ ja/zh/ko, ช่องว่างข้าม `<br>`, generated column ใน INSERT…SELECT).
+
+**Decision:**
+1. **ชื่อระบบ = Lì'fya** (Na'vi: "ภาษา") · เรียกด้วย `/lifya <หน้า> <ภาษา>` · กฎอยู่ใน `Lifya_Translation_SOP_v1_0.md`, skill เป็นตัวนำทาง (แบบ `eywa-evidence`)
+2. **ข้อมูล:** หนึ่งแถว = หนึ่งหน้าหนึ่งภาษา · `<fp>-<locale>` / `<slug>-<locale>` · `zh-cn` · `translation_status` 4 ค่าบนแถวคำแปล, NULL บนต้นฉบับ · ลงเป็น Planned + in_progress แล้ว `stamp-live` พลิก · `translation_group_id` ยกเลิก
+3. **เนื้อหา:** transcreate — ข้อเท็จจริง ข้อจำกัด ลำดับ เหมือนต้นฉบับ · ต้นฉบับไทยคือความจริง · ชื่อเฉพาะ/CV/เครื่องหมายการค้าตาม glossary · ไม่เดาคำที่ไม่มีตัวสะกดทางการ
+4. **ตรวจสองชั้น + บันทึกระดับ:** self-check → reviewer รายภาษา → operator ruling ลง glossary ทันที · ระดับการตรวจ (`machine-drafted` / `per-language review` / `native-reviewed`) อยู่ใน `reconciliation_notes`
+5. **หน้าที่ยังไม่แปลไม่มีอยู่:** ไม่อยู่ในรายการหน้าแปล = 301/noindex + ไม่อยู่ใน hreflang
+6. **Glossary ต่อแบรนด์** (`multilingual/glossary.md`: never_translate · term table · rulings · uncertain) · สถานะต่อหน้า query จาก page_master ไม่เก็บใน markdown
+7. **เกต:** เกตของ vth เป็นต้นแบบ · Phase 2 ย้ายเป็นเกตกลาง `scripts/i18n-gates/` · Phase 3 stale detector
+
+**Rationale:** SOP + skill แทนตาราง/สถานะใหม่ เพราะคอลัมน์ที่มีพอแล้ว (ข้อตกลง 2026-11-17 ผ่านการใช้จริง 63 หน้า) ปัญหาที่เหลือคือความรู้กระจาย ไม่ใช่ schema ขาด. ไม่เพิ่มค่า `native_reviewed` ใน `translation_status` เพื่อไม่ผสมสถานะการขึ้นเว็บกับระดับการตรวจ.
+
+**Consequences:**
+- ทุก brand session ที่จะเริ่มภาษาอื่นเข้าทาง `/lifya` · deezy เทียบ `availableLocales()` (file tree) กับ page_master เมื่อแตะครั้งถัดไป
+- WordPress (tc-smile-wp) ใช้กฎเนื้อหา/ข้อมูลเดียวกัน ฝั่งเว็บออกแบบรอบแรกกับ operator
+- ยังไม่ทดสอบ: คีย์เวิร์ดรายภาษาบนหน้าบริการ (SOP L3b) · native review · stale detector
+- vth `brand-config.json` `live_languages` ยังเป็น `['th']` — แก้ใน vth session
+
+**References:** `Lifya_Translation_SOP_v1_0.md` · `BROADCAST-2026-11-17-multilingual-rows.md` · DR-009 · DR-048 · DR-076 · DR-083 · vth-biodent commits `ccb3f03` → `990d414`
+
+---
 
 ### [DR-083] — Person Authority Layer: แพทย์หนึ่งคน หลายแบรนด์ — canonical Person `@id` · reviewer scope เป็นเกต · sameAs registry · referral pathway (2026-10-31)
 
@@ -5731,6 +5760,8 @@ Tables: `seo_website_page_master`, `seo_brand_doctors`, `seo_brand_branches`, `s
 ---
 
 ### [DR-009] — Multilingual Strategy v2 (Two-Tier Pattern) (2026-05-08)
+
+> ⚠️ **Tier 2 (page rows) superseded by DR-087 (2026-11-26)** — no `translation_group_id`; see `Lifya_Translation_SOP_v1_0.md` §2. Tier 1 unchanged.
 
 **Status:** Locked  
 **Bible Reference:** Part 28 (entire)  
