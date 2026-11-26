@@ -1,0 +1,15 @@
+{
+  "_doc": "Copy to web/src/data/locale-fonts.json and keep only the locales the brand ships. This is vth-biodent's plan (2026-11-26). Self-hosted locale webfonts (Lì'fya, DR-087). Read by eywa-protocol-spec/scripts/i18n-gates/subset-locale-fonts.py and check-fonts.py; paths are relative to web/. Sources (SIL OFL 1.1, not in the repo): NotoSansJP[wght], NotoSansArabic[wdth,wght], NotoSansMyanmar[wdth,wght], Inter[opsz,wght] from github.com/google/fonts; PretendardVariable.woff2 from github.com/orioncactus/pretendard v1.3.9.",
+  "source_dir": "/Volumes/SSD NN/CLAUDE AI/tmp/<brand>-fonts-src",
+  "out_dir": "public/fonts",
+  "css": "src/styles/fonts.css",
+  "coverage": "src/data/font-coverage.json",
+  "dist": "dist",
+  "faces": [
+    { "locale": "ru", "src": "Inter-opsz-wght.ttf", "out": "inter/Inter-cyrillic.woff2", "ranges": ["LATIN", "CYRILLIC"], "limits": { "wght": [400, 700], "opsz": 14 } },
+    { "locale": "ar", "src": "NotoSansArabic-wdth-wght.ttf", "out": "noto-sans-arabic/NotoSansArabic.woff2", "ranges": ["ARABIC", "LATIN"], "limits": { "wght": [400, 700], "wdth": 100 }, "all_features": true },
+    { "locale": "my", "src": "NotoSansMyanmar-wdth-wght.ttf", "out": "noto-sans-myanmar/NotoSansMyanmar.woff2", "ranges": ["MYANMAR"], "limits": { "wght": [400, 700], "wdth": 100 }, "all_features": true },
+    { "locale": "ja", "src": "NotoSansJP-wght.ttf", "out": "noto-sans-jp/NotoSansJP-site.woff2", "ranges": ["LATIN", "JA_BASE"], "limits": { "wght": [400, 700] }, "scan": "cjk" },
+    { "locale": "ko", "src": "PretendardVariable.woff2", "out": "pretendard/Pretendard-site.woff2", "ranges": ["LATIN", "KO_BASE"], "limits": { "wght": [400, 700] }, "scan": "hangul" }
+  ]
+}

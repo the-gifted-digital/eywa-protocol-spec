@@ -42,7 +42,7 @@ EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** 
 | `Keyword_Assignment_SOP_v1_0.md` | SOP — เลือกคีย์เวิร์ดหลัก/รอง ผูกเข้าหน้า (DR-043) + บทเรียน L1–L23 | ~540 | 🔒 Active (v1.3) |
 | `Citation_Pool_SOP_v1_0.md` | SOP — สร้าง/ตรวจ/ผูก citation (DR-044) + บทเรียน C1–C20 | ~160 | 🔒 Active (v1.2) |
 | `Entity_Identity_SOP_v1_0.md` | SOP — ICD · Wikidata · Wikipedia → schema markup (DR-050) · สามด่านก่อนเชื่อ identifier + one-store-per-fact | ~200 | 🔒 Active (v1.0) |
-| `Lifya_Translation_SOP_v1_0.md` | **Lì'fya** — ระบบแปลหน้าเว็บทุกแบรนด์ (DR-087) · หนึ่งแถวหนึ่งภาษา · transcreate · ตรวจสองชั้น · glossary ต่อแบรนด์ · กับดัก 26 ข้อ · เรียกด้วย `/lifya` | ~200 | 🔒 Active (v1.0) |
+| `Lifya_Translation_SOP_v1_0.md` | **Lì'fya** — ระบบแปลหน้าเว็บทุกแบรนด์ (DR-087) · หนึ่งแถวหนึ่งภาษา · transcreate · ตรวจสองชั้น · glossary ต่อแบรนด์ · กับดัก 26 ข้อ · เกตกลาง `scripts/i18n-gates/` · เรียกด้วย `/lifya` | ~200 | 🔒 Active (v1.1) |
 | `Person_Authority_SOP_v1_0.md` | SOP — authority ระดับบุคคลของแพทย์ข้ามแบรนด์ (DR-083) · canonical Person `@id` + sameAs registry · reviewer scope เป็นเกต · referral pathway | ~130 | 🔒 Active (v1.0) |
 | `Pamrel_Content_Writing_SOP_v1_0.md` | **PAMREL** — ระบบเขียนคอนเทนต์ทั้งชุด (DR-045) · pipeline 6 ขั้น + หลักการ P1–P12 + keyword veto + สัญญาของเกต | ~230 | 🔒 Active (v1.0) |
 | `verify-citation-locators.py` | ยิง PMID/DOI กลับไปถาม PubMed + Crossref คืน verdict (DR-044 ขั้นที่ 2) | ~150 | 🧰 Tool |
@@ -63,7 +63,7 @@ EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** 
 ## 🆕 Latest Update — Bible v3.44 (2026-11-26)
 
 **Current spec stack — brands bump to these versions:**
-**Bible v3.44** · **Schema v1.29** · **Handover v1.19** · **Decision Records v1.51** · **Content_Templates v1.9** · **PHASE_1 v1.9** · **Lifya_Translation_SOP v1.0**
+**Bible v3.44** · **Schema v1.29** · **Handover v1.19** · **Decision Records v1.51** · **Content_Templates v1.9** · **PHASE_1 v1.9** · **Lifya_Translation_SOP v1.1**
 
 **DR-087 (Accepted 2026-11-26):** **Lì'fya — translation system for every brand.** Start any translation with `/lifya <page> <locales>` (skill `eywa-lifya`), which routes to [`Lifya_Translation_SOP_v1_0.md`](./Lifya_Translation_SOP_v1_0.md): one page_master row per page per language (`<fp>-<locale>`, `zh-cn`, `translation_status` on translation rows only), transcreation rules, self-check → per-language reviewer → operator ruling in the brand glossary, and 26 traps from the vth-biodent pilot (63 pages, 10 languages). Replaces DR-009 Tier 2 for pages. Schema unchanged.
 

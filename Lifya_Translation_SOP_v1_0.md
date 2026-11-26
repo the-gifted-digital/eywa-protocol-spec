@@ -1,4 +1,4 @@
-# Lì'fya — Translation SOP — v1.0 (universal)
+# Lì'fya — Translation SOP — v1.1 (universal)
 
 > **Lì'fya** (Na'vi: "ภาษา") = ระบบแปลหน้าเว็บของทุกแบรนด์ EYWA · เรียกด้วย `/lifya <หน้า> <ภาษา>` (skill `eywa-lifya`)
 > Decision: **DR-087** · แทน DR-009 Tier 2 (ส่วน page) · ต่อยอด Bible Part 28
@@ -26,7 +26,7 @@
 | D3 | ภาษาจีน = **`zh-cn`** ทั้ง `page_language` · โฟลเดอร์ · URL `/zh-cn/` (`/zh/*` 301 → `/zh-cn/*`) |
 | D4 | `translation_status` = `pending` · `in_progress` · `live` · `stale` บนแถวคำแปล · **แถวต้นฉบับ = NULL** |
 | D5 | ลงแถวเป็น `status='Planned'` + `translation_status='in_progress'` **ก่อน deploy** → `stamp-live` พลิกเป็น `Live` + `live` เอง · `stamp-live` **ไม่แตะ `stale`** |
-| D6 | คีย์เวิร์ด: `uq_page_master_target_keyword_fp` = หนึ่งคำหนึ่งหน้าทั้งระบบ → แถวคำแปลใช้**คำใหม่ของภาษานั้น** (แถวใหม่ในคลัง ป้าย `…::🇬🇧 en – english::…`) ห้าม re-tag แถวไทย · ยังไม่มีคำ = NULL + `flag_review='structural-exempt'` (DR-048) |
+| D6 | คีย์เวิร์ด: `uq_page_master_target_keyword_fp` = หนึ่งคำหนึ่งหน้าทั้งระบบ → แถวคำแปลใช้**คำใหม่ของภาษานั้น** (แถวใหม่ในคลัง ป้าย `…::🇬🇧 en – english::…`) ห้าม re-tag แถวไทย · ยังไม่มีคำ = NULL + เหตุผลใน `flag_review` (DR-048 · vth ใช้ `structural-exempt` ที่ `check:plan` บังคับ) |
 | D7 | ห้ามคัดลอก: `compliance_max_tier` (generated) · `nav_label` = NULL (unique ต่อแบรนด์) · `sitemap_node_id` = NULL · `target_keyword_fp` / `semantic_keywords_fps` (ของภาษานั้นหรือ NULL) · `parent_page_fp` = `<parent fp>-<locale>` ถ้าแม่มีคำแปล ไม่งั้นชี้แถวไทยของแม่ |
 | D8 | คัดลอกจากต้นฉบับ: cluster, entity, schema type, sitemap_section, node_tier, priority, funnel/intent, conversion_event, tier/compliance ทั้งชุด, `og_style` |
 | D9 | `page_name` เติม ` [EN]` · `canonical_url` = `https://<domain>/<locale>/<url ต้นฉบับ>/` · `reconciliation_notes` บอก: transcreated, ใครร่าง, ตรวจระดับไหน |
@@ -41,7 +41,7 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 - รายการหน้าแปลไฟล์เดียว (Astro: `web/src/data/translated-pages.json` → `{ "<thai path>": ["en", …] }`) ที่ **hreflang · ตัวสลับภาษา · sitemap · check:indexable · stamp-live อ่านร่วมกัน**
 - `check:indexable` แมปแถว `page_language != th` ไปที่ `/<locale>/<url ต้นฉบับ>/` · `stamp-live` stamp แถว locale ด้วย slug เติมท้าย + ตั้ง `translation_status='live'`
 - `multilingual/glossary.md` มีหัวข้อครบตาม §5
-- ฟอนต์ต่อ locale (§4 F1–F4) · route `/<locale>/<slug>/` สร้างเฉพาะหน้าที่อยู่ในรายการ
+- ฟอนต์ต่อ locale (§4 F1–F4) ประกาศใน `web/src/data/locale-fonts.json` · `package.json` ต่อเกตกลาง 4 ตัว (§6) · route `/<locale>/<slug>/` สร้างเฉพาะหน้าที่อยู่ในรายการ
 
 ### L1 — เลือกหน้า + เช็กต้นฉบับ
 
@@ -112,7 +112,7 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 | T4 | override object ของบาง locale ตก key → ข้อความเก่ากลับมา | ทุก locale block ถือค่าเต็ม ไม่พึ่ง fallback |
 | T5 | ภาษาพม่า: ฟอนต์ไม่มีตัวละติน | tagline/ป้ายพม่าไม่ใส่คำละติน |
 | F1 | heading class ผูกฟอนต์ไทย (`font-display-th`) → ภาษาอื่นตกไปฟอนต์เครื่อง | ตรวจ `getComputedStyle(h1).fontFamily` ทุกภาษา |
-| F2 | Google Fonts ja = CSS 344 KB บล็อกการวาด · Pretendard ไม่มี unicode-range | self-host subset (`subset-locale-fonts.py`) |
+| F2 | Google Fonts ja = CSS 344 KB บล็อกการวาด · Pretendard ไม่มี unicode-range | self-host subset (`npm run fonts:subset` → `scripts/i18n-gates/subset-locale-fonts.py`) |
 | F3 | ja/ko subset ขาดตัวอักษรใหม่ → glyph ตัวเดียวเป็นฟอนต์เครื่อง | `check:fonts` ใน CI · re-subset ทุกครั้งที่เพิ่มข้อความ ja/ko · URL ฟอนต์มี content hash (`?v=<sha1>`) |
 | F4 | preload ฟอนต์ locale → FCP 1.9s vs 1.1s | **ไม่ preload** |
 | F5 | ฟอนต์ OG ไม่มี umlaut/ß (LINE Seed TH) | de ใช้ Inter |
@@ -149,14 +149,14 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 | เกต | จับอะไร | สถานะ |
 |---|---|---|
 | `astro check` / type copy module | key ขาด/เกิน | vth มี — มาตรฐาน Astro |
-| `check:indexable` | locale page indexable แต่ไม่มีแถว / แถว Live แต่หน้า noindex | vth มี (local) |
-| `check:plan` | flag_review / structural-exempt | vth มี (local) |
-| `check:fonts` | ja/ko ใช้ตัวที่ subset ไม่มี · stamp ฟอนต์ไม่ตรง | vth มี (local) |
-| hreflang reciprocity | ทุกหน้าในกลุ่มชี้กันครบ + x-default | **ยังไม่มี** — Phase 2 |
-| translated-pages ↔ page_master | รายการหน้าแปลกับแถวในตารางตรงกัน | บางส่วนใน check:indexable — Phase 2 แยกเป็นเกตกลาง |
+| `check:indexable` | locale page indexable แต่ไม่มีแถว / แถว Live แต่หน้า noindex | brand local (vth) |
+| `check:plan` | flag_review / structural-exempt | brand local (vth) |
+| `check:fonts` → `check-fonts.py` | subset ขาดตัวที่หน้าใช้ · stamp `?v=` ฟอนต์ไม่ตรง | **กลาง** |
+| `check:hreflang` → `check-hreflang.py` | ทุกหน้าในกลุ่มชี้กันครบ + ตัวเอง + x-default · ปลายทาง build แล้วและ indexable | **กลาง** |
+| `check:translation-rows` → `check-translation-rows.py` | แถวคำแปลผิด §2 · translated-pages ↔ แถว Live ไม่ตรง | **กลาง** |
 | stale detector | แถวไทย `updated_at` ใหม่กว่าแถวคำแปล | **ยังไม่มี** — Phase 3 |
 
-Phase 2: ย้ายเกต local ของ vth ไป `scripts/i18n-gates/` ใน spec (แบบ `citation-gates`) ให้ทุกแบรนด์ Astro เรียกด้วย `--brand <slug>`
+เกตกลางอยู่ที่ `scripts/i18n-gates/` (README ในนั้น) — แบรนด์ไม่ copy · `package.json` เรียกผ่าน `${EYWA_SPEC:-../../../eywa-protocol-spec}` · ฟอนต์ประกาศใน `web/src/data/locale-fonts.json` (ตัวอย่าง `locale-fonts.example.json`)
 
 ## 7. Query สถานะ
 
@@ -188,4 +188,5 @@ WHERE t.brand_id = '<brand>' AND s.updated_at > t.updated_at AND t.translation_s
 
 | เวอร์ชัน | วันที่ | อะไร |
 |---|---|---|
+| 1.1 | 2026-11-26 | Phase 2: เกตกลาง `scripts/i18n-gates/` (hreflang · translation-rows · fonts) · vth ต่อแล้ว · D6 keyword = NULL + `flag_review` |
 | 1.0 | 2026-11-26 | ฉบับแรก — รวมข้อตกลง 2026-11-17, งาน vth 63 หน้า, กับดัก 26 ข้อ |
