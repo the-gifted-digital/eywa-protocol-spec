@@ -32,8 +32,8 @@ If unsure whether to add or omit, log the decision in `docs/decision-records.md`
 
 ```markdown
 ## Session start — EYWA protocol boards
-1. Read `brand-config.json → protocol_boards.voices_last_read`.
-2. Open `../../eywa-protocol-spec/TREE_OF_VOICES.md` §1 and read every entry newer than that TV number; do each "แบรนด์ต้องทำ" that applies to this brand.
+1. Read `brand-config.json → protocol_boards.voices_last_read` (missing = `TV-000`).
+2. Open `../../eywa-protocol-spec/TREE_OF_VOICES.md` §1 and read every entry newer than that TV number; do each "แบรนด์ต้องทำ" that applies to this brand. Systems registry: `../../eywa-protocol-spec/KELUTRAL.md`.
 3. Stuck or unsure? Check TREE_OF_VOICES §3 (symptom index) before inventing a fix.
 4. Built something other brands could use, or hit a new problem? Add a 🌱 row to TREE_OF_VOICES §5 (and KELUTRAL §4 for a tool/system). Never keep it brand-local silently.
 5. After acting, update this brand's column in TREE_OF_VOICES §2 and bump `voices_last_read`.
