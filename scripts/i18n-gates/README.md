@@ -33,4 +33,6 @@ Verified 2026-11-26: vth 70 pages / 7 clusters 0 findings · 769 source + 63 tra
 the subset tool reproduces vth's committed fonts byte for byte · deezy-dental rows 0 errors,
 153 warnings (W2 — deezy has no `structural-exempt` convention).
 
+Content dates (2026-11-26, SOP v1.3 D10): migration `migrations/2026-11-26_page_content_dates_translation_freshness.sql` adds `content_updated_at` + `content_hash` and the view `v_translation_freshness`; a brand's deploy step hashes each built page's `<main>` text (dates in `<time>` skipped — the same extraction as `check-translation-freshness.py`, vth's JS port verified identical) and dates the change. Once a brand hashes, F1 is a warning: the deploy marks the rows stale itself.
+
 Phase 3 (2026-11-26): `check:translation-freshness` chained after `check:translation-rows`; vth snapshots taken from the build of `89f1186`, when all 63 translations matched their Thai pages (audit 2026-11-26). Proved: a one-word Thai edit fails F1 with the diff.

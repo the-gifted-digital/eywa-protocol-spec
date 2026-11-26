@@ -1,4 +1,4 @@
-# Lì'fya — Translation SOP — v1.2 (universal)
+# Lì'fya — Translation SOP — v1.3 (universal)
 
 > **Lì'fya** (Na'vi: "ภาษา") = ระบบแปลหน้าเว็บของทุกแบรนด์ EYWA · เรียกด้วย `/lifya <หน้า> <ภาษา>` (skill `eywa-lifya`)
 > Decision: **DR-087** · แทน DR-009 Tier 2 (ส่วน page) · ต่อยอด Bible Part 28
@@ -30,6 +30,7 @@
 | D7 | ห้ามคัดลอก: `compliance_max_tier` (generated) · `nav_label` = NULL (unique ต่อแบรนด์) · `sitemap_node_id` = NULL · `target_keyword_fp` / `semantic_keywords_fps` (ของภาษานั้นหรือ NULL) · `parent_page_fp` = `<parent fp>-<locale>` ถ้าแม่มีคำแปล ไม่งั้นชี้แถวไทยของแม่ |
 | D8 | คัดลอกจากต้นฉบับ: cluster, entity, schema type, sitemap_section, node_tier, priority, funnel/intent, conversion_event, tier/compliance ทั้งชุด, `og_style` |
 | D9 | `page_name` เติม ` [EN]` · `canonical_url` = `https://<domain>/<locale>/<url ต้นฉบับ>/` · `reconciliation_notes` บอก: transcreated, ใครร่าง, ตรวจระดับไหน |
+| D10 | **วันที่สามตัว แต่ละตัวมีที่มาเดียว** (operator 2026-11-26): `published_date` = ขึ้นเว็บครั้งแรก (ตั้งครั้งเดียว) · `content_updated_at` = **แก้เนื้อหาครั้งล่าสุด** · `updated_at` = แถวถูกแก้ (audit เท่านั้น ไม่ใช่วันที่เนื้อหา) · deploy ของแบรนด์ (`stamp-live`) hash ข้อความ `<main>` (ข้าม `<time>`) เก็บใน `content_hash` — hash เปลี่ยน = เนื้อหาเปลี่ยน → `content_updated_at` = วันนั้น · **หน้าแปลล้าหลัง = `content_updated_at` ต้นฉบับใหม่กว่าของหน้าแปล** (view `v_translation_freshness`) · หน้าแปลแสดงวันที่ของตัวเอง ไม่ใช่ของไทย |
 
 SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth_fireside_locale_rows.sql` (INSERT…SELECT จากแถวไทย + `WHERE NOT EXISTS` = idempotent + UPDATE `translations_versions_fps` + query ตรวจท้ายไฟล์) · **operator รัน SQL เอง** แล้ว Claude ตรวจด้วย read-only query
 
@@ -99,8 +100,10 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 
 ### L9 — หลัง Live
 
-- แก้หน้าไทยเมื่อไหร่ → ตั้ง `translation_status='stale'` บนแถวคำแปลทั้งหมดของหน้านั้น ในรอบ commit เดียวกัน → แปลตาม → `live`
-- `check-translation-freshness.py` บังคับข้อนี้: เทียบข้อความ `<main>` ของหน้าไทยที่ build แล้วกับ snapshot ที่ commit ไว้ตอนแปล (`web/src/data/translation-sources/<หน้า>.txt`) · ไทยเปลี่ยน + แถวยัง `live` = **FAIL** (พิมพ์ diff + SQL ตั้ง stale) · แปลตามเสร็จ หรือการแก้ไม่กระทบความหมาย → `--accept <path>` แล้ว commit snapshot คู่กับงานแปล (บอกเหตุผลใน commit message)
+- แก้หน้าไทย → deploy → `stamp-live` เห็น hash เปลี่ยน → `content_updated_at` ไทย = วันนั้น → แถวคำแปลที่วันที่เก่ากว่า **เป็น `stale` เอง** และขึ้นใน `v_translation_freshness` เป็น `behind` (ไม่ต้องมีใครจำ ไม่ต้องรัน SQL)
+- แปลตาม → deploy → hash หน้าแปลเปลี่ยน → วันที่หน้าแปล = วันนั้น ≥ ไทย → **กลับเป็น `live` เอง** · แล้ว `npm run gen:translation-dates` + commit ให้หน้าแปลแสดงวันที่ของตัวเอง · `check-translation-freshness.py … --accept <path>` + commit snapshot คู่กับงานแปล
+- ข้อจำกัด: วันที่ละเอียดระดับวัน — แก้ไทยกับแปลตามในวันเดียวกันถือว่าทัน · แก้ภาษาเดียวเพื่อเรื่องอื่น (เช่นคำผิด) ก็ทำให้ภาษานั้นกลับ `live` ได้ — snapshot gate (ข้อความไทยตอนแปล vs ตอนนี้) ยังเตือนจนกว่าจะ `--accept`
+- แบรนด์ที่ deploy ยังไม่ hash: `check-translation-freshness.py` FAIL เมื่อไทยเปลี่ยนแต่แถวยัง `live` (พิมพ์ SQL ตั้ง stale ให้ operator รัน) · เมื่อ hash แล้วเหลือแค่เตือน เพราะ deploy ตั้ง stale เอง
 - รอบตรวจซ้ำใช้ `review_cycle` + `seo_editorial_reviews` ที่มีอยู่ ไม่เพิ่มค่าสถานะใหม่
 
 ## 4. กับดักที่เจอแล้ว (T = ข้อความ · F = ฟอนต์ · R = RTL/bidi · L = layout · D = data/deploy)
@@ -155,7 +158,8 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 | `check:fonts` → `check-fonts.py` | subset ขาดตัวที่หน้าใช้ · stamp `?v=` ฟอนต์ไม่ตรง | **กลาง** |
 | `check:hreflang` → `check-hreflang.py` | ทุกหน้าในกลุ่มชี้กันครบ + ตัวเอง + x-default · ปลายทาง build แล้วและ indexable | **กลาง** |
 | `check:translation-rows` → `check-translation-rows.py` | แถวคำแปลผิด §2 · translated-pages ↔ แถว Live ไม่ตรง | **กลาง** |
-| `check:translation-freshness` → `check-translation-freshness.py` | หน้าไทยเปลี่ยนหลังแปลแต่แถวคำแปลยัง `live` (L9) | **กลาง** |
+| `check:translation-freshness` → `check-translation-freshness.py` | หน้าไทยเปลี่ยนหลังแปลแต่แถวคำแปลยัง `live` (L9) — FAIL ถ้า deploy ยังไม่ hash · เตือนถ้า hash แล้ว | **กลาง** |
+| `stamp-live` (brand) → `content_hash` / `content_updated_at` | ตั้งวันที่เนื้อหา + `stale`/`live` จากวันที่ (D10) · ดูผลที่ `v_translation_freshness` | brand (vth) |
 
 เกตกลางอยู่ที่ `scripts/i18n-gates/` (README ในนั้น) — แบรนด์ไม่ copy · `package.json` เรียกผ่าน `${EYWA_SPEC:-../../../eywa-protocol-spec}` · ฟอนต์ประกาศใน `web/src/data/locale-fonts.json` (ตัวอย่าง `locale-fonts.example.json`)
 
@@ -168,14 +172,15 @@ FROM seo_website_page_master
 WHERE brand_id = '<brand>' AND source_translation_fp IS NOT NULL
 GROUP BY 1,2,3 ORDER BY 1,2,3;
 
--- คำแปลที่ต้นฉบับถูกแก้ทีหลัง (ผู้สมัคร stale)
-SELECT t.page_fingerprint, t.translation_status, s.updated_at AS source_updated, t.updated_at AS translation_updated
-FROM seo_website_page_master t
-JOIN seo_website_page_master s ON s.page_fingerprint = t.source_translation_fp
-WHERE t.brand_id = '<brand>' AND s.updated_at > t.updated_at AND t.translation_status = 'live';
+-- คำแปลที่ตามต้นฉบับไม่ทัน (L9, D10)
+SELECT source_fp, translation_fp, page_language, translation_status,
+       source_content_updated_at, translation_content_updated_at, days_behind
+FROM v_translation_freshness
+WHERE brand_id = '<brand>' AND freshness = 'behind'
+ORDER BY days_behind DESC;
 ```
 
-⚠️ `updated_at` ขยับกับทุก UPDATE (trigger) รวมงาน metadata ที่ไม่ใช่เนื้อหา — query ที่สองเป็นแค่ผู้สมัคร ต้องดู diff ของ copy ไทยใน git ก่อนตั้ง `stale`
+`freshness = 'unknown'` = แบรนด์ยังไม่ตั้งวันที่เนื้อหา (deploy ยังไม่ hash) — ห้ามใช้ `updated_at` แทน เพราะขยับกับทุก UPDATE
 
 ## 8. ต่าง stack
 
@@ -189,6 +194,7 @@ WHERE t.brand_id = '<brand>' AND s.updated_at > t.updated_at AND t.translation_s
 
 | เวอร์ชัน | วันที่ | อะไร |
 |---|---|---|
+| 1.3 | 2026-11-26 | D10 วันที่เนื้อหา: `content_updated_at` + `content_hash` (Schema v1.30) · view `v_translation_freshness` · deploy ตั้ง stale/live เอง · หน้าแปลแสดงวันที่ของตัวเอง · L9 + §7 เขียนใหม่ |
 | 1.2 | 2026-11-26 | Phase 3: stale detector (`check-translation-freshness.py` + snapshot ข้อความไทย) · `REVIEW LEVEL` มาตรฐาน 3 ระดับ + สรุปรายภาษา (native review flag) · vth ต่อแล้ว |
 | 1.1 | 2026-11-26 | Phase 2: เกตกลาง `scripts/i18n-gates/` (hreflang · translation-rows · fonts) · vth ต่อแล้ว · D6 keyword = NULL + `flag_review` |
 | 1.0 | 2026-11-26 | ฉบับแรก — รวมข้อตกลง 2026-11-17, งาน vth 63 หน้า, กับดัก 26 ข้อ |

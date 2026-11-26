@@ -16,7 +16,9 @@ and this gate compares the freshly built Thai page with that snapshot.
 Run from the brand's web/ directory after the build. Needs the Supabase key (read-only).
   F0  listed page has no snapshot                          ERROR — translate, then --accept
   F1  Thai text changed, a translation row is still 'live'  ERROR — prints the diff and the SQL
-                                                             that marks the rows 'stale'
+                                                             that marks the rows 'stale'. Only a
+      WARN once the brand's deploy step hashes content (page_master.content_hash set): then the
+      deploy dates the change and marks the rows stale itself (v_translation_freshness)
   F2  Thai text changed, rows already 'stale'/'in_progress' WARN  — retranslation pending
   F3  Thai text matches the snapshot, a row is 'stale'       WARN  — retranslated? flip it back
 --accept rewrites the snapshot: do it only when every locale of that page matches the Thai text
@@ -39,7 +41,7 @@ ATTR = re.compile(r'\b(?:alt|title|aria-label|placeholder)="([^"]*)"')
 
 
 def page_text(dist, path):
-    """Visible text of <main> (plus alt/title/aria-label), one block per line."""
+    """Visible text of <main> minus <time> dates (plus alt/title/aria-label), one block per line."""
     f = os.path.join(dist, path.strip('/'), 'index.html')
     if not os.path.exists(f):
         sys.exit(f'{f} missing — build first. A gate that cannot run is not a gate that passed.')
@@ -47,7 +49,8 @@ def page_text(dist, path):
     m = re.search(r'<main\b.*?</main>', doc, re.S)
     if not m:
         sys.exit(f'{f}: no <main> — the snapshot needs one landmark to read')
-    body = re.sub(r'<(script|style|template)\b.*?</\1>', ' ', m.group(0), flags=re.S)
+    # <time> is skipped: a date is not content (and stamp-live's hash skips it the same way).
+    body = re.sub(r'<(script|style|template|time)\b.*?</\1>', ' ', m.group(0), flags=re.S)
     attrs = ATTR.findall(body)
     body = re.sub(r'<[^>]+>', ' ', BLOCK.sub('\n', body))
     lines = [re.sub(r'\s+', ' ', html.unescape(x)).strip() for x in body.split('\n')]
@@ -90,9 +93,13 @@ def main():
         return
 
     from eywa_supabase import fetch  # noqa: E402 — only the gate needs the key, not --accept
-    rows = fetch('seo_website_page_master',
-                 'page_fingerprint,page_language,translation_status,source_translation_fp,status,canonical_url',
-                 '&brand_id=eq.' + args.brand, order='page_fingerprint')
+    cols = 'page_fingerprint,page_language,translation_status,source_translation_fp,status,canonical_url'
+    try:  # content_hash arrives with migration 2026-11-26_page_content_dates_translation_freshness.sql
+        rows = fetch('seo_website_page_master', cols + ',content_hash', '&brand_id=eq.' + args.brand,
+                     order='page_fingerprint')
+    except (SystemExit, Exception):
+        rows = fetch('seo_website_page_master', cols, '&brand_id=eq.' + args.brand, order='page_fingerprint')
+    hashed = {r['page_fingerprint'] for r in rows if r.get('content_hash')}
     src = {path_of(r['canonical_url']): r['page_fingerprint'] for r in rows
            if not r['source_translation_fp'] and r['status'] == 'Live' and r['canonical_url']}
     tr = {}
@@ -115,7 +122,13 @@ def main():
             diff = list(difflib.unified_diff(old.splitlines(), cur.splitlines(), 'translated-from', 'thai-now',
                                              lineterm='', n=0))
             shown = '\n      '.join(diff[2:22]) + ('\n      …' if len(diff) > 22 else '')
-            if live:
+            if live and fp in hashed:
+                # The brand's deploy step hashes content and dates it (stamp-live): shipping this marks
+                # the rows stale by itself. Blocking the deploy would stop exactly that from happening.
+                W.append(f'F1 {p}: the Thai text changed since it was translated; {len(live)} row(s) still '
+                         f"'live' — this deploy's stamp-live dates the change and marks them stale. "
+                         f"Changed:\n      {shown}")
+            elif live:
                 E.append(f'F1 {p}: the Thai text changed since it was translated, but {len(live)} row(s) are '
                          f"still 'live'. Changed:\n      {shown}\n    Mark them (operator runs it):\n"
                          f"      UPDATE seo_website_page_master SET translation_status='stale' "

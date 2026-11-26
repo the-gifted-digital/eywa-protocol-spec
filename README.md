@@ -8,7 +8,7 @@
 
 <!-- Badges (render on GitHub.com): -->
 [![Bible](https://img.shields.io/badge/Bible-v3.44-blue?style=flat-square)](./EYWA_PROTOCOL_v3_33.md)
-[![Schema](https://img.shields.io/badge/Schema-v1.29-green?style=flat-square)](./Schema_Overview_EYWA_v1_23.md)
+[![Schema](https://img.shields.io/badge/Schema-v1.30-green?style=flat-square)](./Schema_Overview_EYWA_v1_23.md)
 [![Migrations](https://img.shields.io/badge/Migrations-Phase%201A%20Built-success?style=flat-square)](./migrations/README.md)
 [![Phase](https://img.shields.io/badge/Phase-1%20Foundation-orange?style=flat-square)](./PHASE_1_DECISIONS.md)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)]()
@@ -40,7 +40,7 @@ EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** 
 | `EYWA_HANDOVER.md` | Operating manual for Claude/AI | ~3,100 | 🔒 Active (v1.19) |
 | `DECISION_RECORDS.md` | Architecture decision log | ~5,300 | 🔒 Active (v1.51) |
 | `Keyword_Assignment_SOP_v1_0.md` | SOP — เลือกคีย์เวิร์ดหลัก/รอง ผูกเข้าหน้า (DR-043) + บทเรียน L1–L23 | ~540 | 🔒 Active (v1.3) |
-| `Citation_Pool_SOP_v1_0.md` | SOP — สร้าง/ตรวจ/ผูก citation (DR-044) + บทเรียน C1–C20 | ~160 | 🔒 Active (v1.2) |
+| `Citation_Pool_SOP_v1_0.md` | SOP — สร้าง/ตรวจ/ผูก citation (DR-044) + บทเรียน C1–C20 | ~160 | 🔒 Active (v1.3) |
 | `Entity_Identity_SOP_v1_0.md` | SOP — ICD · Wikidata · Wikipedia → schema markup (DR-050) · สามด่านก่อนเชื่อ identifier + one-store-per-fact | ~200 | 🔒 Active (v1.0) |
 | `Lifya_Translation_SOP_v1_0.md` | **Lì'fya** — ระบบแปลหน้าเว็บทุกแบรนด์ (DR-087) · หนึ่งแถวหนึ่งภาษา · transcreate · ตรวจสองชั้น · glossary ต่อแบรนด์ · กับดัก 26 ข้อ · เกตกลาง `scripts/i18n-gates/` · เรียกด้วย `/lifya` | ~200 | 🔒 Active (v1.2) |
 | `Person_Authority_SOP_v1_0.md` | SOP — authority ระดับบุคคลของแพทย์ข้ามแบรนด์ (DR-083) · canonical Person `@id` + sameAs registry · reviewer scope เป็นเกต · referral pathway | ~130 | 🔒 Active (v1.0) |
@@ -63,7 +63,7 @@ EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** 
 ## 🆕 Latest Update — Bible v3.44 (2026-11-26)
 
 **Current spec stack — brands bump to these versions:**
-**Bible v3.44** · **Schema v1.29** · **Handover v1.19** · **Decision Records v1.51** · **Content_Templates v1.9** · **PHASE_1 v1.9** · **Lifya_Translation_SOP v1.2**
+**Bible v3.44** · **Schema v1.30** · **Handover v1.19** · **Decision Records v1.51** · **Content_Templates v1.9** · **PHASE_1 v1.9** · **Lifya_Translation_SOP v1.3**
 
 **DR-087 (Accepted 2026-11-26):** **Lì'fya — translation system for every brand.** Start any translation with `/lifya <page> <locales>` (skill `eywa-lifya`), which routes to [`Lifya_Translation_SOP_v1_0.md`](./Lifya_Translation_SOP_v1_0.md): one page_master row per page per language (`<fp>-<locale>`, `zh-cn`, `translation_status` on translation rows only), transcreation rules, self-check → per-language reviewer → operator ruling in the brand glossary, and 26 traps from the vth-biodent pilot (63 pages, 10 languages). Replaces DR-009 Tier 2 for pages. Schema unchanged.
 
