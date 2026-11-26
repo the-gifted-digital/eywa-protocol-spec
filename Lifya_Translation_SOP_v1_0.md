@@ -1,4 +1,4 @@
-# Lì'fya — Translation SOP — v1.1 (universal)
+# Lì'fya — Translation SOP — v1.2 (universal)
 
 > **Lì'fya** (Na'vi: "ภาษา") = ระบบแปลหน้าเว็บของทุกแบรนด์ EYWA · เรียกด้วย `/lifya <หน้า> <ภาษา>` (skill `eywa-lifya`)
 > Decision: **DR-087** · แทน DR-009 Tier 2 (ส่วน page) · ต่อยอด Bible Part 28
@@ -41,7 +41,7 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 - รายการหน้าแปลไฟล์เดียว (Astro: `web/src/data/translated-pages.json` → `{ "<thai path>": ["en", …] }`) ที่ **hreflang · ตัวสลับภาษา · sitemap · check:indexable · stamp-live อ่านร่วมกัน**
 - `check:indexable` แมปแถว `page_language != th` ไปที่ `/<locale>/<url ต้นฉบับ>/` · `stamp-live` stamp แถว locale ด้วย slug เติมท้าย + ตั้ง `translation_status='live'`
 - `multilingual/glossary.md` มีหัวข้อครบตาม §5
-- ฟอนต์ต่อ locale (§4 F1–F4) ประกาศใน `web/src/data/locale-fonts.json` · `package.json` ต่อเกตกลาง 4 ตัว (§6) · route `/<locale>/<slug>/` สร้างเฉพาะหน้าที่อยู่ในรายการ
+- ฟอนต์ต่อ locale (§4 F1–F4) ประกาศใน `web/src/data/locale-fonts.json` · `package.json` ต่อเกตกลาง 5 ตัว + snapshot ข้อความไทยของหน้าที่แปลแล้ว (§6) · route `/<locale>/<slug>/` สร้างเฉพาะหน้าที่อยู่ในรายการ
 
 ### L1 — เลือกหน้า + เช็กต้นฉบับ
 
@@ -73,7 +73,7 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 1. **Self-check** ของผู้ร่าง: ทุกตัวเลข/เวลา/เบอร์/ชื่อ/คุณวุฒิ ตรงต้นฉบับ · ไม่มี caveat หาย · glossary ถูกใช้
 2. **Reviewer รายภาษา**: subagent หนึ่งตัวต่อภาษา อ่านคู่กับต้นฉบับไทย + glossary · รายงานเป็นรายการ (meaning slip / calque / register / term inconsistency / claim drift) — ไม่แก้เอง
 3. **Operator ruling**: ข้อที่ reviewer ไม่ลงตัว → operator ตัดสิน → **บันทึกลง glossary §5.3 ทันที** (ไม่ใช่แค่ใน commit message)
-4. ระดับการตรวจบันทึกใน `reconciliation_notes` + commit: `machine-drafted, self-checked` / `+ per-language review` / `native-reviewed (<ชื่อ>, <วันที่>)`
+4. ระดับการตรวจ: ทุกแถวคำแปลมีหนึ่งบรรทัดใน `reconciliation_notes` — `REVIEW LEVEL (Lì'fya L4): <ระดับ> — <รายละเอียด>` · ระดับ = `machine-drafted` (self-check อย่างเดียว) · `agent-reviewed` (+ reviewer รายภาษา) · `native-reviewed` (เจ้าของภาษาอ่านแล้ว — ใส่ชื่อ + วันที่) · `check-translation-rows.py` อ่านคำแรกหลัง `:` และสรุปรายภาษา (native review flag) · ไม่มีบรรทัดนี้ = W1
 
 ### L5 — ต่อเข้าเว็บ
 
@@ -100,6 +100,7 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 ### L9 — หลัง Live
 
 - แก้หน้าไทยเมื่อไหร่ → ตั้ง `translation_status='stale'` บนแถวคำแปลทั้งหมดของหน้านั้น ในรอบ commit เดียวกัน → แปลตาม → `live`
+- `check-translation-freshness.py` บังคับข้อนี้: เทียบข้อความ `<main>` ของหน้าไทยที่ build แล้วกับ snapshot ที่ commit ไว้ตอนแปล (`web/src/data/translation-sources/<หน้า>.txt`) · ไทยเปลี่ยน + แถวยัง `live` = **FAIL** (พิมพ์ diff + SQL ตั้ง stale) · แปลตามเสร็จ หรือการแก้ไม่กระทบความหมาย → `--accept <path>` แล้ว commit snapshot คู่กับงานแปล (บอกเหตุผลใน commit message)
 - รอบตรวจซ้ำใช้ `review_cycle` + `seo_editorial_reviews` ที่มีอยู่ ไม่เพิ่มค่าสถานะใหม่
 
 ## 4. กับดักที่เจอแล้ว (T = ข้อความ · F = ฟอนต์ · R = RTL/bidi · L = layout · D = data/deploy)
@@ -154,7 +155,7 @@ SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth
 | `check:fonts` → `check-fonts.py` | subset ขาดตัวที่หน้าใช้ · stamp `?v=` ฟอนต์ไม่ตรง | **กลาง** |
 | `check:hreflang` → `check-hreflang.py` | ทุกหน้าในกลุ่มชี้กันครบ + ตัวเอง + x-default · ปลายทาง build แล้วและ indexable | **กลาง** |
 | `check:translation-rows` → `check-translation-rows.py` | แถวคำแปลผิด §2 · translated-pages ↔ แถว Live ไม่ตรง | **กลาง** |
-| stale detector | แถวไทย `updated_at` ใหม่กว่าแถวคำแปล | **ยังไม่มี** — Phase 3 |
+| `check:translation-freshness` → `check-translation-freshness.py` | หน้าไทยเปลี่ยนหลังแปลแต่แถวคำแปลยัง `live` (L9) | **กลาง** |
 
 เกตกลางอยู่ที่ `scripts/i18n-gates/` (README ในนั้น) — แบรนด์ไม่ copy · `package.json` เรียกผ่าน `${EYWA_SPEC:-../../../eywa-protocol-spec}` · ฟอนต์ประกาศใน `web/src/data/locale-fonts.json` (ตัวอย่าง `locale-fonts.example.json`)
 
@@ -188,5 +189,6 @@ WHERE t.brand_id = '<brand>' AND s.updated_at > t.updated_at AND t.translation_s
 
 | เวอร์ชัน | วันที่ | อะไร |
 |---|---|---|
+| 1.2 | 2026-11-26 | Phase 3: stale detector (`check-translation-freshness.py` + snapshot ข้อความไทย) · `REVIEW LEVEL` มาตรฐาน 3 ระดับ + สรุปรายภาษา (native review flag) · vth ต่อแล้ว |
 | 1.1 | 2026-11-26 | Phase 2: เกตกลาง `scripts/i18n-gates/` (hreflang · translation-rows · fonts) · vth ต่อแล้ว · D6 keyword = NULL + `flag_review` |
 | 1.0 | 2026-11-26 | ฉบับแรก — รวมข้อตกลง 2026-11-17, งาน vth 63 หน้า, กับดัก 26 ข้อ |

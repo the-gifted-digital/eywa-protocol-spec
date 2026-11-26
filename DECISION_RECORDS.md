@@ -47,7 +47,7 @@
 4. **ตรวจสองชั้น + บันทึกระดับ:** self-check → reviewer รายภาษา → operator ruling ลง glossary ทันที · ระดับการตรวจ (`machine-drafted` / `per-language review` / `native-reviewed`) อยู่ใน `reconciliation_notes`
 5. **หน้าที่ยังไม่แปลไม่มีอยู่:** ไม่อยู่ในรายการหน้าแปล = 301/noindex + ไม่อยู่ใน hreflang
 6. **Glossary ต่อแบรนด์** (`multilingual/glossary.md`: never_translate · term table · rulings · uncertain) · สถานะต่อหน้า query จาก page_master ไม่เก็บใน markdown
-7. **เกต:** เกตของ vth เป็นต้นแบบ · Phase 2 ย้ายเป็นเกตกลาง `scripts/i18n-gates/` · Phase 3 stale detector
+7. **เกต:** เกตของ vth เป็นต้นแบบ · Phase 2 ย้ายเป็นเกตกลาง `scripts/i18n-gates/` · Phase 3 stale detector (snapshot ข้อความไทย) + `REVIEW LEVEL` 3 ระดับ — ทำแล้ว 2026-11-26 (SOP v1.2)
 
 **Rationale:** SOP + skill แทนตาราง/สถานะใหม่ เพราะคอลัมน์ที่มีพอแล้ว (ข้อตกลง 2026-11-17 ผ่านการใช้จริง 63 หน้า) ปัญหาที่เหลือคือความรู้กระจาย ไม่ใช่ schema ขาด. ไม่เพิ่มค่า `native_reviewed` ใน `translation_status` เพื่อไม่ผสมสถานะการขึ้นเว็บกับระดับการตรวจ.
 

@@ -8,7 +8,8 @@ directory. SOP: `Lifya_Translation_SOP_v1_0.md` §6.
 | script | needs | fails when |
 |---|---|---|
 | `check-hreflang.py` | a build (`dist/`) | a page lacks itself or x-default in its alternates · an alternate points at a page that is not built or is noindex · two pages in a cluster list different alternates · a hreflang repeats. `--self-test` proves it on a fake site |
-| `check-translation-rows.py --brand <slug> [--list src/data/translated-pages.json]` | Supabase key | a translation row breaks the row convention (fp/slug `-<locale>`, source links, `translation_status` vocabulary, NULL on source rows, Live ↔ `live`, nav/sitemap NULL, no bare `zh`) · the translated-pages list and Live rows disagree. Warns on missing review level / keyword without `flag_review` |
+| `check-translation-rows.py --brand <slug> [--list src/data/translated-pages.json]` | Supabase key | a translation row breaks the row convention (fp/slug `-<locale>`, source links, `translation_status` vocabulary, NULL on source rows, Live ↔ `live`, nav/sitemap NULL, no bare `zh`) · the translated-pages list and Live rows disagree. Warns on a missing `REVIEW LEVEL (Lì'fya L4): machine-drafted\|agent-reviewed\|native-reviewed` line / keyword without `flag_review`, and prints the review level per locale (native-review flag) |
+| `check-translation-freshness.py --brand <slug> --list …` | a build + Supabase key | a listed Thai page's built `<main>` text differs from its committed snapshot (`src/data/translation-sources/<page>.txt`) while a translation row is still `live` — prints the diff and the `stale` SQL. `--accept <path>` / `--accept-all` rewrites the snapshot once the translations match again |
 | `subset-locale-fonts.py` | fontTools + brotli, font sources | (tool, not a gate) cuts the brand's self-hosted locale fonts from `web/src/data/locale-fonts.json`, stamps `?v=<hash>` into fonts.css, writes the coverage file |
 | `check-fonts.py` | a build | a page uses a character its subset font lacks · a font URL in fonts.css carries a stale hash |
 
@@ -32,4 +33,4 @@ Verified 2026-11-26: vth 70 pages / 7 clusters 0 findings · 769 source + 63 tra
 the subset tool reproduces vth's committed fonts byte for byte · deezy-dental rows 0 errors,
 153 warnings (W2 — deezy has no `structural-exempt` convention).
 
-Not here yet (Phase 3): stale detector (Thai row edited after its translations), native-review flag.
+Phase 3 (2026-11-26): `check:translation-freshness` chained after `check:translation-rows`; vth snapshots taken from the build of `89f1186`, when all 63 translations matched their Thai pages (audit 2026-11-26). Proved: a one-word Thai edit fails F1 with the diff.

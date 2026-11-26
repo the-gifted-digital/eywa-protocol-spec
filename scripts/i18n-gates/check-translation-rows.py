@@ -19,7 +19,8 @@ Row rules (every brand):
 With --list (the brand's one list of translated pages, {"pages": {"<thai path>": ["en", ...]}}):
   L1  every listed (path, locale) has a translation row
   L2  every Live translation row is listed
-Warnings (do not fail): W1 review level missing from reconciliation_notes ·
+Warnings (do not fail): W1 no 'REVIEW LEVEL (Lì'fya L4): <level>' line in reconciliation_notes,
+  level = machine-drafted | agent-reviewed | native-reviewed (the first word after the colon) ·
   W2 no target keyword and no flag_review saying why (vth uses 'structural-exempt').
 Exit 1 on any finding.
 """
@@ -34,6 +35,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from eywa_supabase import fetch  # noqa: E402
 
 VOCAB = {'pending', 'in_progress', 'live', 'stale'}
+LEVELS = ('machine-drafted', 'agent-reviewed', 'native-reviewed')
+LEVEL_RE = re.compile(r'REVIEW LEVEL[^:\n]*:\s*(%s)' % '|'.join(LEVELS))
 COLS = ('page_fingerprint,slug,page_language,translation_status,source_translation_fp,'
         'translations_versions_fps,status,canonical_url,parent_page_fp,target_keyword_fp,'
         'flag_review,nav_label,sitemap_node_id,reconciliation_notes')
@@ -57,6 +60,7 @@ def main():
     src = [r for r in rows if not r['source_translation_fp']]
     tr = [r for r in rows if r['source_translation_fp']]
     E, W = [], []
+    levels = {}  # locale -> {level: count}, Live rows only
 
     for r in src:
         if r['translation_status'] is not None:
@@ -92,9 +96,13 @@ def main():
             W.append(f'W2 {fp}: no keyword and no flag_review saying it is deliberate (DR-048)')
         if r['parent_page_fp'] and r['parent_page_fp'] not in by:
             E.append(f"R7 {fp}: parent {r['parent_page_fp']} not found")
-        notes = (r['reconciliation_notes'] or '').lower()
-        if not re.search(r'self-checked|review', notes):
-            W.append(f'W1 {fp}: review level not recorded in reconciliation_notes (SOP L4)')
+        m = LEVEL_RE.search(r['reconciliation_notes'] or '')
+        if not m:
+            W.append(f"W1 {fp}: no 'REVIEW LEVEL (Lì'fya L4): machine-drafted|agent-reviewed|native-reviewed' "
+                     f'in reconciliation_notes (SOP L4)')
+        if r['status'] == 'Live':
+            lv = levels.setdefault(loc, {})
+            lv[m.group(1) if m else 'unrecorded'] = lv.get(m.group(1) if m else 'unrecorded', 0) + 1
 
     if args.list:
         pages = json.load(open(args.list, encoding='utf-8'))['pages']
@@ -119,6 +127,10 @@ def main():
     for e in E:
         print('ERROR', e)
     langs = sorted({r['page_language'] for r in tr})
+    if levels:
+        print('review level of Live translations (native review flag):')
+        for loc in sorted(levels):
+            print(f'  {loc:6} ' + ' · '.join(f'{k} {v}' for k, v in sorted(levels[loc].items())))
     print(f'check-translation-rows {args.brand}: {len(src)} source, {len(tr)} translation rows '
           f'({", ".join(langs) or "none"}), {len(E)} error(s), {len(W)} warning(s)')
     sys.exit(1 if E else 0)
