@@ -28,6 +28,8 @@
 **References:** Related Bible sections, related DRs, external sources.
 ```
 
+> 🌿 **ทุก DR ใหม่ต้องมีเรื่องคู่กันใน [`TREE_OF_VOICES.md`](./TREE_OF_VOICES.md) §1 ในคอมมิตเดียวกัน** (ทำไม · แก้อย่างไร · แบรนด์ต้องทำอะไร + แถวในตารางรับทราบถ้าแบรนด์ต้องทำ). ถ้า DR สร้างหรือเปลี่ยนสถานะระบบ ให้แก้การ์ดใน [`KELUTRAL.md`](./KELUTRAL.md) ด้วย. ก่อนจองเลข DR ให้เช็ค branch ที่ยังไม่ merge (`git branch -r --no-merged main`) — DR-084..086 เคยชนแบบนี้
+
 ---
 
 ## Decisions Log

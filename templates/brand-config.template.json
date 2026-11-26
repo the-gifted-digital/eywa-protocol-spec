@@ -1,8 +1,9 @@
 {
   "$schema": "https://eywa-protocol.thegifteddigital.com/schemas/brand-config-v1.json",
   "_doc": "Brand-level configuration for {BRAND_NAME} — EYWA Protocol implementation. Replace {PLACEHOLDERS} with actual values. Fields with TBD = pending operator info. See Bible §25.6 for field details.",
-  "_template_version": "1.9",
-  "_template_last_updated": "2026-10-24",
+  "_template_version": "1.10",
+  "_template_last_updated": "2026-11-26",
+  "_template_v1_10_changes": "Added protocol_boards block (voices_last_read + kelutral_systems) for the two new protocol boards: KELUTRAL.md (official systems registry) and TREE_OF_VOICES.md (lessons/changes board with per-brand acknowledgement matrix). Bootstrap Step 0 + brand CLAUDE.md session-start block. eywa_spec_snapshot NOT refreshed in this change (still Bible 3.42 / DR 1.49 — pre-existing lag behind Bible 3.44 / DR 1.51).",
   "_template_v1_1_changes": "Added brand_structure (DR-032 Locked 2026-05-25) — every brand picks monolithic | multi_center upfront. Added centers[] + parent_network conditional blocks for multi_center brands. See eywa-vitality-hospital/brand-config.json for canonical multi_center example.",
   "_template_v1_2_changes": "Refreshed eywa_spec_snapshot defaults to the latest stack (Bible 3.24 / Schema 1.20 / Templates 1.8 / Handover 1.18 / DR 1.20) as of 2026-06-03; locked/proposed DR sets updated — DR-001..022 + 024/025/028..034 Locked, DR-026 Proposed (lock target 2026-06-21), DR-023/027 reserved/future.",
   "_template_v1_3_changes": "Refreshed eywa_spec_snapshot to Bible 3.26 / Schema 1.21 / DR 1.22 (2026-06-04); added DR-035 (image storage, Astro) + DR-036 (condition/symptom CPT split) to drs_locked_at_snapshot; DR-026 remains the only Proposed. Added tier_1_active.symptom=true — Tier-1 Core is now 9 CPTs per DR-036 (symptom is its own always-on CPT, sibling to condition).",
@@ -170,6 +171,21 @@
     "config_version": "1.0",
     "created_at": "{YYYY-MM-DD}",
     "last_updated_at": "{YYYY-MM-DD}"
+  },
+
+  "protocol_boards": {
+    "_doc": "Bootstrap Step 0. voices_last_read = highest TREE_OF_VOICES.md entry this brand has read and acted on; every session reads only newer entries, then bumps this. kelutral_systems = systems from KELUTRAL.md this brand runs (status per brand: on | planned | off).",
+    "voices_last_read": "TV-000",
+    "voices_last_read_at": "{YYYY-MM-DD}",
+    "kelutral_systems": {
+      "tsaheylu": "{on | planned | off}",
+      "pamrel": "{on | planned | off}",
+      "lifya": "{on | planned | off}",
+      "ayrel": "{on | planned | off}",
+      "page_change_history": "{on | planned | off}",
+      "clinical_contraindication_layer": "{on | planned | off}",
+      "person_authority": "{on | planned | off}"
+    }
   },
 
   "eywa_spec_snapshot": {

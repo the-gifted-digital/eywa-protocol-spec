@@ -1,0 +1,351 @@
+# 🌿 Tree of Voices — กระดานบทเรียน การตัดสินใจ และการเปลี่ยนแปลงของ EYWA Protocol
+
+> **Utral Aymokriyä** (Na'vi: *Tree of Voices* — ต้นไม้ที่ได้ยินเสียงบรรพบุรุษ) · ทุกบทเรียนที่แบรนด์หนึ่งเจอ แบรนด์อื่นต้องได้ยิน
+> **Last Updated:** 2026-11-26 · **Board version:** 1.0
+> **คู่กัน:** [`KELUTRAL.md`](KELUTRAL.md) — ทะเบียนระบบ (มีอะไร · ใช้อย่างไร). หน้านี้ตอบ **อะไรเปลี่ยน · ทำไม · แก้อย่างไร · แบรนด์ต้องทำอะไร**. รายละเอียดเต็มอยู่ใน DR / BROADCAST / SOP ที่แต่ละเรื่องชี้
+
+---
+
+## 🔴 กฎของทุก session (ทุกแบรนด์ ทุก agent)
+
+1. **เปิด session ใหม่** → อ่าน §1 "เรื่องใหม่" เฉพาะเรื่องที่ใหม่กว่า `brand-config.json → protocol_boards.voices_last_read` ของแบรนด์ แล้วทำ "แบรนด์ต้องทำ" ที่เกี่ยว
+2. **ติดปัญหา / มีข้อสงสัย** → เปิด §3 "ดัชนีอาการ" ก่อนลงมือแก้เอง — อาจมีแบรนด์อื่นแก้ไว้แล้ว
+3. **ทำตามเรื่องไหนแล้ว** → แก้ช่องของแบรนด์ใน §2 ตารางรับทราบ (commit ใน protocol repo) และเลื่อน `voices_last_read`
+4. **เจอปัญหาใหม่ / สร้างของใหม่ที่แบรนด์อื่นน่าใช้** → เพิ่มเรื่อง 🌱 ที่ §5 (ไม่ต้องรอ DR) — ห้ามเก็บไว้ใน repo แบรนด์เงียบ ๆ
+5. **ออก DR หรือ BROADCAST ใหม่** → ต้องเพิ่มเรื่องที่ §1 ในคอมมิตเดียวกัน (อยู่ใน version-bump fan-out แล้ว — ดู `templates/NEW_BRAND_BOOTSTRAP.md`)
+
+**ประเภทเรื่อง**
+| ป้าย | ความหมาย |
+|---|---|
+| 🆕 | ระบบใหม่ หรือระบบขึ้นสถานะ (รายละเอียดวิธีใช้ → การ์ดใน Kelutral) |
+| 🔧 | schema / ตาราง / คอลัมน์ / view เปลี่ยน |
+| 🩹 | พบปัญหา → สาเหตุ → ทางแก้ |
+| ⚖️ | การตัดสินใจ / กฎ / คำศัพท์ |
+| 🌱 | บทเรียนหรือของจากแบรนด์ ยังไม่ผ่าน DR (§5) |
+
+**รูปแบบเรื่อง** (เพิ่มเรื่องใหม่ไว้บนสุดของ §1)
+```
+### TV-NNN · YYYY-MM-DD · <ป้าย> <หัวเรื่อง>
+- **จาก:** protocol | <brand>   · **ถึง:** ทุกแบรนด์ | <กลุ่ม>   · **อ้างอิง:** DR-xxx · BROADCAST-… · SOP §…
+- **ทำไม:** ปัญหาหรือเหตุผล 1–2 บรรทัด (ถ้าเป็น 🩹: อาการ → สาเหตุ)
+- **เปลี่ยนอะไร / แก้อย่างไร:** 1–3 บรรทัด
+- **ได้อะไร:** ประโยชน์ต่องาน
+- **แบรนด์ต้องทำ:** สิ่งที่ต้องทำใน repo แบรนด์ หรือ "ไม่ต้องทำ (เปลี่ยนที่ DB กลางแล้ว)"
+```
+
+---
+
+## §1 เรื่องใหม่ → เก่า
+
+### TV-034 · 2026-11-26 · 🆕 เปิดกระดาน Kelutral + Tree of Voices
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** `KELUTRAL.md` · `TREE_OF_VOICES.md`
+- **ทำไม:** ระบบและบทเรียนกระจายอยู่ใน DR 87 ข้อ (6.6k บรรทัด), BROADCAST 20 ไฟล์ และ repo แบรนด์ — ไม่มีใครรู้ว่าแบรนด์ไหนรับทราบอะไร และหลายของที่แบรนด์สร้างไม่เคยขึ้น protocol (สำรวจพบ 20 รายการ — Kelutral §4)
+- **เปลี่ยนอะไร:** ทะเบียนระบบ 1 หน้า + กระดานบทเรียน 1 หน้า + ตารางรับทราบรายแบรนด์ + ผูกเข้า Bootstrap และ `brand-config.json → protocol_boards`
+- **ได้อะไร:** เปิด session แล้วอ่านแค่เรื่องที่ใหม่กว่าครั้งก่อน · ติดปัญหาแล้วหาบทเรียนเดิมได้จากดัชนีอาการ
+- **แบรนด์ต้องทำ:** เพิ่ม `protocol_boards` ใน `brand-config.json` · เพิ่มบรรทัด session-start ใน `CLAUDE.md` ของแบรนด์ (ข้อความอยู่ใน Bootstrap Step 0) · ติ๊กตาราง §2 ของแบรนด์ตัวเอง
+
+### TV-033 · 2026-11-26 · 🆕 Lì'fya — ระบบแปลหน้าเว็บของทุกแบรนด์
+- **จาก:** protocol (นำร่อง vth-biodent) · **ถึง:** ทุกแบรนด์ที่จะมีภาษาที่สอง · **อ้างอิง:** DR-087 · `Lifya_Translation_SOP_v1_0.md` · `BROADCAST-2026-11-17-multilingual-rows.md` · Schema v1.30
+- **ทำไม:** DR-009 Tier 2 เขียน `translation_group_id` ที่ไม่เคยสร้าง · deezy ลงแถวภาษาอื่นด้วยข้อตกลงของตัวเอง · vth ลง `pending` บนแถวไทยทุกแถว — เอกสารกับข้อมูลไม่ตรงกัน 5 จุด
+- **เปลี่ยนอะไร:** หนึ่งแถวหนึ่งภาษา (`<fp>-<locale>`) · คำศัพท์ `translation_status` ล็อกด้วย CHECK · transcreate + ตรวจสองชั้น · glossary ต่อแบรนด์ · i18n gates กลาง (hreflang, translation rows, fonts) · stale detector ใช้วันที่ของเนื้อหาตัดสินความสด (`v_translation_freshness`)
+- **ได้อะไร:** ทุกแบรนด์แปลแบบเดียวกัน ตรวจได้ด้วยเกตเดียวกัน และรู้ว่าหน้าแปลไหนตามต้นฉบับไม่ทัน
+- **แบรนด์ต้องทำ:** แปลผ่าน `/lifya` เท่านั้น · สร้าง `multilingual/glossary.md` (vth เป็นตัวอย่าง) · ต่อ `scripts/i18n-gates/` เข้า CI
+
+### TV-032 · 2026-11-21 · 🆕 Ayrel — og card · ทะเบียนสื่อ · ภาพที่ต้องมี consent ⚠️ ยังไม่อยู่บน `main`
+- **จาก:** eywa-deezy · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-084, DR-085 + Ayrel SOP v1.7 + BROADCAST 2026-11-21 — **ทั้งหมดอยู่บน branch `origin/ccr-1d8144ea-ma9odj`**
+- **ทำไม:** แต่ละหน้าต้องการภาพหลายขนาดหลายภาษา และภาพบุคคลต้องถอดได้เมื่อ consent หมด
+- **เปลี่ยนอะไร:** ภาพเดียวใช้ได้ทุกช่อง · og card 1 หน้า × 1 ภาษา × 1 ภาพ · ทะเบียนสื่อกลางพร้อม alt ต่อภาษา · ภาพบุคคลเสิร์ฟผ่าน media gate + takedown sweep รายวัน · `ayrel:doctor` ตรวจความพร้อม
+- **ได้อะไร:** ไม่ต้องทำภาพซ้ำต่อหน้า/ภาษา · ลดความเสี่ยง PDPA เรื่องภาพบุคคล
+- **แบรนด์ต้องทำ:** **ยังไม่ต้อง** — รอ operator merge branch เข้า `main` ก่อน (เลข DR-084..086 ถูกจองแล้ว ห้ามใช้ซ้ำ)
+
+### TV-031 · 2026-11-20 · 🔧 `citation_tier` บังคับตาม `citation_type` ด้วย trigger ⚠️ ยังไม่อยู่บน `main`
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-086 (branch เดียวกับ TV-032) · `migrations/2026-11-20d_citation_tier_by_type.sql`
+- **ทำไม:** tier ผิดเคยถูกจับได้แค่ใน CI — ข้อมูลผิดเข้าตารางได้ก่อน
+- **เปลี่ยนอะไร:** trigger ตั้ง tier ตอนเขียนแถว
+- **แบรนด์ต้องทำ:** ไม่ต้องทำ (บังคับที่ DB กลาง · migration บน branch ระบุว่า applied แล้ว)
+
+### TV-030 · 2026-11-17 · ⚖️ แถวภาษาอื่นใน page_master ใช้ข้อตกลงเดียวกันทุกแบรนด์
+- **จาก:** vth-biodent · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** `BROADCAST-2026-11-17-multilingual-rows.md` · `migrations/2026-11-17_translation_status_vocab.sql`
+- **ทำไม:** deezy 117 แถว (`published`) · vth 763 แถว (`pending` ทั้งหมด) · แบรนด์อื่น `NULL` — สามข้อตกลงในตารางเดียว
+- **เปลี่ยนอะไร:** ปรับข้อมูลในตารางแชร์ให้ตรงกันแล้ว · เป็นฐานของ Lì'fya (TV-033)
+- **แบรนด์ต้องทำ:** ไม่ต้องทำ (ปรับข้อมูลแล้ว) · ถ้า repo แบรนด์มีสคริปต์ที่อ่าน `translation_status` ให้เช็คค่าใหม่
+
+### TV-029 · 2026-11-03 · 🩹 VTH: ตรวจ internal links / redirects / JS errors
+- **จาก:** vth-biodent · **ถึง:** แบรนด์ Astro · **อ้างอิง:** `BROADCAST-2026-11-03-vth-link-data-audit.md` · Kameie K10a (link tasks)
+- **ทำไม:** ข้อมูลลิงก์และ redirect บนเว็บจริงไม่ตรงกับแผน
+- **แก้อย่างไร:** audit ลิงก์/redirect/JS error แล้วส่งเป็น link task ใน Kameie
+- **แบรนด์ต้องทำ:** อ่าน BROADCAST แล้วรัน audit แบบเดียวกันบนเว็บตัวเอง
+
+### TV-028 · 2026-10-31 · 🆕 Person Authority — แพทย์หนึ่งคน `@id` เดียวทุกแบรนด์
+- **จาก:** protocol · **ถึง:** แบรนด์ที่มีแพทย์ review ข้ามแบรนด์ · **อ้างอิง:** DR-083 · `Person_Authority_SOP_v1_0.md`
+- **ทำไม:** `seo_authors_reviewers` 184 แถว ใบอนุญาตยืนยันแล้ว 0 · ไม่มีแพทย์คนใดผูกเกิน 1 แบรนด์ ทั้งที่จริงมี — authority ของบุคคลจึงไม่สะสม
+- **เปลี่ยนอะไร:** Person `@id` canonical · reviewer scope เป็นเกต · sameAs registry · referral pathway
+- **แบรนด์ต้องทำ:** ใช้ `@id` จาก view เท่านั้น ห้ามพิมพ์ sameAs เอง · migration P1a/P1b **รอ operator apply**
+
+### TV-027 · 2026-10-28 · 🆕 Kameie — SEO console ของทีม
+- **จาก:** operator · **ถึง:** ทีม · **อ้างอิง:** `migrations/2026-10-28_k0a…` ถึง `2026-11-03_k10a…` · repo `eywa-kameie`
+- **ทำไม:** ทีมต้องเห็นงาน SEO ทุกแบรนด์ในที่เดียวโดยไม่แตะ PII
+- **เปลี่ยนอะไร:** schema `console` + `console_api` (public lockdown + archive ใน K0a)
+- **แบรนด์ต้องทำ:** ไม่ต้องทำ · ถ้าสคริปต์แบรนด์อ่าน view ที่ K0a ย้ายไป archive ให้เช็คว่ายังอ่านได้ · ⚠️ ยังไม่มี DR
+
+### TV-026 · 2026-10-24 · ⚖️ Quick-win triage: ทุกหน้า Live ต้องมี target · owner = หน้าที่ Google จัดอันดับอยู่
+- **จาก:** protocol (ใช้ครั้งแรก the-face, tc-smile, clearisma, vitalsleep) · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-082 · Keyword SOP §10.2
+- **ทำไม:** 4 แบรนด์มีหน้า Live ไม่มี target 446 จาก 681 หน้า
+- **เปลี่ยนอะไร:** target-or-reason ทุกหน้า · ถ้าคีย์ติดอยู่หน้าไหน หน้านั้นเป็นเจ้าของ · บันทึก merge ใน page_master แบบเดียวกัน · hold 14 วันก่อนตัดสินผล
+- **แบรนด์ต้องทำ:** รัน triage บนหน้า Live ของตัวเองตาม SOP §10.2
+
+### TV-025 · 2026-10-23 · 🔧 Keyword/page → entity links ซ่อม + trigger คัดลอกชื่อ entity
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-081 · `BROADCAST-2026-10-23c-keyword-page-entity-links.md`
+- **ทำไม:** `primary_entity_fp` ไม่มี FK — มี link ชี้ entity ที่ Merged หรือไม่มีอยู่
+- **เปลี่ยนอะไร:** ซ่อม link · trigger `trg_keyword_entity_name` / `trg_entity_name_to_keywords` ดูแล `primary_entity_name` เอง — ห้ามเขียนด้วยมือ
+- **แบรนด์ต้องทำ:** ทำ checklist brand-repo ใน BROADCAST (ทุก repo ที่ bind entity ใน YAML)
+
+### TV-024 · 2026-10-23 · 🔧 กฎ `entity_type` · page priority score · MV refresh รายวัน
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-080 · `BROADCAST-2026-10-23b-entity-type-and-priority.md`
+- **ทำไม:** ~22 entity type ผิด · `v_keyword_near_duplicates` ใช้ ~45 วินาทีต่อการอ่าน
+- **เปลี่ยนอะไร:** retype 12 entity · `seo_priority_weights` + `v_page_priority` · `mv_keyword_near_pairs` / `mv_page_priority` refresh ด้วย pg_cron
+- **แบรนด์ต้องทำ:** ทำ checklist merge/retype ใน BROADCAST · ใช้ `v_page_priority` จัดลำดับงาน
+
+### TV-023 · 2026-10-23 · 🔧 Knowledge-graph data quality: MeSH · dedupe · edge verification
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-079 · `BROADCAST-2026-10-23-knowledge-graph-quality.md`
+- **ทำไม:** handover บอก "1 จาก 741 entity มี ICD" — วัดผิดคอลัมน์ (`icd_10_code` ปลดระวางแล้วตาม DR-050) · ตัวเลขจริงสูงกว่ามาก
+- **เปลี่ยนอะไร:** `mesh_id` บน procedure/device · `evidence_verified_at/_by` บน edge · CHECK aliases/lifecycle · dedupe
+- **แบรนด์ต้องทำ:** อ่านรหัสจาก store ของ DR-050 เท่านั้น ไม่อ่าน `seo_entity_graph.icd_10_code`
+
+### TV-022 · 2026-10-22 · ⚖️ เกณฑ์ citation tier: in vitro, cohort, SR-guideline, unmapped
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-077 · Citation SOP §2
+- **ทำไม:** หลาย `study_type` ไม่มี tier หรือสองแหล่งให้ tier ไม่ตรงกัน (`in_vitro` T5 ใน SOP แต่ unmapped ในเกต G14)
+- **เปลี่ยนอะไร:** ตาราง tier เดียว · ลบ `v_citation_type_mismatch`
+- **แบรนด์ต้องทำ:** ไม่ต้องทำ · data fix รอ operator รัน SQL หลัง PubMed review
+
+### TV-021 · 2026-10-22 · 🩹 Data-quality round 1: one intent = one URL บังคับที่ DB · conversion ของคีย์นับ organic เท่านั้น
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-076 · `BROADCAST-2026-10-22-data-quality-round-1.md`
+- **อาการ:** คีย์ที่มี 1 impression แสดง LINE click 34 ครั้งของหน้าแรก
+- **สาเหตุ:** `v_tsa_keyword_conversion` ซ้ำ conversion ของ**หน้า**ลงทุกคีย์ที่ติดหน้านั้น และรวมทุก channel · คำแนะนำในแบรนด์ (DR-EYWA-TSA-003 "SUM หลัง collapse") ไม่ปลอดภัย
+- **แก้อย่างไร:** นิยาม view ใหม่ · trigger กันสองหน้าถือ intent เดียว · `v_page_keyword_conflicts`
+- **แบรนด์ต้องทำ:** ลบ workaround ที่ SUM conversion เองใน repo แบรนด์ · ใช้ view ใหม่
+
+### TV-020 · 2026-10-21 · 🆕 Page change history — สมุดแล็บของแต่ละหน้า
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ที่มีหน้า live · **อ้างอิง:** DR-078 · `scripts/page-history/README.md`
+- **ทำไม:** ไม่มีใครรู้ว่าแก้อะไรไป เมื่อไหร่ และผลดีขึ้นไหม
+- **เปลี่ยนอะไร:** crawl หน้า live → `seo_page_live_state` / `seo_page_change_log` · `v_page_change_impact` ดูผลก่อน/หลัง
+- **แบรนด์ต้องทำ:** คัดลอก `templates/brand-workflows/page-history.caller.yml` ไปที่ `.github/workflows/page-history.yml` แล้วตั้ง `brand_id` (Bootstrap Step 5.9)
+
+### TV-019 · 2026-09-21 · ⚖️ AI Crawler Policy — อนุญาต answer engine · ปฏิเสธ training corpus
+- **จาก:** vth-biodent (จาก DZ-DR-066) · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** `AI_Crawler_Policy_SOP_v1_0.md`
+- **แบรนด์ต้องทำ:** ตั้ง robots / edge rule ตาม SOP ตอน deploy
+
+### TV-018 · 2026-09-20 · 🔧 AI-agent retrieval log + `entry_referrer`
+- **จาก:** vth-biodent + deezy · **ถึง:** แบรนด์ที่มี Tsaheylu · **อ้างอิง:** DR-074, DR-075 · `BROADCAST-2026-09-20-ai-tables-reconciled.md`
+- **ทำไม:** "ให้ AI อ้างเรา" (Pillar 2) แต่ไม่มีอะไรใน stack เห็นว่ามันเกิด · `entry_source` เป็น enum ตอบไม่ได้ว่าเว็บไหนส่งคนมา
+- **เปลี่ยนอะไร:** `seo_ai_agent_visits` (Worker เขียน) · `tsa_bond.entry_referrer` (host อย่างเดียว ไม่เก็บ path เพราะ URL กระทู้มีชื่อคนได้) · ตาราง AI ใน protocol ตรงกับ DB แล้ว (1 สร้างจริง · 4 ประกาศเลิก)
+- **แบรนด์ต้องทำ:** deploy Worker logger · ส่ง `entry_referrer` ใน payload
+
+### TV-017 · 2026-09-19 · 🆕 AI assistant เป็น acquisition channel
+- **จาก:** vth-biodent + deezy · **ถึง:** แบรนด์ที่มี Tsaheylu · **อ้างอิง:** DR-073 · `BROADCAST-2026-09-19-ai-referral-channel.md`
+- **อาการ:** ChatGPT ส่งคนมา convert แล้ว 4.3% ของ bond ทั้งหมด แต่ถูกนับเป็น `other_campaign`
+- **สาเหตุ:** ChatGPT ต่อ `?utm_source=chatgpt.com` โดยไม่มี medium
+- **แก้อย่างไร:** `entry_channel` += `ai_referral` · `entry_source` += chatgpt, perplexity, gemini, copilot, claude · ลำดับ classifier ใหม่
+- **แบรนด์ต้องทำ:** อัปเดต classifier · แก้ประวัติย้อนหลัง
+
+### TV-016 · 2026-09-18 · 🩹 ข้อห้ามทางคลินิกที่พิมพ์ใน YAML ไม่เคยถึงฐานข้อมูล
+- **จาก:** vth-biodent / smile-scape · **ถึง:** แบรนด์การแพทย์ · **อ้างอิง:** DR-069 · `BROADCAST-2026-09-18-clinical-contraindication-layer.md` · Pamrel P18
+- **อาการ:** "ใครห้ามทำ" ของแต่ละหัตถการอยู่ 3 ที่ที่ไม่ผูกกัน
+- **แก้อย่างไร:** store เดียวในตารางลูก (`seo_entity_procedures.contraindications` ฯลฯ) · bridge ต่อแบรนด์ · render บนหน้าที่ "เป็น" หัตถการ · `scripts/clinical-gates/`
+- **แบรนด์ต้องทำ:** deezy / smile-scape: adopt (ยัง Proposed) · แบรนด์ใหม่: ใช้ตั้งแต่ Phase E
+
+### TV-015 · 2026-09-17 · 🆕 Writer brief เป็นสคริปต์กลาง
+- **จาก:** smile-scape · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-068 · `BROADCAST-2026-09-17-writer-brief.md`
+- **ทำไม:** แต่ละแบรนด์มี `page-brief.mjs` ของตัวเอง และเริ่มต่างกัน
+- **แบรนด์ต้องทำ:** ลบสำเนาในแบรนด์ · ใช้ `scripts/writer-brief/page-brief.mjs` + `brands/<brand>.json`
+
+### TV-014 · 2026-09-17 · 🩹 h1 สองตัว และ CTA id ซ้ำในหน้าเดียว
+- **จาก:** vth-biodent · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-067 · `BROADCAST-2026-09-17-one-dom-per-hero.md`
+- **อาการ:** หน้า service มี h1 สองตัวมาหลายเดือน และ CTA id ซ้ำ ทำให้ attribution เพี้ยน
+- **สาเหตุ:** ทำ "redesign เฉพาะมือถือ" ด้วยการวาง DOM ชุดที่สองซ้อน (`md:hidden` / `hidden md:flex`)
+- **แก้อย่างไร:** หนึ่ง DOM ต่อคอมโพเนนต์ (responsive ด้วย CSS) · 1 h1 · 1 `data-cta-id` ต่อหน้า · เกต `scan:headings`, `scan:tracking` · ข้อยกเว้น dual-skin ถูกลบ
+- **แบรนด์ต้องทำ:** รันสองเกตนี้บนทุก template
+
+### TV-013 · 2026-09-04 · ⚖️ `content_topic_tier` สำหรับคลินิก · A3 anchor rule ไม่ใช้กับลิงก์นำทาง
+- **จาก:** smile-scape · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-065, DR-066 · `BROADCAST-2026-09-04-tier-and-anchor.md`
+- **แบรนด์ต้องทำ:** อ่านข้อบกพร่องใน §32.4 ที่ BROADCAST ระบุก่อนใช้ tier
+
+### TV-012 · 2026-08-27 · ⚖️ แท็ก `Review` ไม่ได้บอกว่างานทำอะไร — conduct ชนะ pubtype
+- **จาก:** eywa-deezy · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-063 · Citation SOP §2
+- **แบรนด์ต้องทำ:** ตั้ง tier จากบทคัดย่อ ไม่ใช่จากแท็ก PubMed อย่างเดียว
+
+### TV-011 · 2026-08-26 · 🩹 เกตเอา volume ไปตัดสินการแยกหน้าราคา · หมวดกลาง `pricing_page`, `insurance_page`
+- **จาก:** smile-scape / deezy · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-059, DR-062, DR-064 · `BROADCAST-2026-08-26-keyword-collision-pricing.md`
+- **อาการ:** เกต K3w ฟ้องหน้าราคาที่ตั้งใจแยกว่าคีย์ชนกับหน้าหลัก · deezy มี 22 แถวที่ลงหมวดไม่ได้
+- **แก้อย่างไร:** หน้าราคาที่แยกไม่ใช่การชน · volume อ่านสองคอลัมน์ · เพิ่มหมวดกลาง
+- **แบรนด์ต้องทำ:** ย้ายหน้าราคา/ประกันไปหมวดใหม่
+
+### TV-010 · 2026-08-24 · 🩹 กวาดเอกสารกลางทั้งชุด + กวาดเกต 18 จุดที่ตรวจไม่ได้จริง
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** `BROADCAST-2026-08-24-protocol-reconcile.md` · `BROADCAST-2026-08-24b-gate-sweep.md` · `BROADCAST-2026-08-24c-smilescape.md` · DR-060, DR-061 · `BROADCAST-2026-08-25-reply-to-deezy.md`
+- **อาการ:** เกตหลายตัว "ผ่าน" ทั้งที่ไม่ได้ตรวจ · organization_type ที่ไม่ได้แมปได้คะแนน 0.0 เงียบ ๆ (ค่าเดียวกับ "ไม่มีอำนาจ")
+- **แก้อย่างไร:** เกตย้ายมาอยู่ protocol repo · `regulator` = 1.0 · `references[].label` ใช้ชื่อเรื่องหรือนามสกุล+ปีได้
+- **แบรนด์ต้องทำ:** ต่อเกตกลางทั้งหกตัวเข้า CI (Bootstrap Step 5.5)
+
+### TV-009 · 2026-08-23 · ⚖️ 9 คำตัดสินเรื่องคำศัพท์ · ข้อห้าม 31 เส้นเป็น "สัมพัทธ์" ทั้งหมด
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** DR-057, DR-058
+- **ทำไม:** ตรวจเอกสารเทียบ DB พบ 1,837 จาก 2,317 ข้อไม่ตรง และ 336 กฎยิงไม่ออกเลย · ข้อห้ามจริง 32 ข้อถูก park เป็น `related_to` ทำให้ trigger sign-off ไม่เคยทำงาน
+- **แบรนด์ต้องทำ:** อ่าน DR-057 ว่าอะไรที่แบรนด์ต่างกันได้ ก่อนตั้งชื่อหรือหมวดเอง
+
+### TV-008 · 2026-08-16 · 🔧 `seo_website_page_master` มี FK จริงแล้ว (L28)
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** `BROADCAST-2026-08-16-page_fp.md`
+- **แบรนด์ต้องทำ:** สคริปต์ที่ insert แถวลูกต้องมีแถวแม่ก่อน — ไม่งั้น insert fail
+
+### TV-007 · 2026-08-14 · 🆕 Tsaheylu เป็นระบบวัด conversion ของ federation + CTA attribution
+- **จาก:** eywa-deezy · **ถึง:** ทุกแบรนด์ที่มี CTA แปลงผล · **อ้างอิง:** DR-054, DR-055
+- **ทำไม:** ลิงก์ที่ ship โดยไม่มี attribution ยัง convert ได้ปกติ — ที่หายไปคือ "ชื่อ" ว่ามาจากปุ่มไหน และไม่มีอะไรดูเสีย
+- **เปลี่ยนอะไร:** bond ฝั่ง server · คำศัพท์ปิดสำหรับ `cta_location` · ข้อตกลงเปิดสำหรับ "ปุ่มไหน"
+- **แบรนด์ต้องทำ:** ติดตั้งตาม DR-054 §18 (ดู Kelutral §4 K-02, K-05 สำหรับ client/generator ที่ยังไม่มีชุดกลาง)
+
+### TV-006 · 2026-08-14 · ⚖️ Web performance: อ่าน field data ก่อน
+- **จาก:** eywa-deezy · **อ้างอิง:** DR-056
+- **บทเรียน:** Lighthouse mobile 82 แต่ CrUX ของคนจริงผ่าน Good ทั้งคู่ · ซ่อม paint path ก่อนคิดถอด GTM/GA4 → หน้าแรก 82 → 98 โดยที่แท็กติดครบ
+
+### TV-005 · 2026-08-07 · ⚖️ Entity identity ต้องผ่านสามด่าน · หน้า Merged ตัดลิงก์สองทาง · §3 เป็นเจ้าของหัวบริการ
+- **จาก:** vth-biodent · **อ้างอิง:** DR-049, DR-050, DR-051 · `Entity_Identity_SOP_v1_0.md`
+- **บทเรียน:** sameAs ที่ผิดแย่กว่าไม่มี · merge ครบทุกขั้นแล้วยังเหลือลิงก์ตาย 968 เส้น — exporter ต้องกรอง status · กฎที่ไม่มีตัวตรวจ = ไม่มีกฎ
+
+### TV-004 · 2026-08-03..06 · ⚖️ Shared-table governance · cluster precedence · relevancy มาก่อน volume
+- **อ้างอิง:** DR-046, DR-047, DR-048
+- **บทเรียน:** `periodontal-gum` (VTH) กับ `periodontics-gum` (Deezy) คือหัวข้อเดียวกัน — ตารางแชร์ต้องมีกฎว่าใครชนะ · ความหมายของคอลัมน์ต้องอยู่ใน DB (COMMENT) ไม่ใช่แค่ในเอกสาร
+
+### TV-003 · 2026-07-31 · 🆕 PAMREL เป็น universal
+- **จาก:** vth-biodent · **อ้างอิง:** DR-045 · `Pamrel_Content_Writing_SOP_v1_0.md`
+- **ทำไม:** เขียน 1 หน้าให้ถูกต้องใช้ 3 เอกสาร + 6 สคริปต์ + 8 ตาราง แต่ไม่เคยมีชื่อรวม
+- **แบรนด์ต้องทำ:** ตั้งค่า Pamrel ก่อนเขียนหน้าแรก (Bootstrap Step 5.5) · ปรับ brand filter ในสคริปต์ ไม่งั้นมันอ่านข้อมูลแบรนด์อื่นแล้วรายงานว่าผ่าน
+
+### TV-002 · 2026-07-29 · 🔧 Citation locator ต้องยิงกลับต้นทางก่อนรับเข้าสระ
+- **อ้างอิง:** DR-044 · `scripts/citation-gates/verify-citation-locators.py`
+
+### TV-001 · 2026-07-28 · ⚖️ Keyword Assignment SOP + 12 บทเรียน · Entity Reuse-First
+- **จาก:** vth-biodent (726 หน้า) · **อ้างอิง:** DR-042, DR-043
+- **แบรนด์ต้องทำ:** ก่อนสร้าง entity ใหม่ ค้นตารางจริงก่อนทุกครั้ง · อ่าน 12 บทเรียนใน Keyword SOP ก่อนวางคีย์
+
+### ก่อน TV-001 — DR-001..041 (รากฐาน · ดูสรุปหนึ่งบรรทัด)
+| DR | เรื่อง | DR | เรื่อง |
+|---|---|---|---|
+| 001 | Multi-brand federation | 022 | Lean Phase B + two-layer sitemap |
+| 002 | Elementor Pro + Hello | 024–025 | Entity extension + local SEO tables |
+| 003 | Entity เดียวหลายภาษา | 026–027 | Ads LP track · Campaign master (dormant) |
+| 004 | URL subdirectory + ไทยเป็นค่าเริ่มต้น | 028 | Brand Genesis Protocol |
+| 005 | GitHub distribution | 029 | Universal Design System |
+| 006 | Two-phase hierarchy sync | 030 | Sensitive Topic Compliance Layer |
+| 007 | In-place schema upgrade | 031 | Google generative AI search alignment |
+| 008 | Two-column identity | 032 | Multi-center hospital (dormant) |
+| 009 | Multilingual Two-Tier (Tier 2 ถูกแทนโดย DR-087) | 033 | ICD dual-coding |
+| 010 | Brand scope architecture | 034 | PAA × FAQ routing |
+| 011 | Entity Uniqueness Guard | 035 | R2 + image transformations |
+| 012–013 | Edge vocabulary + policy | 036 | condition / symptom แยก CPT |
+| 014 | Concept entity subtype | 037 | `seo_payer_partners` |
+| 015 | Brand scope market reconciliation | 038 | `seo_media_assets` DAM (จาก SS-DR-015/016) |
+| 016 | Thin page risk gate | 039 | Content tension model + T5 |
+| 017–018 | Content brief field · length standards | 040 | R2 per-brand isolation |
+| 019 | Schema strategy post-rich-results | 041 | Heading hierarchy standard |
+| 020–021 | Content template · internal linking | | |
+
+---
+
+## §2 ตารางรับทราบรายแบรนด์
+
+`✅` ทำแล้ว · `👀` อ่านแล้ว ยังไม่ทำ · `—` ไม่เกี่ยวกับแบรนด์นี้ · `·` ยังไม่ยืนยัน · **ต้นทาง** = แบรนด์ที่เสนอ/นำร่อง
+
+เฉพาะเรื่องที่ "แบรนด์ต้องทำ" (เรื่องที่แก้ที่ DB กลางแล้วไม่อยู่ในตาราง). **ค่าเริ่มต้นเป็น `·` ทั้งหมด** ยกเว้นที่มีหลักฐานในเอกสาร — แต่ละแบรนด์ต้องเข้ามาแก้ช่องของตัวเอง
+
+| เรื่อง | vth | dz | ss | vtx | tfh | vh | esq | msw | clr | tc | vs | amn | ply | rlx | bnt |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TV-034 protocol_boards | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-033 Lì'fya | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-029 link audit | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-028 Person Authority | · | · | · | · | · | · | · | · | · | · | · | ✅ต้นทาง | · | · | · |
+| TV-026 quick-win triage | · | · | · | · | ✅ | · | · | · | ✅ | ✅ | ✅ | · | · | · | · |
+| TV-025 entity-link checklist | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-024 merge/retype checklist | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-021 ลบ SUM workaround | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-020 page-history caller | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-019 AI crawler policy | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-018 AI log + entry_referrer | ✅ | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-017 ai_referral classifier | ✅ | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-016 clinical layer | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-015 writer brief กลาง | · | · | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-014 one DOM / h1 / CTA id | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-011 pricing/insurance หมวด | · | · | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-010 เกตกลาง 6 ตัวใน CI | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-007 Tsaheylu | ✅ | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-003 Pamrel setup | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+
+รหัสแบรนด์: vth = eywa-vth-biodent · dz = eywa-deezy · ss = eywa-smile-scape · vtx = eywa-vertex-clinic · tfh = eywa-the-face-hospital · vh = eywa-vitality-hospital · esq = eywa-estique-clinic · msw = eywa-mousai-wellness · clr = eywa-clearisma · tc = eywa-tc-smile · vs = eywa-vitalsleep-wellness · amn = eywa-dr-amornpong · ply = eywa-polyvex · rlx = eywa-relaxia-dental · bnt = eywa-baanta-clinic. แบรนด์ที่ไม่มีงานเว็บต่อเนื่องไม่ได้อยู่ในตาราง — เพิ่มคอลัมน์เมื่อแบรนด์กลับมาทำงาน
+
+---
+
+## §3 ดัชนีอาการ — เจออะไร ไปดูเรื่องไหน
+
+| อาการ | ดู |
+|---|---|
+| เกตผ่าน แต่ของบนเว็บผิด / เกตเงียบ | TV-010 · 🌱 S-01, S-02, S-03 |
+| คีย์เดียวโผล่หลายหน้า / เกตฟ้องคีย์ชน | TV-021 · TV-011 · TV-026 |
+| คีย์ impression น้อยแต่ conversion สูงผิดปกติ | TV-021 |
+| traffic จาก ChatGPT/AI ถูกนับเป็น other | TV-017 · TV-018 |
+| h1 สองตัว / CTA attribution เพี้ยน | TV-014 |
+| entity ซ้ำ / ชื่อ entity ในคีย์ไม่ตรง | TV-001 · TV-024 · TV-025 |
+| sameAs / Wikidata / ICD ผิด หรือ coverage ต่ำผิดปกติ | TV-005 · TV-023 · 🌱 S-04 |
+| ข้อห้ามทางคลินิกไม่ขึ้นหน้า หรือไม่ตรงกันระหว่างหน้า | TV-016 · TV-009 |
+| citation tier ไม่ตรงกัน / คะแนน authority เป็น 0 | TV-012 · TV-022 · TV-031 · TV-010 |
+| insert แถวลูก page_master fail | TV-008 |
+| สคริปต์รายงานผ่าน แต่จำนวนหน้าไม่ตรงกับแบรนด์ | TV-003 (brand filter) |
+| ลิงก์ตายหลัง merge หน้า | TV-005 · TV-029 |
+| หน้าแปลล้าหลังต้นฉบับ / translation_status แปลก | TV-030 · TV-033 |
+| ปุ่มเปลี่ยนภาษาสร้าง 404 | 🌱 S-05 |
+| Lighthouse ต่ำ อยากถอด GTM | TV-006 |
+| เว็บ staging ถูก index | 🌱 S-09 |
+| event ใน GTM หายเงียบ | 🌱 S-06 |
+| Cloudflare cron ไม่พอ / Workers Builds deploy พัง | 🌱 S-07, S-10 |
+| token หลุดใน chat / argv | 🌱 S-08 |
+| lead ซ้ำ / หายตอนย้าย CRM | 🌱 S-11 |
+| แก้ snapshot แล้วไม่หาย | 🌱 S-12 |
+| จะใช้ภาพก่อน/หลัง หรือรีวิว | 🌱 S-13 |
+| จะสร้าง DR ใหม่ ไม่แน่ใจเลข | Kelutral §6 ข้อ 5 · TV-032 |
+
+---
+
+## §4 วิธีเพิ่มเรื่อง (สำหรับ agent)
+
+1. เลข TV ถัดไป = เลขสูงสุดใน §1 + 1 · วางไว้บนสุดของ §1
+2. ถ้ามาจาก DR/BROADCAST → ใส่ในคอมมิตเดียวกับ DR · ถ้าเป็นระบบใหม่ → แก้การ์ดใน `KELUTRAL.md` ด้วย
+3. ถ้า "แบรนด์ต้องทำ" ไม่ใช่ "ไม่ต้องทำ" → เพิ่มแถวใน §2 (ช่องต้นทางเป็น ✅ต้นทาง ที่เหลือ `·`)
+4. ถ้ามีอาการที่คนจะค้นหา → เพิ่มแถวใน §3
+5. เรื่อง 🌱 ที่ promote เป็น DR แล้ว → ย้ายจาก §5 ขึ้น §1 เป็นเรื่องใหม่ แล้วขีดฆ่าแถวเดิมใน §5 พร้อมเลข TV ใหม่
+
+---
+
+## §5 🌱 บทเรียนจากแบรนด์ที่ยังไม่ผ่าน DR
+
+พบตอนสำรวจ repo แบรนด์ 2026-11-26. ใช้ได้เลยเป็นคำเตือน · ถ้าจะบังคับทุกแบรนด์ต้องออก DR. ของ/ระบบที่ควรขึ้นบ้านอยู่ที่ Kelutral §4
+
+| # | บทเรียน | จาก | ที่มา |
+|---|---|---|---|
+| S-01 | **กฎที่ไม่มีตัวบังคับ = ไม่มีกฎ** · `check-keyword-rules` อ่านแค่ `target_keyword_fp` ทำให้ 12 semantic keyword (~1,400/เดือน) หลุด B11 ตั้งแต่ 2026-08-02 → บังคับกับ semantic ด้วย | tc-smile | `brands/eywa-tc-smile-gates/web/scripts/check-keyword-rules.mjs` (หัวไฟล์) |
+| S-02 | **เช็คที่รันไม่ได้ หน้าตาเหมือนเช็คที่ผ่าน** · ชั้นตรวจที่เงียบถูกเข้าใจผิดว่าข้อมูลหาย → ทุกเกตต้องพิมพ์ว่าตรวจกี่แถว และมี fixture test | deezy | DZ-DR-057, DZ-DR-058/059 · `brands/eywa-deezy/docs/decision-records.md` |
+| S-03 | **เกตอ่านไฟล์ที่ยังไม่ commit** · `check:sync` นับได้ 155 บนเครื่อง vs 56 บน CI → เกตพิมพ์ provenance ของตัวเอง · พิสูจน์ด้วย `git worktree` ใหม่ + `npm ci` | deezy | `brands/eywa-deezy/docs/changelog.md` 2026-08-08 |
+| S-04 | **sameAs ต้องตรงชนิดของ node ไม่ใช่แค่ชื่อ** · ลบ URI ผิด 17 ตัว | deezy | DZ-DR-046 |
+| S-05 | **ปุ่มเปลี่ยนภาษาผลิต 404** บนทุกหน้าที่มีแค่ภาษาไทย → แสดงเฉพาะภาษาที่มีแถวจริง | deezy | DZ-DR-065 |
+| S-06 | **GTM import ใช้ `eventSettingsTable` ไม่ใช่ `configSettingsTable`** ไม่งั้นชื่อ event custom หายเงียบ | vitalsleep | `brands/eywa-vitalsleep-wellness/tools/gen-gtm-container.py` |
+| S-07 | **Workers Free มี cron ได้ 5 ตัว** → รวมงานเป็น tick `*/15` เดียว | vitalsleep | `brands/eywa-vitalsleep-wellness/tools/clarity/worker.js` |
+| S-08 | **secret ห้ามอยู่ใน argv หรือ chat** · ใช้ hidden prompt · token ที่หลุดใน chat ต้อง rotate | vitalsleep · vth | `tools/clarity/first-deploy.sh` · `brands/eywa-vth-biodent/docs/changelog.md` 2026-06-12 |
+| S-09 | **เปิดเว็บใหม่คู่เว็บเก่า: noindex ทุก host ที่ไม่ใช่ apex** แล้วให้ตัวกันปิดเองตอน cutover | vth · smile-scape | Kelutral K-08 · SS-DR-017 |
+| S-10 | **Cloudflare Workers Builds:** ลบบรรทัด `routes` เมื่อใช้ dashboard CI | vth | `brands/eywa-vth-biodent/docs/changelog.md` 2026-06-12 |
+| S-11 | **"No lead travels two ways"** · ตอน cutover ให้ rollback Worker ได้ แต่ outbox ใช้แค่ระบายของค้าง | smile-scape | `brands/eywa-smile-scape/CLAUDE.md` |
+| S-12 | **subagent ที่แก้ snapshot = ยังไม่ได้แก้อะไร** · แผนอยู่ใน Supabase และ generator เป็นเจ้าของ output → แก้ที่ต้นทางแล้ว regenerate | deezy | DZ-DR-070 |
+| S-13 | **ภาพก่อน/หลัง และรีวิว ใช้ได้เมื่อมี consent เป็นเอกสาร** | estique | ESQ-DR-009 · Kelutral K-12 |
+| S-14 | **คลิก LINE/โทร ห้าม redirect** · ใช้ `sendBeacon` ให้ปุ่มยังทำงานแบบ native และรอด ad-blocker | vitalsleep | `tools/tsa/client.js` |
+| S-15 | **WP: backup ก่อนเขียนทุกครั้ง · pre-check ทุก edit · ห้าม insert ซ้ำ** | vertex | `brands/eywa-vertex-clinic/scripts/` |
+| S-16 | **gate นับ 88% ของ citation binding ที่จริงเป็น template string เดียว** → นับ unique | deezy | DZ-DR-050 |
+| S-17 | **หน้าไม่ได้ขาดแหล่งอ้างอิง แค่ไม่เคยถามสระ** · 7 หน้าให้เครดิตนักวิจัยผิดคน | deezy | DZ-DR-052/053 |
+| S-18 | **8 ใน 9 blocker อธิบายงานที่ทำเสร็จไปแล้ว** → ตรวจสถานะจริงก่อนรายงาน | deezy | DZ-DR-064 |
+| S-19 | **~¼ ของ impression ตกบน key ที่ daily log จับคู่ไม่ได้** | deezy | DZ-DR-068 |
+| S-20 | **Stage 1 planning อยู่ในไฟล์ · ลง DB หลัง sitemap นิ่งแล้ว** | mousai | MSW-DR-010 |
+| S-21 | **Stemcell PF-1..PF-9** — paired-isolated sites, YMYL case/evidence rules, negative scope, citation anti-padding (ขึ้นมาแล้วแค่ PF-2) | stemcell | `brands/eywa-stemcell-web/docs/protocol-feedback.md` |
+| S-22 | **เลข DR ในร่างของแบรนด์ชนกับ protocol** (042–045, 057, 038) → ร่างใช้เลขชั่วคราว `{BRAND}-PROPOSED-n` จนกว่า protocol จะให้เลข | deezy | `brands/eywa-deezy/docs/proposed-protocol-changes/` |

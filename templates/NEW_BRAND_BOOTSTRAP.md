@@ -22,6 +22,25 @@ If unsure whether to add or omit, log the decision in `docs/decision-records.md`
 
 ---
 
+## Step 0 — 🌳 อ่านสองกระดานก่อนทำอะไร *(เพิ่ม 2026-11-26)*
+
+ก่อนเริ่ม bootstrap และทุกครั้งที่เปิด session ใหม่ของแบรนด์:
+
+1. **[`KELUTRAL.md`](../KELUTRAL.md)** — ทะเบียนระบบทั้งหมด (Tsaheylu · Pamrel · Lì'fya · Ayrel · Kameie · ชั้นข้อมูลกลาง) · อ่าน §1 แผนภาพ + §5 "เปิดใช้ระบบไหนเมื่อไหร่" แล้วเลือกระบบลงใน `brand-config.json → protocol_boards.kelutral_systems`
+2. **[`TREE_OF_VOICES.md`](../TREE_OF_VOICES.md)** — บทเรียนและการเปลี่ยนแปลงจากทุกแบรนด์ · แบรนด์ใหม่อ่าน §1 ทั้งหมดครั้งเดียว แล้วตั้ง `protocol_boards.voices_last_read` เป็นเลข TV ล่าสุด · ติดปัญหาเมื่อไหร่ เปิด §3 ดัชนีอาการก่อนแก้เอง
+3. เพิ่มบล็อกนี้ใน `CLAUDE.md` ของ repo แบรนด์ (สร้างไฟล์ถ้ายังไม่มี):
+
+```markdown
+## Session start — EYWA protocol boards
+1. Read `brand-config.json → protocol_boards.voices_last_read`.
+2. Open `../../eywa-protocol-spec/TREE_OF_VOICES.md` §1 and read every entry newer than that TV number; do each "แบรนด์ต้องทำ" that applies to this brand.
+3. Stuck or unsure? Check TREE_OF_VOICES §3 (symptom index) before inventing a fix.
+4. Built something other brands could use, or hit a new problem? Add a 🌱 row to TREE_OF_VOICES §5 (and KELUTRAL §4 for a tool/system). Never keep it brand-local silently.
+5. After acting, update this brand's column in TREE_OF_VOICES §2 and bump `voices_last_read`.
+```
+
+---
+
 ## Pre-Bootstrap
 
 ```yaml
@@ -406,6 +425,7 @@ sanity_checks_after_step_6:
   ☐ docs/changelog.md has bootstrap entry
   ☐ git push successful (visible on github.com/the-gifted-digital/eywa-{brand-id})
   ☐ eywa_spec_snapshot block has all 5 versions + snapshot_taken_at populated
+  ☐ protocol_boards.voices_last_read set + kelutral_systems chosen + CLAUDE.md session-start block added (Step 0)
   ☐ Memory updated: ~/.claude/projects/-Users-nn-CLAUDE-AI/memory/project_{brand}.md created (or noted in MEMORY.md)
 
 before_writing_the_first_page:   # ✍️ PAMREL — Step 5.5

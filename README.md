@@ -34,6 +34,8 @@ EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** 
 
 | Document | Purpose | Lines | Status |
 |----------|---------|-------|--------|
+| [`KELUTRAL.md`](./KELUTRAL.md) | 🌳 **Kelutral — ทะเบียนระบบทางการ** · ทุกระบบที่แบรนด์ใช้ได้ (Tsaheylu · Pamrel · Lì'fya · Ayrel · Kameie · ชั้นข้อมูลกลาง) · สถานะ · ต่อกันอย่างไร · เปิดใช้ช่วงไหน · ของในแบรนด์ที่รอขึ้น protocol · **อ่านก่อนเปิดแบรนด์ใหม่** | ~250 | 🌳 Board (v1.0) |
+| [`TREE_OF_VOICES.md`](./TREE_OF_VOICES.md) | 🌿 **Tree of Voices — กระดานบทเรียน/การเปลี่ยนแปลง** · ทุก DR/BROADCAST สรุปสั้น (ทำไม · แก้อย่างไร · แบรนด์ต้องทำอะไร) · ตารางรับทราบรายแบรนด์ · ดัชนีอาการ · **อ่านทุกครั้งที่เปิด session** | ~330 | 🌿 Board (v1.0) |
 | `PROJECT_MEMORY.md` | Project context for AI sessions + onboarding | ~880 | 🧠 Memory (local-only, gitignored) |
 | `EYWA_PROTOCOL_v3_33.md` | The Bible — full specification | ~27,800 | 🔒 Active (v3.44) |
 | `Schema_Overview_EYWA_v1_23.md` | Database schema companion (Group 11 NEW media_assets) — **43 EYWA canonical base tables** *(48 as of v1.28, unchanged in v1.29: v1.26 added 3 DR-078 tables, pending operator apply when written; v1.28 added `seo_priority_weights`, applied 2026-10-23)*, all 43 verified present 2026-08-24 *(re-corrected 2026-08-24: the original "43 live base tables" was RIGHT and had been replaced with a raw `public` count. `public` also holds 14 non-EYWA/scratch tables — `logs_2025`/`logs_2026`, `fbads_*`, `tsa_*`, `web_lead`, `ss_kw_seed_*` — so a raw count reads **57** base tables excluding backups and **222** including them. The raw number drifts; the canonical 43 does not — `select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE' and table_name not like '\_%' and table_name !~ '(bak\|backup)'`)* | ~2,000 | 🔒 Active (v1.28) |
@@ -64,6 +66,8 @@ EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** 
 
 **Current spec stack — brands bump to these versions:**
 **Bible v3.44** · **Schema v1.30** · **Handover v1.19** · **Decision Records v1.51** · **Content_Templates v1.9** · **PHASE_1 v1.9** · **Lifya_Translation_SOP v1.3**
+
+**🌳 New boards (2026-11-26):** [`KELUTRAL.md`](./KELUTRAL.md) is the official registry of every EYWA system; [`TREE_OF_VOICES.md`](./TREE_OF_VOICES.md) is the board of lessons, decisions and changes with a per-brand acknowledgement matrix. Every brand session starts by reading Tree of Voices entries newer than `brand-config.json → protocol_boards.voices_last_read` (Bootstrap Step 0, templates v1.10). **Every new DR or BROADCAST must add a Tree of Voices entry in the same commit.**
 
 **DR-087 (Accepted 2026-11-26):** **Lì'fya — translation system for every brand.** Start any translation with `/lifya <page> <locales>` (skill `eywa-lifya`), which routes to [`Lifya_Translation_SOP_v1_0.md`](./Lifya_Translation_SOP_v1_0.md): one page_master row per page per language (`<fp>-<locale>`, `zh-cn`, `translation_status` on translation rows only), transcreation rules, self-check → per-language reviewer → operator ruling in the brand glossary, and 26 traps from the vth-biodent pilot (63 pages, 10 languages). Replaces DR-009 Tier 2 for pages. Schema unchanged.
 
