@@ -257,8 +257,8 @@
 
 | เรื่อง | vth | dz | ss | vtx | tfh | vh | esq | msw | clr | tc | vs | amn | ply | rlx | bnt | trin |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| TV-034 protocol_boards | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | ✅ |
-| TV-033 Lì'fya | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 👀 |
+| TV-034 protocol_boards | · | · | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | ✅ |
+| TV-033 Lì'fya | ✅ต้นทาง | · | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | 👀 |
 | TV-029 link audit | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-028 Person Authority | · | · | · | · | · | · | · | · | · | · | · | ✅ต้นทาง | · | · | · | · |
 | TV-026 quick-win triage | · | · | · | · | ✅ | · | · | · | ✅ | ✅ | ✅ | · | · | · | · | · |
@@ -350,3 +350,4 @@
 | S-21 | **Stemcell PF-1..PF-9** — paired-isolated sites, YMYL case/evidence rules, negative scope, citation anti-padding (ขึ้นมาแล้วแค่ PF-2) | stemcell | `brands/eywa-stemcell-web/docs/protocol-feedback.md` |
 | S-22 | **เลข DR ในร่างของแบรนด์ชนกับ protocol** (042–045, 057, 038) → ร่างใช้เลขชั่วคราว `{BRAND}-PROPOSED-n` จนกว่า protocol จะให้เลข | deezy | `brands/eywa-deezy/docs/proposed-protocol-changes/` |
 | S-23 | **ตัวจำลองหน้าตาที่ทำในเบราว์เซอร์ = ไม่ติด PDPA และไม่ใช่รูป before/after** · ดัดภาพด้วย Gaussian displacement บน canvas แทน AI after-photo ที่ต้องส่งรูปออก · ติดป้าย "ทิศทาง ไม่ใช่ผลการรักษา" · ภาพตัวอย่างใช้หน้า AI ไม่ใช่ดารา/คนไข้ | vertex | Kelutral K-21 · `brands/eywa-vertex-clinic/web/src/lib/assessment/profile-sim.ts` |
+| S-24 | **EmDash + Ayrel: รูปอยู่ที่ Ayrel ไม่ใช่ media library ของ EmDash** · entry เก็บแค่ key (`hero_image_key` + `hero_image_gated`) → ทะเบียนเดียว ระบบปลดรูปตาม consent ยังทำงาน · ประตู `/media` ต้องตอบ Range (206) ไม่งั้นวิดีโอรีวิวเล่นไม่ได้บน Safari · หน้าเดิมทั้งหมด `prerender = true` แล้วให้ worker วิ่ง route เดิม → EmDash → noindex belt | smile-scape | SS-DR-018 · `brands/eywa-smile-scape/web/src/worker.ts` · `web/worker/media-gate.ts` |
