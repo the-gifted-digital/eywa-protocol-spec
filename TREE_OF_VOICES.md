@@ -255,27 +255,27 @@
 
 เฉพาะเรื่องที่ "แบรนด์ต้องทำ" (เรื่องที่แก้ที่ DB กลางแล้วไม่อยู่ในตาราง). **ค่าเริ่มต้นเป็น `·` ทั้งหมด** ยกเว้นที่มีหลักฐานในเอกสาร — แต่ละแบรนด์ต้องเข้ามาแก้ช่องของตัวเอง
 
-| เรื่อง | vth | dz | ss | vtx | tfh | vh | esq | msw | clr | tc | vs | amn | ply | rlx | bnt |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| TV-034 protocol_boards | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-033 Lì'fya | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-029 link audit | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-028 Person Authority | · | · | · | · | · | · | · | · | · | · | · | ✅ต้นทาง | · | · | · |
-| TV-026 quick-win triage | · | · | · | · | ✅ | · | · | · | ✅ | ✅ | ✅ | · | · | · | · |
-| TV-025 entity-link checklist | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-024 merge/retype checklist | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-021 ลบ SUM workaround | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-020 page-history caller | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-019 AI crawler policy | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-018 AI log + entry_referrer | ✅ | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-017 ai_referral classifier | ✅ | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-016 clinical layer | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-015 writer brief กลาง | · | · | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-014 one DOM / h1 / CTA id | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-011 pricing/insurance หมวด | · | · | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-010 เกตกลาง 6 ตัวใน CI | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-007 Tsaheylu | ✅ | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-003 Pamrel setup | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| เรื่อง | vth | dz | ss | vtx | tfh | vh | esq | msw | clr | tc | vs | amn | ply | rlx | bnt | trin |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TV-034 protocol_boards | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | ✅ |
+| TV-033 Lì'fya | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 👀 |
+| TV-029 link audit | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-028 Person Authority | · | · | · | · | · | · | · | · | · | · | · | ✅ต้นทาง | · | · | · | · |
+| TV-026 quick-win triage | · | · | · | · | ✅ | · | · | · | ✅ | ✅ | ✅ | · | · | · | · | · |
+| TV-025 entity-link checklist | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-024 merge/retype checklist | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-021 ลบ SUM workaround | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-020 page-history caller | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-019 AI crawler policy | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-018 AI log + entry_referrer | ✅ | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-017 ai_referral classifier | ✅ | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-016 clinical layer | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-015 writer brief กลาง | · | · | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-014 one DOM / h1 / CTA id | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-011 pricing/insurance หมวด | · | · | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-010 เกตกลาง 6 ตัวใน CI | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-007 Tsaheylu | ✅ | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| TV-003 Pamrel setup | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 
 รหัสแบรนด์: vth = eywa-vth-biodent · dz = eywa-deezy · ss = eywa-smile-scape · vtx = eywa-vertex-clinic · tfh = eywa-the-face-hospital · vh = eywa-vitality-hospital · esq = eywa-estique-clinic · msw = eywa-mousai-wellness · clr = eywa-clearisma · tc = eywa-tc-smile · vs = eywa-vitalsleep-wellness · amn = eywa-dr-amornpong · ply = eywa-polyvex · rlx = eywa-relaxia-dental · bnt = eywa-baanta-clinic. แบรนด์ที่ไม่มีงานเว็บต่อเนื่องไม่ได้อยู่ในตาราง — เพิ่มคอลัมน์เมื่อแบรนด์กลับมาทำงาน
 
@@ -349,3 +349,4 @@
 | S-20 | **Stage 1 planning อยู่ในไฟล์ · ลง DB หลัง sitemap นิ่งแล้ว** | mousai | MSW-DR-010 |
 | S-21 | **Stemcell PF-1..PF-9** — paired-isolated sites, YMYL case/evidence rules, negative scope, citation anti-padding (ขึ้นมาแล้วแค่ PF-2) | stemcell | `brands/eywa-stemcell-web/docs/protocol-feedback.md` |
 | S-22 | **เลข DR ในร่างของแบรนด์ชนกับ protocol** (042–045, 057, 038) → ร่างใช้เลขชั่วคราว `{BRAND}-PROPOSED-n` จนกว่า protocol จะให้เลข | deezy | `brands/eywa-deezy/docs/proposed-protocol-changes/` |
+| S-23 | **ตัวจำลองหน้าตาที่ทำในเบราว์เซอร์ = ไม่ติด PDPA และไม่ใช่รูป before/after** · ดัดภาพด้วย Gaussian displacement บน canvas แทน AI after-photo ที่ต้องส่งรูปออก · ติดป้าย "ทิศทาง ไม่ใช่ผลการรักษา" · ภาพตัวอย่างใช้หน้า AI ไม่ใช่ดารา/คนไข้ | vertex | Kelutral K-21 · `brands/eywa-vertex-clinic/web/src/lib/assessment/profile-sim.ts` |
