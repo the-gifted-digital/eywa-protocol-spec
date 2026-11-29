@@ -1,6 +1,7 @@
-# Person Authority SOP — v1.1 (universal)
+# Person Authority SOP — v1.2 (universal)
 
 > ขอบเขต: การสร้าง authority ระดับบุคคลให้แพทย์/ทันตแพทย์ในเครือ EYWA — ทั้งแพทย์ที่ทำงานกับหลายแบรนด์ และแพทย์ที่อยู่แบรนด์เดียว (§9) — โดยให้แบรนด์แข็งแรงไปพร้อมกัน
+> v1.2 (2026-11-29): §3 `cluster_slug = '*'` ทั้งแบรนด์ (P1c)
 > v1.1 (2026-11-29): เพิ่ม §9 แพทย์แบรนด์เดียว · §4 entity home ที่ยังไม่ live ต้อง `include_in_same_as = false`
 > Decision: **DR-083** · amends Bible **§10.5** (§10.5.1 ใหม่)
 > Schema: `seo_authors_reviewers` · `seo_doctor_assignments` · `seo_reviewer_scope` · `seo_person_profiles` · `seo_referral_pathways` (Schema v1.30 — migration P1a)
@@ -41,6 +42,7 @@ Entity home ลิงก์กลับไปหน้าโปรไฟล์�
 | `excluded` / ไม่มีแถว | นอกขอบเขต | **ห้าม**แสดงชื่อแพทย์และห้ามยิง `reviewedBy` |
 
 - หน่วยของ scope คือ แพทย์ × แบรนด์ × cluster. cluster แบบผสม (เช่น `cross-cutting`) ตัดสินรายหน้า หรือ map หน้าเข้า cluster จริงก่อน
+- `cluster_slug = '*'` = ทั้งแบรนด์ (รวมหน้าที่ไม่มี `cluster_id` และ cluster ที่เพิ่มทีหลัง) · ใช้เมื่อแพทย์มีขอบเขตครอบทุกบริการของแบรนด์จริง · แถวที่ระบุ cluster ตรง ๆ ชนะ `'*'` เสมอ ดังนั้นตั้ง `'*' primary` แล้วกันบาง cluster ด้วย `excluded` ได้ (P1c)
 - หน้าโปรไฟล์แพทย์ไม่ใช้ `reviewedBy` (self-EEAT)
 - เนื้อหาที่กล่าวอ้างผลเกินขอบเขตวิชาชีพ: **ปรับเนื้อหาให้อยู่ในขอบเขต** (แล้วเปลี่ยนเป็น `primary`) หรือหา co-reviewer — ไม่ขยาย scope ให้ตรงกับเนื้อหา
 - เกต: `v_review_scope_violations` = 0 แถว สำหรับแพทย์ที่ `authority_program = 'active'`

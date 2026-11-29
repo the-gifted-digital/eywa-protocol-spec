@@ -37,6 +37,12 @@
 
 ## §1 เรื่องใหม่ → เก่า
 
+### TV-038 · 2026-11-29 · 🆕 reviewer scope ทั้งแบรนด์ (`cluster_slug = '*'`) · ทพ.ดร. อมรพงษ์ = medical director ทั้ง 8 แบรนด์
+- **จาก:** vth-biodent · **ถึง:** ทุกแบรนด์ที่มีแพทย์ review เนื้อหา · **อ้างอิง:** DR-083 · `Person_Authority_SOP_v1_0.md` v1.2 §3 · `migrations/2026-11-29_p1c_amornpong_roles_scope.sql`
+- **ทำไม:** operator ตัดสินว่าที่ vth หมอตรวจได้ทุกเรื่อง · ถ้าลงทีละ cluster หน้าที่ไม่มี `cluster_id` (vth 50 หน้า) จะไม่มีวันผ่านเกต และ cluster ใหม่ต้องตามลงทุกครั้ง
+- **เปลี่ยนอะไร:** `seo_reviewer_scope.cluster_slug = '*'` = ทั้งแบรนด์ · `v_review_scope_violations` เลือกแถว cluster ตรงก่อน แล้วค่อย `'*'` · ทพ.ดร. อมรพงษ์: medical director ทุกแบรนด์ใน brand_scope (vitality-hospital แก้จาก consultant) · vth scope `'*' primary` → violations 688 → 0
+- **แบรนด์ต้องทำ:** แบรนด์ที่หมอคนนี้อยู่ (the-face, vitality-hospital, vitalsleep, tc-smile, clearisma, hisher, vth-dental-vitality) → ขอ scope ของแบรนด์ตัวเองจาก operator ก่อนแสดงชื่อเป็นผู้ตรวจ (ยังไม่มีแถว = เกตจะฟ้องเมื่อมี review) · แบรนด์อื่นไม่ต้องทำ
+
 ### TV-037 · 2026-11-29 · ✅ Person Authority ลง DB แล้ว (P1a + P1b) · sameAs อ่านจาก view
 - **จาก:** vth-biodent · **ถึง:** ทุกแบรนด์ที่มีแพทย์ review เนื้อหา · **อ้างอิง:** DR-083 · TV-028 · TV-035 · `migrations/2026-10-30_p1a…` + `p1b…`
 - **ทำไม:** P1a/P1b ค้างเป็น draft ตั้งแต่ 2026-10-30 — ตาราง `seo_person_profiles` / `seo_reviewer_scope` / `seo_referral_pathways` ยังไม่มี แบรนด์จึงยังพิมพ์ sameAs ของแพทย์เอง
@@ -277,6 +283,7 @@
 
 | เรื่อง | vth | dz | ss | vtx | tfh | vh | esq | msw | clr | tc | vs | amn | ply | rlx | bnt | trin |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TV-038 scope ทั้งแบรนด์ `'*'` | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-037 Person Authority applied | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-036 วันงาน ≠ วันเผยแพร่ | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-034 protocol_boards | ✅ | · | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | ✅ |
