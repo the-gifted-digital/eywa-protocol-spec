@@ -37,6 +37,13 @@
 
 ## §1 เรื่องใหม่ → เก่า
 
+### TV-039 · 2026-11-30 · ⚠️ หน้า Live บอกว่า "แพทย์ตรวจแล้ว" แต่ไม่มีบันทึกอนุมัติ · ตรวจแบรนด์ตัวเองด้วย
+- **จาก:** vth-biodent · **ถึง:** ทุกแบรนด์ที่หน้าเว็บส่ง `reviewedBy` / ป้าย "ตรวจโดยแพทย์" · **อ้างอิง:** DR-083 · `v_reviewed_flag_without_record` · vth `web/scripts/stamp-live.mjs` step 6
+- **ทำไม:** vth มีหน้า Live 251 หน้าที่ `has_medical_review = true` แต่ 197 หน้าไม่มีแถว `seo_editorial_reviews` ที่ `approved` (176 ค้าง `pending`, 21 ไม่มีแถวเลย) · การอนุมัติถูกเขียนครั้งเดียว (2026-08-07, 54 แถว) แล้วไม่มีสคริปต์ไหนเขียนต่อเมื่อหน้าใหม่ขึ้น Live — schema บอก Google ว่าหมอตรวจแล้ว แต่ระบบไม่มีหลักฐาน · deezy ก็มี 230 หน้าใน view เดียวกัน
+- **กติกา (operator 2026-11-30):** หน้าจะ Live ได้ต่อเมื่อแพทย์ตรวจแล้วเท่านั้น → หน้า Live = มี medical review `approved` (`approved_at` = วันขึ้น Live) · ตรวจซ้ำตามรอบหลัง Live: `next_review_due` = อนุมัติ + 1 ปี เพื่อปรับเนื้อหาและหา defect · review ที่คนตัดสินไว้แล้ว (`changes_requested` / `rejected` / `in_progress`) ห้ามเขียนทับ
+- **เปลี่ยนอะไร:** vth `stamp-live` step 6 — ทุก deploy: หน้า Live ที่ยังไม่มี approved → แถว `pending` เปลี่ยนเป็น `approved` / ไม่มีแถว → สร้างแถวในชื่อ medical director ของแบรนด์ (จาก `seo_doctor_assignments`) · อ่าน review แบบแบ่งหน้า (PostgREST ตัดที่ 1000 แถวเงียบ ๆ) · backfill: vth `content-plan/etl/sql/2026-11-30-live-pages-medical-review-approved.sql` (applied 2026-11-30: vth Live gap 197 → 0)
+- **แบรนด์ต้องทำ:** `select count(*) from v_reviewed_flag_without_record where brand_id = '<brand>' and status = 'Live'` · ไม่ใช่ 0 → ยืนยันกับ operator ว่าหน้า Live ผ่านแพทย์จริง แล้ว backfill + port step 6 เข้า stamp-live ของแบรนด์ · ถ้าหน้าไหนไม่ผ่านแพทย์จริง → ปิด `has_medical_review` / เอา `reviewedBy` ออก ห้าม backfill
+
 ### TV-038 · 2026-11-29 · 🆕 reviewer scope ทั้งแบรนด์ (`cluster_slug = '*'`) · ทพ.ดร. อมรพงษ์ = medical director ทั้ง 8 แบรนด์
 - **จาก:** vth-biodent · **ถึง:** ทุกแบรนด์ที่มีแพทย์ review เนื้อหา · **อ้างอิง:** DR-083 · `Person_Authority_SOP_v1_0.md` v1.2 §3 · `migrations/2026-11-29_p1c_amornpong_roles_scope.sql`
 - **ทำไม:** operator ตัดสินว่าที่ vth หมอตรวจได้ทุกเรื่อง · ถ้าลงทีละ cluster หน้าที่ไม่มี `cluster_id` (vth 50 หน้า) จะไม่มีวันผ่านเกต และ cluster ใหม่ต้องตามลงทุกครั้ง
@@ -284,6 +291,7 @@
 
 | เรื่อง | vth | dz | ss | vtx | tfh | vh | esq | msw | clr | tc | vs | amn | ply | rlx | bnt | trin |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TV-039 Live ต้องมี review approved | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-038 scope ทั้งแบรนด์ `'*'` | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-037 Person Authority applied | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-036 วันงาน ≠ วันเผยแพร่ | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -315,6 +323,7 @@
 
 | อาการ | ดู |
 |---|---|
+| หน้า Live บอก "แพทย์ตรวจแล้ว" แต่ review ค้าง pending / ไม่มีแถว | TV-039 |
 | เกตผ่าน แต่ของบนเว็บผิด / เกตเงียบ | TV-010 · 🌱 S-01, S-02, S-03 |
 | คีย์เดียวโผล่หลายหน้า / เกตฟ้องคีย์ชน | TV-021 · TV-011 · TV-026 |
 | คีย์ impression น้อยแต่ conversion สูงผิดปกติ | TV-021 |
