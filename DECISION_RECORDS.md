@@ -50,6 +50,7 @@
 5. **หน้าที่ยังไม่แปลไม่มีอยู่:** ไม่อยู่ในรายการหน้าแปล = 301/noindex + ไม่อยู่ใน hreflang
 6. **Glossary ต่อแบรนด์** (`multilingual/glossary.md`: never_translate · term table · rulings · uncertain) · สถานะต่อหน้า query จาก page_master ไม่เก็บใน markdown
 7. **เกต:** เกตของ vth เป็นต้นแบบ · Phase 2 ย้ายเป็นเกตกลาง `scripts/i18n-gates/` · Phase 3 stale detector (snapshot ข้อความไทย) + `REVIEW LEVEL` 3 ระดับ — ทำแล้ว 2026-11-26 (SOP v1.2) · **วันที่เนื้อหา** (operator 2026-11-26): หน้าแปลล้าหลังเมื่อ `content_updated_at` ของต้นฉบับใหม่กว่าของหน้าแปล — deploy ตั้งวันที่เองจาก `content_hash` และตั้ง `stale`/`live` เอง · view `v_translation_freshness` (Schema v1.30, SOP v1.3)
+8. **หน้าเล่าเหตุการณ์ (D11, operator 2026-11-29, SOP v1.4):** `datePublished` = วันที่ขึ้นเว็บนี้จริง ห้ามย้อน · วันงาน = `event.startDate`–`endDate` → `contentReferenceTime` + `about: Event` · ยกเว้นเฉพาะเรื่องที่ลงที่อื่นก่อน (`originalPublicationUrl` → `isBasedOn`) · ป้ายวันที่อยู่ใน `<time>` · `content_updated_at` ไม่ก่อน `published_date` · ไม่เพิ่มคอลัมน์: วันงานอยู่ในเนื้อหาของแบรนด์ (เพิ่มคอลัมน์เมื่อ dashboard ต้องใช้)
 
 **Rationale:** SOP + skill แทนตาราง/สถานะใหม่ เพราะคอลัมน์ที่มีพอแล้ว (ข้อตกลง 2026-11-17 ผ่านการใช้จริง 63 หน้า) ปัญหาที่เหลือคือความรู้กระจาย ไม่ใช่ schema ขาด. ไม่เพิ่มค่า `native_reviewed` ใน `translation_status` เพื่อไม่ผสมสถานะการขึ้นเว็บกับระดับการตรวจ.
 

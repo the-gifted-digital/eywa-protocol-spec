@@ -1,4 +1,4 @@
-# Lì'fya — Translation SOP — v1.3 (universal)
+# Lì'fya — Translation SOP — v1.4 (universal)
 
 > **Lì'fya** (Na'vi: "ภาษา") = ระบบแปลหน้าเว็บของทุกแบรนด์ EYWA · เรียกด้วย `/lifya <หน้า> <ภาษา>` (skill `eywa-lifya`)
 > Decision: **DR-087** · แทน DR-009 Tier 2 (ส่วน page) · ต่อยอด Bible Part 28
@@ -31,6 +31,7 @@
 | D8 | คัดลอกจากต้นฉบับ: cluster, entity, schema type, sitemap_section, node_tier, priority, funnel/intent, conversion_event, tier/compliance ทั้งชุด, `og_style` |
 | D9 | `page_name` เติม ` [EN]` · `canonical_url` = `https://<domain>/<locale>/<url ต้นฉบับ>/` · `reconciliation_notes` บอก: transcreated, ใครร่าง, ตรวจระดับไหน |
 | D10 | **วันที่สามตัว แต่ละตัวมีที่มาเดียว** (operator 2026-11-26): `published_date` = ขึ้นเว็บครั้งแรก (ตั้งครั้งเดียว) · `content_updated_at` = **แก้เนื้อหาครั้งล่าสุด** · `updated_at` = แถวถูกแก้ (audit เท่านั้น ไม่ใช่วันที่เนื้อหา) · deploy ของแบรนด์ (`stamp-live`) hash ข้อความ `<main>` (ข้าม `<time>`) เก็บใน `content_hash` — hash เปลี่ยน = เนื้อหาเปลี่ยน → `content_updated_at` = วันนั้น · **หน้าแปลล้าหลัง = `content_updated_at` ต้นฉบับใหม่กว่าของหน้าแปล** (view `v_translation_freshness`) · หน้าแปลแสดงวันที่ของตัวเอง ไม่ใช่ของไทย |
+| D11 | **หน้าเล่าเหตุการณ์ (ข่าว/กิจกรรม): วันที่เกิด ≠ วันที่เผยแพร่** (operator 2026-11-29): `published_date` / `datePublished` = วันที่หน้าขึ้นเว็บนี้จริง **ห้ามย้อนให้ใกล้วันงาน** · วันที่งานเกิด = `event.startDate`–`endDate` ในเนื้อหาของแบรนด์ (vth: YAML `event:`) → schema `contentReferenceTime` + `about: Event { startDate, endDate, location, organizer }` · ยกเว้นเดียว: เรื่องที่เคยลงที่อื่นก่อนจริง → `originalPublicationUrl` (schema `isBasedOn`) แล้วใช้วันที่ต้นฉบับได้ · หน้า: วันงานเป็นบรรทัดหลักใน hero, "เผยแพร่ · อัปเดต" เป็นบรรทัดย่อย · หน้ารวมเรียงตามวันงาน (ไม่มี → วันเผยแพร่) · **ป้ายวันที่ ("เผยแพร่", "อัปเดต") อยู่ใน `<time>` พร้อมตัววันที่** — ป้ายที่โผล่/หายตามเงื่อนไขนอก `<time>` ทำให้ hash เปลี่ยนทั้งที่คำไม่เปลี่ยน (vth 2026-11-29: 36 หน้าแปลได้วันที่ผิด) · `content_updated_at` ไม่ก่อน `published_date` · แถวแปลคัดลอกวันงานจากต้นฉบับ วันเผยแพร่/อัปเดตเป็นของตัวเอง · stamp-live เตือน `datePublished` ที่ไม่ตรงวันขึ้นเว็บ · **เปลี่ยนวิธี hash = ตั้ง `content_hash` เป็น NULL ก่อน deploy** (รอบแรกเก็บวันที่เดิม) |
 
 SQL ต้นแบบ: `brands/eywa-vth-biodent/deployment/supabase-load/64_vth_fireside_locale_rows.sql` (INSERT…SELECT จากแถวไทย + `WHERE NOT EXISTS` = idempotent + UPDATE `translations_versions_fps` + query ตรวจท้ายไฟล์) · **operator รัน SQL เอง** แล้ว Claude ตรวจด้วย read-only query
 
@@ -194,6 +195,7 @@ ORDER BY days_behind DESC;
 
 | เวอร์ชัน | วันที่ | อะไร |
 |---|---|---|
+| 1.4 | 2026-11-29 | D11 หน้าเล่าเหตุการณ์: วันงานแยกจากวันเผยแพร่ (`contentReferenceTime` + `Event`) · ห้ามย้อน `datePublished` · ป้ายวันที่อยู่ใน `<time>` · วันเนื้อหาไม่ก่อนวันเผยแพร่ · เปลี่ยนวิธี hash ต้องล้าง `content_hash` · ต้นแบบ vth 4 เรื่อง |
 | 1.3 | 2026-11-26 | D10 วันที่เนื้อหา: `content_updated_at` + `content_hash` (Schema v1.30) · view `v_translation_freshness` · deploy ตั้ง stale/live เอง · หน้าแปลแสดงวันที่ของตัวเอง · L9 + §7 เขียนใหม่ |
 | 1.2 | 2026-11-26 | Phase 3: stale detector (`check-translation-freshness.py` + snapshot ข้อความไทย) · `REVIEW LEVEL` มาตรฐาน 3 ระดับ + สรุปรายภาษา (native review flag) · vth ต่อแล้ว |
 | 1.1 | 2026-11-26 | Phase 2: เกตกลาง `scripts/i18n-gates/` (hreflang · translation-rows · fonts) · vth ต่อแล้ว · D6 keyword = NULL + `flag_review` |
