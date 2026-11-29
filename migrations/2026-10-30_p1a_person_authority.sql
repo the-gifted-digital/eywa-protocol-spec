@@ -1,4 +1,4 @@
--- P1a · DR-083 Person Authority Layer (DRAFT, not applied — operator runs it) · 2026-10-30
+-- P1a · DR-083 Person Authority Layer (APPLIED 2026-11-29 via Supabase apply_migration, operator-approved) · 2026-10-30
 -- 1) seo_authors_reviewers / seo_doctor_assignments: person identity + per-brand profile fields
 -- 2) NEW seo_reviewer_scope      — doctor × brand × cluster → primary | co_review | excluded (gate for byline + reviewedBy)
 -- 3) NEW seo_person_profiles     — one row per URL of a doctor; the ONLY source of sameAs (one store per fact)

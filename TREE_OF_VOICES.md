@@ -37,6 +37,13 @@
 
 ## §1 เรื่องใหม่ → เก่า
 
+### TV-037 · 2026-11-29 · ✅ Person Authority ลง DB แล้ว (P1a + P1b) · sameAs อ่านจาก view
+- **จาก:** vth-biodent · **ถึง:** ทุกแบรนด์ที่มีแพทย์ review เนื้อหา · **อ้างอิง:** DR-083 · TV-028 · TV-035 · `migrations/2026-10-30_p1a…` + `p1b…`
+- **ทำไม:** P1a/P1b ค้างเป็น draft ตั้งแต่ 2026-10-30 — ตาราง `seo_person_profiles` / `seo_reviewer_scope` / `seo_referral_pathways` ยังไม่มี แบรนด์จึงยังพิมพ์ sameAs ของแพทย์เอง
+- **เปลี่ยนอะไร:** operator อนุมัติ apply 2026-11-29 · ตาราง + 4 view ลง DB กลางแล้ว · ทพ.ดร. อมรพงษ์: `authority_program='active'`, brand_scope 8 แบรนด์, assignment 3 แบรนด์, entity home `dr-amornpong.com` (`include_in_same_as=false` จนกว่าเว็บจะตอบ 200), brand_profile ของ vth · vth อ่าน sameAs ผ่าน `scripts/gen-person-same-as.mjs` → `src/data/person-same-as.json` (committed bridge, ตัด URL ของหน้าตัวเองออก) — copy สคริปต์ไปใช้ได้ เปลี่ยนแค่ brand slug
+- **สถานะ view วันนี้:** `v_person_same_as` name_mismatches 0 · `v_review_scope_violations` 688 (vth ทั้งหมด — ยังไม่มีแถว scope, รอ matrix จาก operator) · `v_reviewed_flag_without_record` vth 715 / deezy 230 (แจ้งให้รู้ ไม่ใช่เกต)
+- **แบรนด์ต้องทำ:** มีแพทย์ review เนื้อหา → ลงทะเบียนตาม SOP §8/§9: แถว `brand_profile` ใน `seo_person_profiles` + `profile_url` ใน `seo_doctor_assignments` · อ่าน sameAs จาก `v_person_same_as` เท่านั้น ห้ามพิมพ์เอง · ติ๊กแถว TV-028
+
 ### TV-036 · 2026-11-29 · ⚖️ ข่าว/กิจกรรม: วันงานไม่ใช่วันเผยแพร่ (Lì'fya D11)
 - **จาก:** eywa-vth-biodent · **ถึง:** ทุกแบรนด์ที่มีหน้าข่าวหรือกิจกรรม · **อ้างอิง:** DR-087 ข้อ 8 · `Lifya_Translation_SOP_v1_0.md` v1.4 D11
 - **ทำไม:** vth ตั้ง `publishedDate` ให้ใกล้วันงาน (ย้อน 5 เดือน) — Google เห็นวันที่ปลอม · และป้าย "อัปเดต" ที่โผล่ตามเงื่อนไขนอก `<time>` ทำให้ 36 หน้าแปลได้วันที่เนื้อหาผิด
@@ -48,7 +55,7 @@
 - **ทำไม:** SOP v1.0 เขียนแต่แพทย์หลายแบรนด์ แบรนด์ที่มีแพทย์คนเดียวไม่รู้ว่าต้องใช้ระบบนี้ไหม · และ `v_person_same_as` ปล่อย URL ที่ `last_http_status` ว่างผ่าน — P1b เดิมจะใส่ `https://dr-amornpong.com/` (ยังไม่มีเว็บ) ลง `sameAs` ของทุกแบรนด์ทันทีที่ apply
 - **เปลี่ยนอะไร:** §9 ใหม่ — แพทย์แบรนด์เดียวใช้ตารางและเกตชุดเดียวกัน (`person_iri` ว่างได้ · ต้องตั้ง `authority_program = 'active'` ไม่งั้นเกต scope ไม่ตรวจ) · §4 + P1b: entity home / โปรไฟล์ที่ยังไม่ live ลงด้วย `include_in_same_as = false` จนกว่าจะตอบ 200 · operator ยืนยัน 2026-11-29: `dr-amornpong.com` จะสร้างจริงเป็น entity home ของ ทพ.ดร. อมรพงษ์
 - **ได้อะไร:** ทุกแพทย์ในเครือมีหลักฐานขอบเขตการตรวจแบบเดียวกัน ไม่ว่าอยู่กี่แบรนด์ · schema ไม่ชี้ไปโดเมนที่ไม่มีเว็บ
-- **แบรนด์ต้องทำ:** ไม่ต้องทำตอนนี้ (P1a/P1b ยังไม่ apply) · หลัง apply: ลงทะเบียนแพทย์ของแบรนด์ตาม SOP §8 (หลายแบรนด์) หรือ §9 (แบรนด์เดียว) — ติ๊กที่แถว TV-028 ใน §2
+- **แบรนด์ต้องทำ:** P1a/P1b applied 2026-11-29 (TV-037) · ลงทะเบียนแพทย์ของแบรนด์ตาม SOP §8 (หลายแบรนด์) หรือ §9 (แบรนด์เดียว) — ติ๊กที่แถว TV-028 ใน §2
 
 ### TV-034 · 2026-11-26 · 🆕 เปิดกระดาน Kelutral + Tree of Voices
 - **จาก:** protocol · **ถึง:** ทุกแบรนด์ · **อ้างอิง:** `KELUTRAL.md` · `TREE_OF_VOICES.md`
@@ -93,7 +100,7 @@
 - **จาก:** protocol · **ถึง:** แบรนด์ที่มีแพทย์ review ข้ามแบรนด์ · **อ้างอิง:** DR-083 · `Person_Authority_SOP_v1_0.md`
 - **ทำไม:** `seo_authors_reviewers` 184 แถว ใบอนุญาตยืนยันแล้ว 0 · ไม่มีแพทย์คนใดผูกเกิน 1 แบรนด์ ทั้งที่จริงมี — authority ของบุคคลจึงไม่สะสม
 - **เปลี่ยนอะไร:** Person `@id` canonical · reviewer scope เป็นเกต · sameAs registry · referral pathway
-- **แบรนด์ต้องทำ:** ใช้ `@id` จาก view เท่านั้น ห้ามพิมพ์ sameAs เอง · migration P1a/P1b **รอ operator apply**
+- **แบรนด์ต้องทำ:** ใช้ `@id` จาก view เท่านั้น ห้ามพิมพ์ sameAs เอง · migration P1a/P1b **applied 2026-11-29** (TV-037)
 
 ### TV-027 · 2026-10-28 · 🆕 Kameie — SEO console ของทีม
 - **จาก:** operator · **ถึง:** ทีม · **อ้างอิง:** `migrations/2026-10-28_k0a…` ถึง `2026-11-03_k10a…` · repo `eywa-kameie`
@@ -270,11 +277,12 @@
 
 | เรื่อง | vth | dz | ss | vtx | tfh | vh | esq | msw | clr | tc | vs | amn | ply | rlx | bnt | trin |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TV-037 Person Authority applied | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-036 วันงาน ≠ วันเผยแพร่ | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-034 protocol_boards | ✅ | · | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | ✅ |
 | TV-033 Lì'fya | ✅ต้นทาง | · | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | 👀 |
 | TV-029 link audit | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| TV-028 Person Authority | 👀 | · | · | · | · | · | · | · | · | · | · | ✅ต้นทาง | · | · | · | · |
+| TV-028 Person Authority | ✅ | · | · | · | · | · | · | · | · | · | · | ✅ต้นทาง | · | · | · | · |
 | TV-026 quick-win triage | ✅ | · | · | · | ✅ | · | · | · | ✅ | ✅ | ✅ | · | · | · | · | · |
 | TV-025 entity-link checklist | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-024 merge/retype checklist | ✅ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |

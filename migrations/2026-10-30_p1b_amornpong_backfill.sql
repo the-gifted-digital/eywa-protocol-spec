@@ -1,4 +1,4 @@
--- P1b · DR-083 backfill for ทพ.ดร. อมรพงษ์ วชิรมน (auth_E964C7C14EED40E4) (DRAFT, not applied) · 2026-10-30
+-- P1b · DR-083 backfill for ทพ.ดร. อมรพงษ์ วชิรมน (auth_E964C7C14EED40E4) (APPLIED 2026-11-29 via Supabase apply_migration, operator-approved) · 2026-10-30
 -- Requires P1a. Decisions from operator 2026-10-31:
 --   · entity home = https://dr-amornpong.com/ (Cloudflare zone to be added later) → person_iri https://dr-amornpong.com/#person
 --   · he holds a role at all 8 brands below; roles for 5 of them to be supplied later
