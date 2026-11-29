@@ -198,6 +198,7 @@ flowchart LR
 | K-18 | **Person gates script** | เกตของ DR-083 | `eywa-dr-amornpong/web/scripts/person-gates.mjs` | SOP มีแล้ว ตัวบังคับยังไม่มีกลาง |
 | K-19 | **CRM lead intake + outbox** | adapter มี SHA-256 test · LeadOutbox DO · "no lead travels two ways" | `eywa-smile-scape/web/src/lib/go-crm-intake-adapter.mjs` | ทุกแบรนด์ที่ส่ง lead เข้า CRM |
 | K-20 | **PDPA erase-hold** | กันลบข้อมูลที่อยู่ระหว่าง hold | `brands/mousai-crm/src/lib/eraseHold.js` + `scripts/check-erase-hold.mjs` | แบบแผนสำหรับ CRM คลินิก (นอก SEO) |
+| K-23 | **Glass panel + DoctorProfile section** | `.glass` = glassmorphism ใช้กับอะไรก็ได้ที่วางบนรูป/พื้นสี (blur + saturate · ขอบสว่าง · fallback ทึบเมื่อ browser ไม่รองรับ blur) ปรับผ่าน `--glass-*` · `<DoctorProfile>` = section Medical Director: รูป cut-out บนแผงมุมโค้ง (`--curve-corner`) + ป้ายชื่อกระจก + eyebrow/ชื่อ/bio slot + แถว credential 4 ช่อง + actions slot · ปรับแบรนด์ผ่าน `--doctor-accent` `--doctor-panel-from/to` `--doctor-plate-ink` | `eywa-vertex-clinic/web/src/styles/components.css` (`.glass` ท้ายไฟล์) · `eywa-vertex-clinic/web/src/components/DoctorProfile.astro` · ตัวอย่าง `/styleguide#Glass` | ทพ.ดร. อมรพงษ์ เป็น medical director ทั้ง 8 แบรนด์ (TV-038) → ทุกแบรนด์ต้องมี section นี้ · copy แล้วเปลี่ยนแค่ token · แบรนด์ปลายทางต้องมี `--curve-corner`, `.cluster`, `.btn` · วุฒิในตัวอย่างยังรอแพทย์ยืนยัน |
 
 **Platform repos ที่เกี่ยวข้อง (ไม่ใช่ระบบ protocol แต่ต่อกัน):**
 - `eywa-kameie` — ตัว console ของ Kameie
