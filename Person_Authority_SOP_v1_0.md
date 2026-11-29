@@ -1,6 +1,7 @@
-# Person Authority SOP — v1.0 (universal)
+# Person Authority SOP — v1.1 (universal)
 
-> ขอบเขต: การสร้าง authority ระดับบุคคลให้แพทย์/ทันตแพทย์ที่ทำงานกับหลายแบรนด์ในเครือ EYWA โดยให้แบรนด์แข็งแรงไปพร้อมกัน
+> ขอบเขต: การสร้าง authority ระดับบุคคลให้แพทย์/ทันตแพทย์ในเครือ EYWA — ทั้งแพทย์ที่ทำงานกับหลายแบรนด์ และแพทย์ที่อยู่แบรนด์เดียว (§9) — โดยให้แบรนด์แข็งแรงไปพร้อมกัน
+> v1.1 (2026-11-29): เพิ่ม §9 แพทย์แบรนด์เดียว · §4 entity home ที่ยังไม่ live ต้อง `include_in_same_as = false`
 > Decision: **DR-083** · amends Bible **§10.5** (§10.5.1 ใหม่)
 > Schema: `seo_authors_reviewers` · `seo_doctor_assignments` · `seo_reviewer_scope` · `seo_person_profiles` · `seo_referral_pathways` (Schema v1.30 — migration P1a)
 > คู่กับ: [Entity_Identity_SOP_v1_0.md](Entity_Identity_SOP_v1_0.md) (one store per fact) · DR-021 (cross-brand links) · DR-076 (one intent = one URL)
@@ -56,6 +57,7 @@ Entity home ลิงก์กลับไปหน้าโปรไฟล์�
 | `media` / `social` | บทสัมภาษณ์, YouTube | `include_in_same_as` เฉพาะที่เป็นตัวตนของแพทย์ ไม่ใช่บทความที่พูดถึง |
 
 - URL ที่ตอบ 4xx/5xx หลุดจาก `sameAs` อัตโนมัติ (`last_http_status`)
+- ⚠️ URL ที่**ยังไม่เคยตรวจ** (`last_http_status` ว่าง) **ผ่าน** `v_person_same_as` — ถือว่าใช้ได้. entity home หรือโปรไฟล์ที่ยังไม่ live จึงต้องลงด้วย `include_in_same_as = false` แล้วเปลี่ยนเป็น `true` เมื่อ URL ตอบ 200 แล้วเท่านั้น ไม่งั้น schema ของทุกแบรนด์ชี้ไปโดเมนที่ไม่มีเว็บ
 - Wikidata: สร้างเมื่อมี notability ที่อ้างอิงได้จริงเท่านั้น (Entity_Identity_SOP สามด่าน)
 
 ## 5. ลิงก์ข้ามแบรนด์ (`seo_referral_pathways`)
@@ -94,3 +96,21 @@ Entity home ลิงก์กลับไปหน้าโปรไฟล์�
 7. แต่ละแบรนด์: ตรวจ `v_reviewed_flag_without_record` ของตัวเอง แก้ `reviewedBy` ให้มาจาก review ที่ approved เท่านั้น
 8. แต่ละแบรนด์: เติม `sameAs` บนหน้าโปรไฟล์จาก `v_person_same_as`
 9. เปิด entity home · ตั้ง prompt monitoring · เพิ่มชื่อแพทย์ใน `seo_brand_query_terms`
+
+## 9. แพทย์ที่อยู่แบรนด์เดียว
+
+ใช้ตาราง ระบบ และเกตชุดเดียวกับแพทย์หลายแบรนด์ทุกอย่าง — ไม่มีตารางหรือ flow แยก. ต่างกันเฉพาะช่องที่ไม่ต้องกรอก:
+
+| ส่วน | แพทย์หลายแบรนด์ | แพทย์แบรนด์เดียว |
+|---|---|---|
+| `seo_authors_reviewers` | หนึ่งแถวต่อคน | หนึ่งแถวต่อคน (เหมือนกัน) |
+| `person_iri` / `entity_home_url` | โดเมนของแพทย์ | **ว่างได้** — หน้าโปรไฟล์ในแบรนด์ (`${profile_url}#entity`) เป็นตัวตนหลัก. ถ้าภายหลังมีโดเมนส่วนตัว เติมสองช่องนี้ + แถว `entity_home` แล้วทุกหน้าได้ค่าใหม่จาก view |
+| `seo_doctor_assignments` | หนึ่งแถวต่อแบรนด์ | หนึ่งแถว + `profile_url` + `display_title` |
+| `seo_reviewer_scope` | แพทย์ × ทุกแบรนด์ × cluster | แพทย์ × แบรนด์เดียว × cluster — กติกา `primary` / `co_review` / `excluded` เดียวกัน · `basis` บังคับเหมือนกัน |
+| `seo_person_profiles` | entity home + โปรไฟล์ทุกแบรนด์ + ทะเบียน/วิชาการ | โปรไฟล์ในแบรนด์ + ทะเบียนสภาวิชาชีพ + ORCID/Scholar/LinkedIn ที่มี |
+| `seo_referral_pathways` | ใช้ | ไม่เกี่ยว (ไม่มีลิงก์ข้ามแบรนด์) |
+| `authority_program` | `'active'` | **`'active'` ด้วย** — ค่าเริ่มต้น `'none'` ทำให้ `v_review_scope_violations` ไม่ตรวจแพทย์คนนั้นเลย ชื่อขึ้นหน้าได้โดยไม่มีขอบเขตรองรับ |
+
+Onboarding = §8 ข้อ 1, 3–8 (ข้าม ข้อ 2 ถ้ายังไม่มีโดเมน และข้อ 9 ส่วน entity home). `sameAs` บนหน้าโปรไฟล์ยังมาจาก `v_person_same_as` เท่านั้น ห้ามพิมพ์เอง.
+
+แพทย์ที่วันหนึ่งเริ่ม review แบรนด์ที่สอง ไม่ต้องย้ายข้อมูล — เพิ่มแถว `seo_doctor_assignments` + scope ของแบรนด์ใหม่ + `brand_scope` แล้วตัดสิน entity home ตาม §2.

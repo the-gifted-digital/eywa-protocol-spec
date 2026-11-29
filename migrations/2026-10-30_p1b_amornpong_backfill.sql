@@ -21,10 +21,13 @@ update public.seo_authors_reviewers
        updated_at = now()
  where fingerprint = 'auth_E964C7C14EED40E4';
 
--- 2 · entity home in the sameAs registry (last_http_status stays null until the site is live and checked)
-insert into public.seo_person_profiles (author_id, profile_type, platform, url, is_owned, name_as_displayed, notes)
-select id, 'entity_home', 'own-domain', 'https://dr-amornpong.com/', true, canonical_names->>'th',
-       'DR-083 entity home; not live yet (Cloudflare zone pending)'
+-- 2 · entity home in the sameAs registry. include_in_same_as = false until the site is live:
+--     v_person_same_as lets a NULL last_http_status through (unchecked = included), so a row
+--     inserted with the default true would put a domain with no website into every brand's sameAs.
+--     Flip to true (and set last_http_status/last_checked_at) once https://dr-amornpong.com/ answers 200.
+insert into public.seo_person_profiles (author_id, profile_type, platform, url, is_owned, include_in_same_as, name_as_displayed, notes)
+select id, 'entity_home', 'own-domain', 'https://dr-amornpong.com/', true, false, canonical_names->>'th',
+       'DR-083 entity home; not live yet (Cloudflare zone pending) · include_in_same_as=false until it answers 200'
   from public.seo_authors_reviewers where fingerprint = 'auth_E964C7C14EED40E4'
 on conflict (url) do nothing;
 
