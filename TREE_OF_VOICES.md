@@ -1,7 +1,7 @@
 # 🌿 Tree of Voices — กระดานบทเรียน การตัดสินใจ และการเปลี่ยนแปลงของ EYWA Protocol
 
 > **Utral Aymokriyä** (Na'vi: *Tree of Voices* — ต้นไม้ที่ได้ยินเสียงบรรพบุรุษ) · ทุกบทเรียนที่แบรนด์หนึ่งเจอ แบรนด์อื่นต้องได้ยิน
-> **Last Updated:** 2026-11-29 · **Board version:** 1.0
+> **Last Updated:** 2026-12-03 · **Board version:** 1.0
 > **คู่กัน:** [`KELUTRAL.md`](KELUTRAL.md) — ทะเบียนระบบ (มีอะไร · ใช้อย่างไร). หน้านี้ตอบ **อะไรเปลี่ยน · ทำไม · แก้อย่างไร · แบรนด์ต้องทำอะไร**. รายละเอียดเต็มอยู่ใน DR / BROADCAST / SOP ที่แต่ละเรื่องชี้
 
 ---
@@ -348,6 +348,11 @@
 | แก้ snapshot แล้วไม่หาย | 🌱 S-12 |
 | จะใช้ภาพก่อน/หลัง หรือรีวิว | 🌱 S-13 |
 | `sameAs` ของแพทย์ชี้โดเมนที่ยังไม่มีเว็บ / แพทย์อยู่แบรนด์เดียวไม่รู้ว่าต้องลงระบบไหม | TV-035 · TV-028 |
+| หน้า prerender / sitemap / robots ของ Astro ได้ 404 หลังติด EmDash | 🌱 S-31 |
+| ย้ายโดเมน admin EmDash แล้ว passkey ใช้ไม่ได้ | 🌱 S-32 |
+| จะเอา template / content collection เข้า EmDash · D1 เกิน 100 คอลัมน์ | 🌱 S-33 |
+| จะย้ายโดเมนหลักจาก WordPress มา Worker · LP ผูก CRM กับ subdomain | 🌱 S-34 · 🌱 S-09 |
+| เมลจากโดเมนคลินิกเข้า spam / จะยกเลิก hosting เก่า | 🌱 S-35 |
 | จะสร้าง DR ใหม่ ไม่แน่ใจเลข | Kelutral §6 ข้อ 5 · TV-032 |
 
 ---
@@ -398,3 +403,8 @@
 | S-28 | **FAQ schema บน WordPress หายเงียบ 2 แบบ** · (1) UAGB FAQ block ไม่มี schema จนกว่าจะเปิด `enableSchemaSupport` → ตัวกรองที่ 'ข้ามหน้า UAGB' ทำให้ทั้งหน้าไม่มี FAQPage (2) โค้ดที่ตั้ง `@type` ของ WebPage ใหม่ (เช่น MedicalWebPage) ลบ `FAQPage` ที่ Yoast FAQ block ใส่ไว้ → merge type เดิมเสมอ · FAQ ที่มีแต่คำถามไม่มีคำตอบ ใส่ schema ไม่ได้ | vertex | WPCode #16882 · `brands/eywa-vertex-clinic/reports/changelog.md` 2026-12-01 |
 | S-29 | **GTM import ปฏิเสธ Custom JavaScript variable ที่ยาวเกิน ~20 KB** · ขึ้นแค่ "File format is invalid" ไม่บอกว่าตัวไหน (ทดสอบ: 19,000 ตัวอักษรผ่าน, 20,500 ไม่ผ่าน) · Custom HTML tag รับได้ 100 KB+ → แผนที่ Layer A ของเว็บหลายร้อยหน้าให้อยู่ใน html tag แล้วเก็บไว้ที่ `window.__tsaPage` ให้ variable อ่าน · หาตัวผิดเร็ว: ยิงไฟล์เล็กทีละส่วนเข้าช่อง import (ยังไม่กดยืนยัน ไม่มีอะไรเปลี่ยน) | vertex | `brands/eywa-vertex-clinic/tools/gen-gtm-container.py` · changelog 2026-12-02 |
 | S-30 | **ติด Tsaheylu ใน container ที่มีของเดิม: Merge + Rename, workspace ใหม่, จำกัด Page Hostname** · ไฟล์ import มีแค่ของ TSA ไม่ใส่ Google/Ads tag (ซ้ำ = นับสองที) · ตรวจหน้า preview ของ import ต้องขึ้น Deleted 0 ก่อนกดทุกครั้ง (เลือก Overwrite ผิดครั้งเดียว ลบ tag เดิม 84 ตัว) · ก่อน pause Google tag ที่ดูเหมือนซ้ำ ดู trigger ก่อน (vertex: G-NJ… ที่คิดว่าเกิน คือ property ของหน้า dental) · re-import เพื่อแก้ของ TSA เอง ใช้ Merge + Overwrite conflicting | vertex | `brands/eywa-vertex-clinic/content/analytics/gtm-import-steps.md` |
+| S-31 | **EmDash บน Cloudflare Workers: route SSR ของ EmDash บังไฟล์ที่ prerender ไว้** · catch-all `[...path]` แย่งหน้า dynamic ที่ prerender (เช่น `/preview/<template>/`) และ route `sitemap-[collection].xml` / `robots.txt` ของ EmDash ทับ `sitemap-index.xml` ของ Astro กับ robots ของเรา (robots ของ EmDash ชี้ sitemap ไปที่ host ของ `siteUrl`) → 404 ทั้งที่ไฟล์อยู่ใน `dist/client` · แก้: worker ลอง `env.ASSETS.fetch` ก่อนสำหรับ GET/HEAD นอก `/_emdash` `/api` `/media` แล้วค่อยส่งให้ EmDash · ใส่ `public/robots.txt` เอง | smile-scape | `brands/eywa-smile-scape/web/src/worker.ts` (`staticFirst`) · SS-DR-019 |
+| S-32 | **ย้ายโดเมน admin ของ EmDash: passkey ผูกกับ host** (rpId = host ของ `siteUrl`) · ห้ามปิด host เดิมก่อนมี passkey บน host ใหม่ · ลำดับ: ตั้ง `siteUrl` ใน `emdash({...})` → deploy โดยยังเปิด `/_emdash` บน host เดิม → ใน session เดิมเข้า Settings (General) กด "Continue on <host ใหม่>" (ลิงก์ handover ใช้ครั้งเดียว 5 นาที) → Add passkey → logout/login ทดสอบ → ค่อย redirect `/_emdash` ของ host เดิม · admin ใช้ header `X-EmDash-Request` กัน CSRF จึงไม่ติดข้าม host · "email link" ใช้ไม่ได้ถ้ายังไม่ตั้งระบบส่งเมลของ EmDash | smile-scape | SS-DR-019 · `emdash/src/astro/routes/api/auth/handover.ts` |
+| S-33 | **template ใน EmDash = collection ต่อ template, SSR จาก D1** · map Zod schema → field ด้วยฟังก์ชันเดียวที่ทั้ง seed generator และ runtime ใช้ · D1 จำกัด 100 คอลัมน์/ตาราง EmDash ใช้ไป 15 → field ผู้ใช้ ≤ 80 (flatten object เท่าที่งบพอ ที่เหลือเป็น JSON) · slug ที่ชนคอลัมน์ระบบ (`updated_at`, `locale`…) ต้องเติม prefix · `emdash seed` CLI ใช้ได้แค่ SQLite → apply D1 จริงด้วย `applySeed` ผ่าน `D1RestDialect` · `seed.json` ถูก bundle เข้า worker ให้แยก demo content เป็นอีกไฟล์ · validate entry ด้วย Zod ก่อน render (แถวพัง = 404 ไม่ใช่ 500) · escape `<` ใน JSON-LD และกรอง `javascript:` href จากข้อมูล CMS | smile-scape | `brands/eywa-smile-scape/docs/EMDASH-TEMPLATES.md` · `web/src/lib/emdash-fields.ts` · `web/scripts/emdash/apply-seed-remote.ts` |
+| S-34 | **Cutover: Worker เดียว แบ่ง host ตามหน้าที่** · apex = เว็บหลัก (index) · `www` → apex · `go.` = LP โฆษณาเท่านั้น (ฟอร์ม CRM + Turnstile ผูก origin นี้ ย้ายทันทีไม่ได้) · `preview.` = admin + draft + harness (noindex) · route `custom_domain` สร้างไม่ได้ถ้า host มี DNS record อยู่แล้วหรือผูก worker อื่น → backup DNS เป็น JSON · ลบ A/CNAME เดิม + ถอด domain จาก worker เก่า แล้ว deploy ทันที (apex ดับ ~40 วิ) · หลังเปิด index ให้ UI ของ editor (เช่นกล่อง content gap) ผูกกับสถานะ publish หรือ host ไม่ใช่ `noindex` เพราะ host ที่ noindex ก็มีคนจริงเข้า | smile-scape | `brands/eywa-smile-scape/web/worker/hosts.ts` · SS-DR-019 (มีขั้น rollback) |
+| S-35 | **ก่อน cutover ตรวจ SPF / DKIM / DMARC ของโดเมนด้วย** · smile-scape พบ SPF ไม่มี `include:_spf.google.com` และไม่มี DKIM ของ Google แต่ DMARC เป็น `p=quarantine` แบบ strict → เมลจาก Gmail ของคลินิกเสี่ยงเข้า spam มานานก่อนย้าย · SPF `+a` ผูกกับ IP ของ hosting เก่า เปลี่ยนความหมายทันทีเมื่อ apex ชี้ Worker · โดเมนที่ซื้อผ่าน hosting (เช่น PDR ผ่าน hostatom) ยกเลิก hosting ได้ แต่ห้ามยกเลิกโดเมน | smile-scape | DNS zone `smilescapeclinic.com` 2026-12-03 |
