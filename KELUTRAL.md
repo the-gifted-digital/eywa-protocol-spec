@@ -107,6 +107,13 @@ flowchart LR
 - **โค้ดอ้างอิง:** `brands/eywa-deezy/web/scripts/ayrel/` · `web/worker/media-gate.ts` · `.github/workflows/media-sweep.yml`
 - **ต่อกับ:** Design System (imagery) · Lì'fya · Media/R2 (DR-035/038/040)
 
+### ❄️ Decor — overlay ตามเทศกาลของเว็บ · 🟢 Official (web-kit แรก, 2026-12-04)
+- **ทำอะไร:** หิมะ + ตัวละครวิ่งข้ามจอทั้งเว็บ ตามช่วงวันที่ที่ตั้งไว้ (ซ้ำทุกปีได้ · เวลา Asia/Bangkok) · เลื่อนซานต้า = sprite กวาง/เลื่อนแยกชิ้น + เชือก SVG ฟิสิกส์สปริง · `?decor=<key>` ดูล่วงหน้า · `?decor=off` ปิด · หายเองเมื่อผู้ใช้ลดภาพเคลื่อนไหว · ปิดรายหน้าด้วย `decor={false}` · **ไม่กระทบ CWV** (runtime inject หลัง `load` + 4 วิ · deezy A/B LCP มือถือ 3,754 vs 3,755 ms)
+- **มาจาก:** eywa-deezy (`515193eb`, `70ba1343`) · ต้นแบบหิมะจาก smile-scape · **สถานะ:** DR-089 · deezy ใช้สำเนาจาก web-kit แล้ว · smile-scape ยังเป็นสำเนาเก่า
+- **เอกสาร:** `web-kit/decor/README.md` · DR-089
+- **โค้ด:** `web-kit/decor/files/` (ต้นฉบับ) · `sync.mjs --web <web> [--check]` · ค่าของแบรนด์ `src/lib/decor/decor.config.ts`
+- **ต่อกับ:** Web performance method (วัด A/B หน้าเดียวกัน) · Design System (สีหิมะจาก token แบรนด์)
+
 ### 🧭 Kameie — SEO console ของทีม · 🟡 Pilot
 - **ทำอะไร:** command center: action center · alerts · keyword explorer · conversions · link tasks. อ่านจาก `console_api` เท่านั้น ไม่มี PII
 - **มาจาก:** operator (อนุมัติแผน 2026-10-28) · repo `eywa-kameie` (React + Vite + Supabase + Cloudflare Pages)

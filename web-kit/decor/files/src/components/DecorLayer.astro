@@ -1,0 +1,74 @@
+---
+// SHARED — EYWA web-kit `decor` (eywa-protocol-spec/web-kit/decor, DR-089).
+// Edit upstream, then `npm run decor:sync`. Origin: Deezy Dental (515193eb, 70ba1343).
+//
+// Seasonal/festival overlay: snow + an occasional crossing motif, site-wide,
+// date-gated in the browser (Asia/Bangkok). Schedule + colours are brand-owned in
+// ~/lib/decor/decor.config.ts. Off-season / reduced-motion / opted-out pages ship
+// one empty <div> and a tiny inline bootstrap — the runtime (~7 KB) is injected
+// 4 s after `load`, so decor never competes with LCP. Never add an import to the
+// bootstrap except the `?worker&url` one: it would stop being inlined.
+// Styles are global but ID-namespaced (#decor-root) so injected nodes match.
+//
+// Snowflake = Tabler Icons — Copyright (c) 2020-2026 Paweł Kuna — MIT.
+// https://github.com/tabler/tabler-icons (keep this notice; list it in the brand's
+// THIRD-PARTY-NOTICES). Sleigh sprites are cut from the "Reindeer on the run" Lottie.
+
+interface Props {
+  /** Render the overlay on this page (default true). Pass false to opt a page out. */
+  enabled?: boolean;
+}
+const { enabled = true } = Astro.props;
+---
+
+{enabled && <div id="decor-root" aria-hidden="true"></div>}
+
+
+<style is:global>
+  #decor-root { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+  #decor-root .decor-snow { position: absolute; inset: 0; overflow: hidden; }
+  #decor-root .decor-flake { position: absolute; top: -24px; display: block; animation: decor-fall linear infinite; }
+  #decor-root .decor-flake svg { width: 100%; height: 100%; display: block; }
+  @keyframes decor-fall {
+    0% { transform: translate(0, -24px) rotate(0deg); }
+    100% { transform: translate(var(--sway, 0), 110vh) rotate(var(--spin, 200deg)); }
+  }
+  /* crossing motif — Santa's sleigh as a small rig: reindeer + sleigh are separate
+     12-frame sprite strips (frames side by side, stepped with transform), the reins
+     are a live SVG curve. Positions are written per frame by the script below; the
+     images are only fetched at the first crossing, so they never compete with LCP. */
+  #decor-motif { position: absolute; left: 0; bottom: 12px; width: 100%; height: 100px; visibility: hidden; }
+  #decor-motif.on { visibility: visible; }
+  #decor-motif .decor-part { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; }
+  #decor-motif .decor-part img { display: block; height: 100%; width: 1200%; max-width: none; will-change: transform; }
+  #decor-motif svg.decor-reins { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+  #decor-motif .decor-trail { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  #decor-motif .decor-trail i { position: absolute; right: 0; height: 2px; border-radius: 2px;
+    background: linear-gradient(to left, rgba(127, 184, 224, .85), rgba(127, 184, 224, 0)); animation: decor-streak .55s linear infinite; }
+  @keyframes decor-streak { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-40px); opacity: 0; } }
+  /* on mobile, lift the rig above the sticky CTA bar (z-50, ~80px) + iOS inset */
+  @media (max-width: 767px) {
+    #decor-motif { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  }
+  /* accessibility: kill the whole overlay under reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    #decor-root { display: none !important; }
+  }
+</style>
+
+<script>
+  // The runtime is built as its own standalone file (Vite `?worker&url`), so this
+  // bootstrap has no imports and Astro inlines it: no request before LCP. The runtime
+  // is fetched only after `load` + 4 s — decor never competes with first paint
+  // (Deezy A/B 2026-12-04: mobile LCP 3,754 off vs 3,755 on).
+  import src from '../lib/decor/decor-run.ts?worker&url';
+  const go = () =>
+    setTimeout(() => {
+      if (!document.getElementById('decor-root')) return; // opted-out page
+      const s = document.createElement('script');
+      s.src = src;
+      document.body.appendChild(s);
+    }, 4000);
+  if (document.readyState === 'complete') go();
+  else addEventListener('load', go, { once: true });
+</script>

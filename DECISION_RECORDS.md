@@ -34,6 +34,30 @@
 
 ## Decisions Log
 
+### [DR-089] — Seasonal Decor layer เป็น web-kit กลาง: ต้นฉบับอยู่ที่ protocol · แบรนด์เก็บสำเนาที่ sync มา · โหลดหลัง `load` เท่านั้น (2026-12-04)
+
+**Status:** **Accepted** (2026-12-04, operator) · Scope: **OPT-IN** (แบรนด์ Astro) · ต้นทาง: eywa-deezy `515193eb`, `70ba1343`
+**Bible Reference:** ไม่มี · **Schema Reference:** ไม่มี (ฝั่งเว็บล้วน) · โค้ด: `web-kit/decor/` · README ในโฟลเดอร์เดียวกัน
+
+**Context:** ระบบ overlay ตามเทศกาล (หิมะ + ตัวละครวิ่งข้ามจอ) เกิดที่ smile-scape แล้ว deezy พอร์ตไปทำต่อ (เลื่อนซานต้าแบบ rig ฟิสิกส์ · ไม่กระทบ CWV). สองแบรนด์มีสองสำเนาที่ห่างกันแล้ว และ protocol ยังไม่มีที่เก็บโค้ดที่ถูก bundle เข้าหน้าเว็บ — ของกลางที่มีเป็นเกต (`scripts/`) ซึ่ง CI รันจาก checkout ของ protocol.
+
+**Decision:**
+1. **ต้นฉบับอยู่ที่ `web-kit/decor/files/`** (path เดียวกับใน `web/` ของแบรนด์) · แก้ที่นี่เท่านั้น
+2. **แบรนด์เก็บสำเนา** ผ่าน `sync.mjs --web <web>` — ไม่ import ข้าม repo ตอน build เพราะ protocol `main` ถูกหลายแบรนด์แก้ และ deploy ของแบรนด์ต้องไม่พังเพราะการแก้ของแบรนด์อื่น · ทุกไฟล์มีหัว `SHARED — EYWA web-kit` ชี้กลับต้นฉบับและต้นทาง deezy
+3. **ค่าของแบรนด์แยกไฟล์:** `src/lib/decor/decor.config.ts` (ตารางเทศกาล + สีหิมะ) · sync สร้างจาก example เมื่อยังไม่มี และไม่เขียนทับ
+4. **ตรวจ drift ใน CI แบบเตือนเท่านั้น** (`sync.mjs --check` → `::warning::`) · แบรนด์อัปเดตเมื่อพร้อม
+5. **กฎ CWV:** หน้าเว็บมีแค่ div + bootstrap inline ที่ไม่มี import · runtime inject หลัง `load` + 4 วิ · ห้ามเพิ่ม import ใน bootstrap · วัดผลบนหน้าที่มี decor เปิด vs ปิด หน้าเดียวกัน
+6. `web-kit/` คือที่เก็บโค้ดหน้าเว็บกลางชุดถัดไปด้วย (กติกาเดียวกัน: ต้นฉบับ + sync + check)
+
+**Rationale:** สำเนาที่ล็อกไว้ + ตัวตรวจ drift ให้ทั้ง "ต้นฉบับเดียว" และ "deploy ไม่ขึ้นกับคนอื่น" · import ตรงจาก protocol (ทางเลือก A) ถูกปฏิเสธเพราะทุก push ของ protocol จะเปลี่ยนหน้าเว็บจริงของทุกแบรนด์โดยไม่มีใครรีวิว.
+
+**Consequences:**
+- deezy ย้ายไปใช้สำเนาจาก web-kit แล้ว (`web/src/lib/decor/`, `npm run decor:sync|decor:check`, CI step เตือน)
+- smile-scape มีสำเนาเก่า (`web/src/lib/decor*.ts`) → ย้ายมาใช้ web-kit เมื่อแตะครั้งถัดไป
+- ภาพ sprite เลื่อนซานต้ามาจาก Lottie ที่ operator ของ deezy ส่งมา — ตรวจสิทธิ์การใช้ก่อนใช้กับแบรนด์อื่น
+
+---
+
 ### [DR-087] — Lì'fya: ระบบแปลหน้าเว็บของทุกแบรนด์ — หนึ่งแถวหนึ่งภาษา · transcreate · ตรวจสองชั้น · glossary ต่อแบรนด์ (2026-11-26)
 
 **Status:** **Accepted** (2026-11-26) · Scope: **UNIVERSAL** · แทน **DR-009 Tier 2** ส่วน `seo_website_page_master` · ข้อมูลในตารางแชร์ปรับแล้ว 2026-11-17 (`migrations/2026-11-17_translation_status_vocab.sql`) · ต่อยอด Bible **Part 28**, DR-048 (keyword-less pages), DR-076 (one intent = one URL), DR-083 (Person `@id` เดียวข้ามภาษา)
