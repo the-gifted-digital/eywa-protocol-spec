@@ -1,7 +1,7 @@
 # 🌳 Kelutral — ทะเบียนระบบทางการของ EYWA Protocol
 
 > **Kelutral** (Na'vi: *Hometree* — บ้านของเผ่า) · ทุกระบบที่แบรนด์ใช้ได้ อยู่บ้านหลังนี้
-> **Last Updated:** 2026-11-26 · **Registry version:** 1.0
+> **Last Updated:** 2026-12-08 · **Registry version:** 1.0
 > **คู่กัน:** [`TREE_OF_VOICES.md`](TREE_OF_VOICES.md) — กระดานบทเรียน การตัดสินใจ และการเปลี่ยนแปลง (อะไรเปลี่ยน · ทำไม). หน้านี้ตอบ **มีระบบอะไร · ใช้อย่างไร · ต่อกันอย่างไร**
 
 ---
@@ -197,7 +197,7 @@ flowchart LR
 | K-10 | **Clarity daily pull worker** | ดึง Clarity export ลง `seo_clarity_daily` | `eywa-vitalsleep-wellness/tools/clarity/worker.js` | ไม่มีใน protocol · ตาราง `seo_clarity_daily` ต้องลง Schema ด้วย |
 | K-11 | **GSC pulls** | backfill/weekly position/inspect | `eywa-vth-biodent/web/scripts/gsc-*.mjs`, `eywa-tc-smile/scripts/gsc_*.mjs`, `eywa-vitalsleep-wellness/tools/gsc/` | 3 สำเนา · ตรวจทับกับ Kameie ก่อน |
 | K-12 | **Claims register (YMYL)** | ทะเบียนคำกล่าวอ้าง + กฎ consent ก่อน/หลัง & รีวิว | `eywa-estique-clinic/docs/regulatory/claims-register.md` | แบรนด์ความงาม/การแพทย์ทุกตัวต้องมี · ต่อกับ eywa-tools Guard |
-| K-13 | **EmDash platform plan** | Astro + EmDash บน Cloudflare · git-first content | `eywa-mousai-wellness/docs/platform-plan-emdash.md` | 4 แบรนด์อ้างถึง แต่ Bootstrap Step 1.2 มีแค่ WP/Astro |
+| K-13 | **EmDash platform plan** | Astro + EmDash บน Cloudflare · git-first content · **ใช้งานจริงแล้วที่ smile-scape (2026-12-03):** hybrid (หน้าเดิม prerender + template SSR จาก D1) · admin บน `preview.` | `eywa-mousai-wellness/docs/platform-plan-emdash.md` · ของจริง: `eywa-smile-scape/docs/EMDASH-TEMPLATES.md` | 4 แบรนด์อ้างถึง แต่ Bootstrap Step 1.2 มีแค่ WP/Astro · บทเรียนติดตั้ง: Tree of Voices S-31..S-34 |
 | K-14 | **Stemcell protocol-feedback PF-1..PF-9** | คิวข้อเสนอจากแบรนด์ authority-hub (paired-isolated sites, YMYL case rules, negative scope, citation anti-padding) | `eywa-stemcell-web/docs/protocol-feedback.md` | เป็นคิวส่งขึ้นที่เขียนไว้แล้ว มีแค่ PF-2 ที่ขึ้นมา |
 | K-15 | **Deezy staged protocol drafts** | ร่าง DR หลายฉบับ + broadcast 3 ฉบับที่ไม่เคยขึ้น | `eywa-deezy/docs/proposed-protocol-changes/` · `eywa-deezy/docs/BROADCAST-*` | **เลข DR ชนกับ protocol** (042–045, 057, 038) — ต้องจัดเลขใหม่ตอน promote |
 | K-16 | **Nobel WP implementation notes** | hierarchical pages · i18n path-prefix ด้วย mu-plugin ตัวเดียว · 3 CPT ไม่ใช่ 11 · JSON-LD ผ่าน ACF | `eywa-nobel-clinic/docs/wordpress-implementation-notes.md` | บทเรียนสำหรับ WP Bootstrap ทาง A |
@@ -205,8 +205,12 @@ flowchart LR
 | K-18 | **Person gates script** | เกตของ DR-083 | `eywa-dr-amornpong/web/scripts/person-gates.mjs` | SOP มีแล้ว ตัวบังคับยังไม่มีกลาง |
 | K-19 | **CRM lead intake + outbox** | adapter มี SHA-256 test · LeadOutbox DO · "no lead travels two ways" | `eywa-smile-scape/web/src/lib/go-crm-intake-adapter.mjs` | ทุกแบรนด์ที่ส่ง lead เข้า CRM |
 | K-20 | **PDPA erase-hold** | กันลบข้อมูลที่อยู่ระหว่าง hold | `brands/mousai-crm/src/lib/eraseHold.js` + `scripts/check-erase-hold.mjs` | แบบแผนสำหรับ CRM คลินิก (นอก SEO) |
+| K-23 | **Glass panel + DoctorProfile section** | `.glass` = glassmorphism ใช้กับอะไรก็ได้ที่วางบนรูป/พื้นสี (blur + saturate · ขอบสว่าง · fallback ทึบเมื่อ browser ไม่รองรับ blur) ปรับผ่าน `--glass-*` · `<DoctorProfile>` = section Medical Director: รูป cut-out บนแผงมุมโค้ง (`--curve-corner`) + ป้ายชื่อกระจก + eyebrow/ชื่อ/bio slot + แถว credential 4 ช่อง + actions slot · ปรับแบรนด์ผ่าน `--doctor-accent` `--doctor-panel-from/to` `--doctor-plate-ink` | `eywa-vertex-clinic/web/src/styles/components.css` (`.glass` ท้ายไฟล์) · `eywa-vertex-clinic/web/src/components/DoctorProfile.astro` · ตัวอย่าง `/styleguide#Glass` | ทพ.ดร. อมรพงษ์ เป็น medical director ทั้ง 8 แบรนด์ (TV-038) → ทุกแบรนด์ต้องมี section นี้ · copy แล้วเปลี่ยนแค่ token · แบรนด์ปลายทางต้องมี `--curve-corner`, `.cluster`, `.btn` · วุฒิในตัวอย่างยังรอแพทย์ยืนยัน |
+| ~~K-25~~ | ~~**Seasonal Decor layer**~~ | ✅ **ขึ้นบ้านแล้ว 2026-12-04** → การ์ด ❄️ Decor (§2) · DR-089 · TV-040 · ต้นฉบับ `web-kit/decor/` | ต้นทาง `eywa-deezy` (`515193eb`, `70ba1343`) | — |
+| K-26 | **Ayrel on EmDash (adapter)** | EmDash plugin `eywa-ayrel`: upload page with consent questions → WebP master in R2 (public / gated) + registry RPC `ayrel_register_media` + D1 mirror · EmDash Library upload refused (`media:beforeUpload`, needs capability `media:write` + `errorPolicy: 'abort'`) · field widget picker with focal point · `/img/<w>/<ar>/<fx>,<fy>/<p\|g>/<key>` crops via Images binding · og cards rendered in the Worker (D1 queue `ayrel_og_cards`, minute cron, Browser Rendering, `og/<hash>.jpg`) · Home text as a text-only EmDash collection laid over git YAML · LIVE smile-scape 2026-12-05 (v81da1a45) | `eywa-smile-scape/web/src/ayrel/` · `web/worker/ayrel-img.ts` · `web/src/lib/home-text.ts` · guide `docs/AYREL-EDITOR-GUIDE.md` | the Ayrel P4 path for every EmDash brand (clinic runs images + share cards with EmDash + Cloudflare only); lift `src/ayrel/` to `web-kit/ayrel-emdash/` + DR |
 
 **Platform repos ที่เกี่ยวข้อง (ไม่ใช่ระบบ protocol แต่ต่อกัน):**
+| K-24 | **EmDash template collections + host router** | 20 template (T1–T19 + T6a) เป็น collection ของ EmDash จาก Zod schema เดียว (`fieldPlan` → seed + reader) · demo draft ต่อ template · `hostRedirect` แบ่ง apex / www / go. / preview. ตามหน้าที่ + `staticFirst` ให้ไฟล์ build ชนะ route ของ EmDash | `eywa-smile-scape/web/src/lib/emdash-fields.ts` · `web/scripts/emdash/` · `web/worker/hosts.ts` · `web/src/worker.ts` · SS-DR-019 | แบรนด์ Astro ที่ใช้ template ชุด EYWA แล้วจะย้ายเข้า EmDash · router ใช้ได้กับทุกแบรนด์ที่แยก LP โฆษณาไว้ subdomain |
 - `eywa-kameie` — ตัว console ของ Kameie
 - `eywa-connect-app` — omnichannel CRM (LINE/FB/IG/WA, 3CX, นัดหมาย) · มี call-intelligence blueprint ที่ใช้คู่กับ Tsaheylu
 - `eywa-tools` — EYWA Checkup → Guard (ad-copy compliance SaaS) · ยังเป็นแค่ดีไซน์ · กฎ "ไม่พูดว่าคลินิกผิดกฎหมาย · ทุก flag ต้องมีแหล่ง" ควรใช้ร่วมกับ K-12
