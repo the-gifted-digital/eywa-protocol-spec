@@ -362,6 +362,10 @@
 | จะย้ายโดเมนหลักจาก WordPress มา Worker · LP ผูก CRM กับ subdomain | 🌱 S-34 · 🌱 S-09 |
 | เมลจากโดเมนคลินิกเข้า spam / จะยกเลิก hosting เก่า | 🌱 S-35 |
 | จะสร้าง DR ใหม่ ไม่แน่ใจเลข | Kelutral §6 ข้อ 5 · TV-032 |
+| ปุ่มจองกดแล้วไม่ไปไหน / hreflang ชี้ 404 / schema อ้าง `@id` ที่ไม่มี | 🌱 S-43 |
+| จะตรวจ template ทั้งชุดก่อนเปิดใช้ | 🌱 S-42 |
+| footer ขึ้น © 1970 · หน้า CMS ไม่อยู่ใน sitemap · `astro check` หน่วยความจำเต็ม | 🌱 S-44 |
+| block จากหน้า Home แน่นหรือล้นเมื่ออยู่ในบทความ | 🌱 S-45 |
 
 ---
 
@@ -422,3 +426,7 @@
 | S-39 | **EmDash hook ที่ต้อง "กั้น" ต้องตั้ง `errorPolicy: 'abort'`** (และ capability ของ hook นั้น เช่น `media:write` สำหรับ `media:beforeUpload`) · ไม่งั้น throw แค่ลง log แล้ว upload ผ่านต่อ | smile-scape | `brands/eywa-smile-scape/web/src/ayrel/plugin.ts` |
 | S-40 | **Browser Rendering ใน Worker: เรนเดอร์ทีละใบผ่านคิว** · เปิด 2 session ติดกันได้ error 1101 → คิว D1 + cron ทุกนาที claim แบบ atomic (`UPDATE … RETURNING`) + backoff · `import('@cloudflare/puppeteer')` แบบ dynamic ใน cron เท่านั้น (ไม่งั้น ~750 KB ติดทุกหน้า) | smile-scape | `brands/eywa-smile-scape/web/src/ayrel/og.ts` |
 | S-41 | **ให้ลูกค้าแก้ข้อความหน้า static ใน CMS: ทำ schema เฉพาะข้อความจาก schema เดิม แล้ววางทับ YAML** · รูป/ลิงก์/ไอคอนอยู่ใน git · list ที่จำนวนแถวไม่ตรง YAML ต้องทิ้งทั้ง list (ไม่งั้นข้อความไปผูกลิงก์/เบอร์ของแถวอื่น) · ผลรวมต้องผ่าน schema เดิม ไม่ผ่านใช้ YAML | smile-scape | `brands/eywa-smile-scape/web/src/lib/home-text.ts` |
+| S-42 | **ตรวจ template ต้องมี 4 ชั้น และชั้นแรกต้องขวาง deploy** · (1) audit HTML + JSON-LD หลัง build (`postbuild`, error = build พัง) · (2) audit ตัวเดียวกันกับหน้า CMS ที่ publish ใน DB ทดสอบในเครื่อง · (3) axe + overflow ในเบราว์เซอร์จริง ทุกภาษา มือถือ/เดสก์ท็อป · (4) ดูภาพเต็มหน้าด้วยตา · smile-scape 20 template × 3 ภาษา: 1,799 error → 0 · ชั้น 4 เจอของที่เครื่องมือไม่เห็น: หัวตารางเทียบเลื่อนไปหนึ่งช่อง, เงา drawer ที่ปิดอยู่รั่วขอบจอมือถือ, list ไม่มีจุดนำ · กฎ h1 เดียว (TV-014) มีมานานแต่ไม่มีเกตใน repo จึงยังผิดอยู่ | smile-scape | `brands/eywa-smile-scape/docs/TEMPLATE-QA.md` · `web/scripts/audit/` |
+| S-43 | **ของที่มีอยู่แค่บางหน้า: anchor, `@id`, ภาษา, เมนู** · `#booking` มีแค่หน้า Home → ปุ่มจองทุก template กดแล้วไม่ไปไหน ต้องใช้ `/<locale>/#booking` และแก้ href ที่ editor พิมพ์ด้วย · `#organization` / `#website` ถูกอ้างทุกหน้าแต่ไม่เคยถูกประกาศ → ใส่ site graph ใน layout กลาง · hreflang + ปุ่มภาษาแสดงเฉพาะภาษาที่ publish (จับคู่ด้วย `translationGroup`) · ลิงก์โปรไฟล์แพทย์และ `Person.url` ใส่เมื่อหน้านั้น publish แล้วเท่านั้น · เมนูตัวอย่างห้ามขึ้น live | smile-scape | `brands/eywa-smile-scape/docs/TEMPLATE-QA.md` |
+| S-44 | **EmDash + Astro บน Workers: sitemap และกับดักเล็ก** · `@astrojs/sitemap` ไม่เห็นหน้า SSR → route `/sitemap-cms.xml` + บรรทัดใน robots · หน้า admin ที่ EmDash prerender (`/_emdash/...`) หลุดเข้า sitemap ต้อง filter · `new Date()` ระดับ module บน Workers = 1970 (footer ขึ้น © 1970) · class Tailwind ที่มี quote escape (`before:content-['✓']` ใน string) ไม่ออก CSS · ไฟล์ JS ย่อแล้วใน `public/` ทำ `astro check` หน่วยความจำเต็ม และ swap กินดิสก์จนเต็ม | smile-scape | `brands/eywa-smile-scape/docs/TEMPLATE-QA.md` · `web/src/pages/sitemap-cms.xml.ts` |
+| S-45 | **block ที่ทำมาให้หน้า Home พังเมื่ออยู่ในคอลัมน์อ่าน** · breakpoint วัดจอ ไม่ได้วัดช่อง → 5 คอลัมน์อัดในช่อง 700px · ใช้ container query กับ block ร่วม และให้ section เต็มจอกลายเป็นการ์ดเมื่ออยู่ใน `data-embed` · LocalBusiness/Dentist ต้องมี address → องค์กรแม่ใช้ `MedicalOrganization` สาขาเป็น `Dentist` · เครื่องมือที่คลินิกใช้ = `MedicalDevice` ไม่ใช่ `Product` (Google นับ Product ที่ไม่มี offers เป็น error) | smile-scape | `brands/eywa-smile-scape/docs/TEMPLATE-QA.md` |
