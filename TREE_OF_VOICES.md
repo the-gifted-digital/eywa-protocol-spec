@@ -37,6 +37,19 @@
 
 ## §1 เรื่องใหม่ → เก่า
 
+### TV-041 · 2026-12-14 · 🔧 Vitality ลง entity + cluster ชุดใหญ่ · 16 entity ย้าย cluster · หน้า vth/tc-smile 21 หน้าย้ายตาม · แบรนด์ multi_center แรก
+- **จาก:** vitality-hospital · **ถึง:** vth-biodent, tc-smile และทุกแบรนด์ที่ใช้ entity เรื่องนอน / หายใจ / ปวดใบหน้า / ลดน้ำหนัก · **อ้างอิง:** DR-042 · DR-047 · DR-032 · vh `content-plan/entity-mapping/` (migration + README)
+- **ทำไม:** vh เตรียมลง page master 946 หน้า (8 ศูนย์) · entity กลางหลายตัวอยู่ใน cluster ที่กว้างเกิน (`snoring`, `insomnia`, `mad` อยู่ใน `sleep-apnea-airway` · `polysomnography`, `home-sleep-test` อยู่ใน `precision-diagnostics`) · ถ้าไม่ย้าย หน้าของ vh ทุกหน้าต้องเขียน reconciliation note แทน
+- **เปลี่ยนอะไร (applied 2026-12-14, ทรานแซกชันเดียว, backup `archive._vh_entity_backup_20261214_*`):**
+  - cluster ใหม่ 8 ตัว `'*'`: `body-contouring` `brain-mental-health` `insomnia` `metabolic-health` `musculoskeletal-pain` `pelvic-sexual-health` `sleep-disorders` `trigeminal-neuralgia` · ขยาย 4 cluster ที่เคยเป็นของ vitalsleep-clinic เป็น `'*'`: `sleep-quality` `sleep-testing` `snoring-treatment` `weight-management`
+  - entity ใหม่ 119 ตัว + edge 50 เส้น (ค้น slug/ชื่อ/alias ก่อนทุกตัว · พบ `xerostomia` ของเดิม → ใช้ซ้ำ) · `load_source = 'eywa-vitality-hospital:content-plan/entity-mapping 2026-12-14'`
+  - ย้าย cluster 16 entity (pointer + `topic_cluster_name` + หน้าที่อยู่ cluster เดิม ตาม DR-047): `insomnia` `sleep-hygiene` → `insomnia` · `snoring` `mad` `nightlase` `nightlase-snoring` `cpap-alternatives` → `snoring-treatment` · `home-sleep-test` `polysomnography` `sleep-study` → `sleep-testing` · `unrefreshing-sleep` → `sleep-quality` · `mouth-breathing` `nasal-obstruction` → `breathing-nasal` · `trigeminal-neuralgia` → `trigeminal-neuralgia` · `bruxism-emg` → `bruxism-clenching` · `hrv-assessment` → `longevity-wellness`
+  - หน้าแบรนด์อื่นที่ `cluster_id` เปลี่ยน: vth-biodent 20 หน้า · tc-smile 1 หน้า (`home-sleep-test`) · หน้า vth ที่อยู่ `osa` อยู่แล้วไม่ถูกแตะ · คีย์เวิร์ดไม่เปลี่ยน (ผูกที่ entity ไม่ใช่ cluster)
+  - `brands.vitality-hospital.brand_structure = 'multi_center'` (แบรนด์แรก) + `seo_brand_centers` 8 แถว (`sleep` `breathing` `facial-pain` `trigeminal` `weight-loss` active · `wellness` `intimacy` `brain` planning)
+- **🩹 พบระหว่างทาง (ยังไม่แก้ รอ operator):** `fn_validate_page_center_slug` หา brand ด้วย `brands.id = NEW.brand_id` แต่ `brands.id` เป็น uuid และ `page_master.brand_id` เก็บ slug (text) → หน้าแรกที่ใส่ `center_slug` จะ error ทันที · ไม่เคยถูกเรียกเพราะยังไม่มีแบรนด์ multi_center · ทางแก้: เทียบ `brands.brand_slug = NEW.brand_id`
+- **ได้อะไร:** entity เรื่องนอน/ปวด/ลดน้ำหนักมีบ้านที่ชัด ทุกแบรนด์ใช้ร่วมได้ · หน้าของ vh กับ vth ที่พูดเรื่องเดียวกันอยู่ cluster เดียวกัน · edge ผูก entity ละเอียดเข้ากับตัวแม่ (ไม่มีแถวลอย)
+- **แบรนด์ต้องทำ:** vth-biodent / tc-smile → ถ้า build หรือรายงานอ่าน `cluster_id` จาก page master: deploy รอบถัดไปจะส่งค่าใหม่ (GA4 นับเป็นแถวใหม่ตั้งแต่วันนั้น) — จดวันไว้ในรายงาน · ทุกแบรนด์ → ก่อนสร้าง entity เรื่องนอน / หายใจ / ปวดกล้ามเนื้อ / อุ้งเชิงกราน / ลดน้ำหนักใหม่ ค้น `load_source` ข้างบนก่อน (DR-042) · แบรนด์อื่นไม่ต้องทำ
+
 ### TV-040 · 2026-12-04 · 🆕 Decor — overlay ตามเทศกาล เป็น web-kit กลางตัวแรก
 - **จาก:** deezy · **ถึง:** แบรนด์ Astro · **อ้างอิง:** DR-089 · `web-kit/decor/README.md` · Kelutral ❄️ Decor
 - **ทำไม:** หิมะ + เลื่อนซานต้าของ deezy ทำให้เว็บมีบรรยากาศเทศกาลโดยไม่เสียความเร็ว แต่โค้ดอยู่ใน repo แบรนด์ และ smile-scape มีสำเนาเก่าอีกชุด
@@ -299,6 +312,7 @@
 
 | เรื่อง | vth | dz | ss | vtx | tfh | vh | esq | msw | clr | tc | vs | amn | ply | rlx | bnt | trin |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TV-041 vh entity load · 16 entity ย้าย cluster | 👀 | · | · | · | · | ✅ต้นทาง | · | · | · | 👀 | · | · | · | · | · | · |
 | TV-040 Decor web-kit (opt-in) | 👀 | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-039 Live ต้องมี review approved | ✅ต้นทาง | · | 👀 | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | TV-038 scope ทั้งแบรนด์ `'*'` | ✅ต้นทาง | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -367,6 +381,7 @@
 | footer ขึ้น © 1970 · หน้า CMS ไม่อยู่ใน sitemap · `astro check` หน่วยความจำเต็ม | 🌱 S-44 |
 | block จากหน้า Home แน่นหรือล้นเมื่ออยู่ในบทความ | 🌱 S-45 |
 | ภาพ AI กายวิภาคกลับด้าน · การ์ด og บน CDN ค้าง 404 · insert ทะเบียนสื่อซ้ำหลัง worker restart | 🌱 S-47 |
+| ใส่ `center_slug` บนหน้าแล้ว error `operator does not exist: uuid = text` · cluster ของหน้า sleep ของ vth เปลี่ยนเอง | TV-041 |
 
 ---
 
