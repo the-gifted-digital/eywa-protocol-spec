@@ -109,10 +109,19 @@ const live = entities.filter((e) => (e.entity_lifecycle ?? '').trim().toLowerCas
 console.log(`entities ${entities.length} · merged skipped ${merged.length} · to consider ${live.length}` +
             ` · no lifecycle ${entities.filter((e) => !e.entity_lifecycle).length} (kept — absent is not merged)`);
 
-const { data: existing } = await db
-  .from('seo_entity_embeddings')
-  .select('entity_fp, source_text_hash, embedding_model');
-const known = new Map((existing ?? []).map((r) => [r.entity_fp, r]));
+// Paged too: past 1000 rows an unpaged read treats the rest as missing and re-embeds them (2026-12-19).
+const existing = [];
+for (let from = 0; ; from += 1000) {
+  const { data, error } = await db
+    .from('seo_entity_embeddings')
+    .select('entity_fp, source_text_hash, embedding_model')
+    .order('entity_fp')
+    .range(from, from + 999);
+  if (error) { console.error(error); process.exit(1); }
+  existing.push(...(data ?? []));
+  if (!data || data.length < 1000) break;
+}
+const known = new Map(existing.map((r) => [r.entity_fp, r]));
 
 const work = [];
 for (const e of live) {
