@@ -7854,7 +7854,8 @@ SEO ที่จริงจังต้องมี keyword intelligence เป
    key_features:
      - ai_overview_text (Generative SERP)
      - paa_ai_content_json (PAA + AI answers)
-     - ai_analysis_json (auto-generated competitive analysis)
+     - competitors_content_json (H2/H3 outline per competitor, for the writer brief)
+     # ai_analysis_json/_case/_date dropped 2026-12-21 (Schema v1.34): gap analysis is derived at write time, not stored
    sync: S only
    
 4. seo_x_voice_search

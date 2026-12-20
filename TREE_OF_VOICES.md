@@ -37,6 +37,13 @@
 
 ## §1 เรื่องใหม่ → เก่า
 
+### TV-041 · 2026-12-21 · 🔧 ตารางคีย์: กันจ่าย DFS/Claude ซ้ำด้วยคอลัมน์ประทับเวลา · ลบคอลัมน์ที่ไม่มีใครเขียน
+- **จาก:** smile-scape · **ถึง:** ทุกแบรนด์ (ตารางคีย์ใช้ร่วม) · **อ้างอิง:** Schema Overview v1.34 · Keyword Assignment SOP §6.2
+- **ทำไม:** 🩹 DFS Enricher ดึงคีย์ที่ DFS ไม่มีข้อมูลซ้ำทุก 30 นาที และ Analyzer (Claude) รันซ้อนกันได้ (รอบละ ~23 นาที ตั้งเวลา 17 นาที) → จ่ายซ้ำคีย์เดิม · คอลัมน์หลายตัวว่างทุกแบรนด์เพราะ flow ที่เขียนเลิกใช้ไปแล้ว
+- **เปลี่ยนอะไร:** `contextual_master` +`dfs_attempted_at` / `serp_attempted_at` / `analyzer_attempted_at`: query คิวของ Enricher / Spyder / Analyzer ประทับเวลาแถวที่หยิบในคำสั่งเดียวกัน และข้ามแถวที่ประทับไม่ถึง 1 วัน · Enricher รอ 7 วันก่อนลองคีย์ที่ได้ผลว่างอีกครั้ง · ลบ `serp_competitors`.`my_onpage_score` `serp_strategy_md` `ai_analysis_json/_case/_date` และ `monthly_market_snapshot`.`serp_features` (สร้าง `v_keyword_market_latest` + `v_seo_keyword_pool` ใหม่) · Enricher เติม `se_results_count` แล้ว (DFS ไม่คิดเงินเพิ่ม) · workflow SEO ที่ใช้ร่วมเปลี่ยนชื่อขึ้นต้น `EYWA-`
+- **ได้อะไร:** run ที่ล้มหรือรันซ้อนไม่จ่ายซ้ำ · schema ตรงกับข้อมูลจริง
+- **แบรนด์ต้องทำ:** ไม่ต้องทำ (เปลี่ยนที่ DB กลาง + n8n แล้ว) · มีสคริปต์หรือ flow ของแบรนด์ที่อ่านคอลัมน์ที่ลบ → ตัดออก (ใช้ `serp_features_list` แทน `serp_features`) · `ad_intent_score`, `ad_match_type_preferred`, `wpml_code`, `translation_group`, `borrowed_from_fp` ว่างโดยตั้งใจ ห้ามลบ
+
 ### TV-040 · 2026-12-04 · 🆕 Decor — overlay ตามเทศกาล เป็น web-kit กลางตัวแรก
 - **จาก:** deezy · **ถึง:** แบรนด์ Astro · **อ้างอิง:** DR-089 · `web-kit/decor/README.md` · Kelutral ❄️ Decor
 - **ทำไม:** หิมะ + เลื่อนซานต้าของ deezy ทำให้เว็บมีบรรยากาศเทศกาลโดยไม่เสียความเร็ว แต่โค้ดอยู่ใน repo แบรนด์ และ smile-scape มีสำเนาเก่าอีกชุด
@@ -343,6 +350,7 @@
 | ข้อห้ามทางคลินิกไม่ขึ้นหน้า หรือไม่ตรงกันระหว่างหน้า | TV-016 · TV-009 |
 | citation tier ไม่ตรงกัน / คะแนน authority เป็น 0 | TV-012 · TV-022 · TV-031 · TV-010 |
 | insert แถวลูก page_master fail | TV-008 |
+| error `column ... does not exist` (`serp_features`, `ai_analysis_*`, `my_onpage_score`, `serp_strategy_md`) · DFS/Claude ถูกเรียกซ้ำคีย์เดิม | TV-041 |
 | สคริปต์รายงานผ่าน แต่จำนวนหน้าไม่ตรงกับแบรนด์ | TV-003 (brand filter) |
 | ลิงก์ตายหลัง merge หน้า | TV-005 · TV-029 |
 | หน้าแปลล้าหลังต้นฉบับ / translation_status แปลก | TV-030 · TV-033 |

@@ -326,7 +326,7 @@ $$;
 |---|---|---|
 | 1 | Relevance tier | R1 > R2 > R3 |
 | 2 | Intent ตรง matrix ข้อ 5 | ตรงชนะ |
-| 3 | **SERP-type compatibility** — `serp_features` ของคีย์เข้ากับ page_type (เช่น หน้าบริการ vs SERP ที่มีแต่ video/forum = ไม่เข้า) | เข้ากันชนะ |
+| 3 | **SERP-type compatibility** — `serp_features_list` ของคีย์ (ตาราง `seo_x_ads_keyword_serp_competitors`; `serp_features` ใน snapshot ถูกลบ 2026-12-21)เข้ากับ page_type (เช่น หน้าบริการ vs SERP ที่มีแต่ video/forum = ไม่เข้า) | เข้ากันชนะ |
 | 4 | `volume_recent_12m` | สูงชนะ |
 | 5 | `keyword_difficulty` | ต่ำชนะ |
 | 6 | จำนวน token น้อยกว่า (head-ier) | สั้นชนะ |
