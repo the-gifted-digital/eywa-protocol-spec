@@ -26,7 +26,7 @@ EYWA™ Protocol is a comprehensive specification for building structured, multi
 - **Multilingual Support** — languages are per brand (`brand-config.json`); translation via **Lì'fya** (DR-087)
 - **Ontology Drift Prevention** — Entity Uniqueness Guard (EUG) algorithmically enforces vocabulary discipline at scale
 
-EYWA™ is a registered trademark of **The Gifted Digital Marketing Co., Ltd.** (Thailand)
+EYWA™ is a service mark of **Naphannop N** — filed for registration with the Department of Intellectual Property (DIP), Thailand
 
 ---
 
@@ -586,6 +586,6 @@ Website: [thegifteddigital.com](#)
 
 ## ⚖️ License
 
-This specification is proprietary. EYWA™ is a registered trademark of The Gifted Digital Marketing Co., Ltd. (Thailand, DIP, filed 2026-04-20, Class 35+42).
+This specification is proprietary. EYWA™ is a service mark of Naphannop N (filed for registration with DIP, Thailand, 2026-04-20, Class 35+42).
 
 Internal use within The Gifted Digital portfolio companies and licensed partners only.
