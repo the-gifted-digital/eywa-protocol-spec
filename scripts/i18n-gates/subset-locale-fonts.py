@@ -37,8 +37,8 @@ def stamp_version(css_path, out, dest):
     css = open(css_path, encoding='utf-8').read()
     new, n = re.subn(r"(url\('/fonts/%s)(?:\?v=[0-9a-f]+)?('\))" % re.escape(out),
                      r"\g<1>?v=%s\g<2>" % digest, css)
-    if n != 1:
-        sys.exit(f'expected exactly one url(/fonts/{out}) in {css_path}, found {n}')
+    if n < 1:  # one file may back several @font-face rules (vth: Arabic face reused for Latin on /my/)
+        sys.exit(f'expected at least one url(/fonts/{out}) in {css_path}, found none')
     if new != css:
         open(css_path, 'w', encoding='utf-8').write(new)
 
