@@ -3,9 +3,8 @@
 --
 -- Why: the Search Console API returns generative AI data since 2026-12-09 (scope = generativeAi), so
 -- rows are now daily (scripts/gsc-ai/load.mjs), and real data showed the first view was wrong:
---   * its denominator came from seo_gsc_query_daily, which has no anonymised queries. For
---     deezy-dental 2026-11-04..12-01 that is 2,018 clicks against 8,697 in Search Console, and
---     2,530 AI clicks — a "share" above 100%. The true share is 29.1%.
+--   * its denominator came from seo_gsc_query_daily, which has no anonymised queries. Its click
+--     total can be below the AI clicks alone, giving a "share" above 100%.
 --   * per single day almost no page reaches the 20 clicks share_reliable asks for.
 --
 --   seo_gsc_ai_performance  + overall_clicks / overall_impressions: ALL clicks of the same slice

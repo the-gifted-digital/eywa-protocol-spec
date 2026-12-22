@@ -54,8 +54,7 @@ EYWA วัดชั้น AI ได้สองจุดแล้ว:
 - สิทธิ์เหมือน `seo_gsc_query_daily`: RLS on ไม่มี policy → service_role เท่านั้น
 
 **View `v_gsc_ai_page_share`** (dr088b) — ต่อหน้า ในช่วง 28 วันล่าสุดที่โหลดของแบรนด์: AI clicks/impr/CTR เทียบยอดรวมของหน้า → `ai_click_share` · `share_reliable` = overall_clicks ≥ 20
-- **ห้ามใช้ `seo_gsc_query_daily` เป็นตัวหาร** — GSC ซ่อน query ที่คนค้นน้อย ยอดรวมจึงขาดมาก: deezy 4 พ.ย.–1 ธ.ค. มี 2,018 คลิกในตาราง แต่จริง 8,697 (และ AI อย่างเดียว 2,530)
-- ค่าจริง 4 พ.ย.–1 ธ.ค. 2026 (AI clicks ÷ Web clicks): deezy 29.1% · the-face-by-vertex 34.1% · vitalsleep-clinic 32.5% · estique 26.6% · tc-smile 33.5% · clearisma 41.3% · vth 17.1% (ฐานเล็ก)
+- **ห้ามใช้ `seo_gsc_query_daily` เป็นตัวหาร** — GSC ซ่อน query ที่คนค้นน้อย ยอดรวมจึงขาดมาก (คลิก AI อย่างเดียวยังมากกว่ายอดรวมของตารางนั้นได้) · ตัวเลขรายแบรนด์ดูใน DB เพราะ repo นี้เปิดสาธารณะ
 
 **การโหลด:** รายวันใน n8n flow `v9OtLWHtRlGrCfkl` (DR-076, 06:00 Asia/Bangkok) สาย `AI slices to load` → … → `Upsert seo_gsc_ai_performance` · ทุกแบรนด์ที่มี `gsc_property_url` · เริ่มซ้ำ 2 วันก่อนวันล่าสุดที่มี จึงเติมวันที่ขาดเอง และแบรนด์ใหม่โหลดย้อนถึง 2026-05-18 เอง · `scripts/gsc-ai/load.mjs` ใช้โหลดซ้ำด้วยมือ (service account ของ script ไม่มีสิทธิ์ใน alyss แต่บัญชี GSC ของ n8n มี)
 

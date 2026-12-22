@@ -50,7 +50,7 @@ export function parseArgs(argv, today = new Date().toISOString().slice(0, 10)) {
 // AI numbers next to the overall numbers of the same slice (AI is a subset of overall). Slices with
 // traffic but no AI impressions become rows with clicks = impressions = 0, so sums over days are right.
 // The overall side comes from the API and not from seo_gsc_query_daily: that table misses every
-// anonymised query (deezy-dental 2026-11-04..12-01: 2,018 clicks there, 8,697 in Search Console).
+// anonymised query, so its click total can be far below Search Console's.
 export function toRows(ai, overall, { brand, searchType, dimension }) {
   const loaded_at = new Date().toISOString();
   const byKey = new Map(overall.map((r) => [r.keys.join('\n'), { keys: r.keys, overall: r }]));
