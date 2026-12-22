@@ -1,7 +1,7 @@
 # 🌳 Kelutral — ทะเบียนระบบทางการของ EYWA Protocol
 
 > **Kelutral** (Na'vi: *Hometree* — บ้านของเผ่า) · ทุกระบบที่แบรนด์ใช้ได้ อยู่บ้านหลังนี้
-> **Last Updated:** 2026-12-08 · **Registry version:** 1.0
+> **Last Updated:** 2026-12-22 · **Registry version:** 1.0
 > **คู่กัน:** [`TREE_OF_VOICES.md`](TREE_OF_VOICES.md) — กระดานบทเรียน การตัดสินใจ และการเปลี่ยนแปลง (อะไรเปลี่ยน · ทำไม). หน้านี้ตอบ **มีระบบอะไร · ใช้อย่างไร · ต่อกันอย่างไร**
 
 ---
@@ -211,6 +211,7 @@ flowchart LR
 | K-24 | **EmDash template collections + host router** | 20 template (T1–T19 + T6a) เป็น collection ของ EmDash จาก Zod schema เดียว (`fieldPlan` → seed + reader) · demo draft ต่อ template · `hostRedirect` แบ่ง apex / www / go. / preview. ตามหน้าที่ + `staticFirst` ให้ไฟล์ build ชนะ route ของ EmDash | `eywa-smile-scape/web/src/lib/emdash-fields.ts` · `web/scripts/emdash/` · `web/worker/hosts.ts` · `web/src/worker.ts` · SS-DR-019 | แบรนด์ Astro ที่ใช้ template ชุด EYWA แล้วจะย้ายเข้า EmDash · router ใช้ได้กับทุกแบรนด์ที่แยก LP โฆษณาไว้ subdomain |
 | ~~K-25~~ | ~~**Seasonal Decor layer**~~ | ✅ **ขึ้นบ้านแล้ว 2026-12-04** → การ์ด ❄️ Decor (§2) · DR-089 · TV-040 · ต้นฉบับ `web-kit/decor/` | ต้นทาง `eywa-deezy` (`515193eb`, `70ba1343`) | — |
 | K-26 | **Ayrel on EmDash (adapter)** | EmDash plugin `eywa-ayrel`: upload page with consent questions → WebP master in R2 (public / gated) + registry RPC `ayrel_register_media` + D1 mirror · EmDash Library upload refused (`media:beforeUpload`, needs capability `media:write` + `errorPolicy: 'abort'`) · field widget picker with focal point · `/img/<w>/<ar>/<fx>,<fy>/<p\|g>/<key>` crops via Images binding · og cards rendered in the Worker (D1 queue `ayrel_og_cards`, minute cron, Browser Rendering, `og/<hash>.jpg`) · Home text as a text-only EmDash collection laid over git YAML · LIVE smile-scape 2026-12-05 (v81da1a45) | `eywa-smile-scape/web/src/ayrel/` · `web/worker/ayrel-img.ts` · `web/src/lib/home-text.ts` · guide `docs/AYREL-EDITOR-GUIDE.md` | the Ayrel P4 path for every EmDash brand (clinic runs images + share cards with EmDash + Cloudflare only); lift `src/ayrel/` to `web-kit/ayrel-emdash/` + DR |
+| K-27 | **Quick facts แบบล็อกคำถาม** | 4 การ์ดต่อหน้า คำถามอยู่ในโค้ดตาม template หน้าเก็บแค่คำตอบ + ย่อหน้า "Good to know" พับได้ · ด่าน publish และ build audit คุมจำนวนกับความยาว · มาแทน B02 (5 แถว + toggle รหัสแพทย์) · ทำเสร็จ 2026-12-22 ยังไม่ขึ้นเว็บ | `eywa-smile-scape/web/src/lib/quick-facts.ts` · `web/src/components/blocks/QuickFacts.astro` (branch `feat/quick-facts` ยังไม่ push) | ใช้ได้กับทุกแบรนด์ที่มี template Concern / Service / Technology · ขึ้นเว็บที่ smile-scape ก่อน แล้วเสนอแก้สเปก B02 เป็น DR · 🌱 S-70 |
 
 **Platform repos ที่เกี่ยวข้อง (ไม่ใช่ระบบ protocol แต่ต่อกัน):**
 - `eywa-kameie` — ตัว console ของ Kameie
