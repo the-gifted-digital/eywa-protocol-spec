@@ -1,7 +1,7 @@
 # 🌿 Tree of Voices — กระดานบทเรียน การตัดสินใจ และการเปลี่ยนแปลงของ EYWA Protocol
 
 > **Utral Aymokriyä** (Na'vi: *Tree of Voices* — ต้นไม้ที่ได้ยินเสียงบรรพบุรุษ) · ทุกบทเรียนที่แบรนด์หนึ่งเจอ แบรนด์อื่นต้องได้ยิน
-> **Last Updated:** 2026-12-23 · **Board version:** 1.0
+> **Last Updated:** 2026-12-25 · **Board version:** 1.0
 > **คู่กัน:** [`KELUTRAL.md`](KELUTRAL.md) — ทะเบียนระบบ (มีอะไร · ใช้อย่างไร). หน้านี้ตอบ **อะไรเปลี่ยน · ทำไม · แก้อย่างไร · แบรนด์ต้องทำอะไร**. รายละเอียดเต็มอยู่ใน DR / BROADCAST / SOP ที่แต่ละเรื่องชี้
 
 ---
@@ -36,6 +36,13 @@
 ---
 
 ## §1 เรื่องใหม่ → เก่า
+
+### TV-044 · 2026-12-25 · 🩹 ผลก่อน/หลังแก้หน้า และ conversion ต่อคำค้น ใช้คลิกจริงจาก Google แล้ว
+- **จาก:** protocol · **ถึง:** ทุกแบรนด์ที่อ่าน `v_page_change_impact` หรือ `v_tsa_keyword_conversion` · **อ้างอิง:** DR-078 · DR-076 · TV-043 · migration `2026-12-25_w12_05_real_google_clicks.sql`
+- **ทำไม:** คลิกรวมต่ำกว่าจริงมาก และบางหน้าแนวโน้มกลับทิศ → `seo_gsc_query_daily` ไม่มีคำค้นที่ Google ซ่อน (คนค้นน้อย) view ที่บวกคลิกจากตารางนี้จึงผิด และยก conversion ของคำที่ซ่อนไปให้คำที่มองเห็น
+- **เปลี่ยนอะไร / แก้อย่างไร:** คลิก · impression · CTR มาจาก `seo_gsc_ai_performance.overall_*` · อันดับยังมาจาก `seo_gsc_query_daily` · conversion ต่อคำค้นหารด้วยคลิกทั้งหมดของหน้า · เพิ่ม 2 คอลัมน์ท้าย `v_tsa_keyword_conversion`: `page_google_clicks_28d`, `page_hidden_query_conversions_28d` (ระดับหน้า ห้ามรวมข้ามคำค้น)
+- **ได้อะไร:** ตัดสินได้ถูกขึ้นว่าแก้หน้าแล้วดีขึ้นหรือแย่ลง · เห็นว่า conversion มาจากคำที่มองไม่เห็นเท่าไร
+- **แบรนด์ต้องทำ:** ไม่ต้องแก้โค้ด (เปลี่ยนที่ DB กลางแล้ว) · conversion ต่อคำค้น**ลดลงเพราะวิธีนับเปลี่ยน ไม่ใช่ผลงานตก** อย่าเทียบกับรายงานก่อน 2026-12-25 · รายงานที่บวกคลิกจาก `seo_gsc_query_daily` เอง → เปลี่ยนไปใช้ `overall_clicks` (`dimension='total'` ระดับแบรนด์, `'page'` ระดับหน้า) · หน้าจอ Kameie ส่วนที่เหลือกำลังแก้แยก
 
 ### TV-043 · 2026-12-23 · 🔧 วัดคลิกจาก AI ของ Google ได้แล้ว (AI Overviews + AI Mode) · เข้า DB ทุกวัน ทุกแบรนด์
 - **จาก:** protocol · **ถึง:** ทุกแบรนด์ที่มี `brands.gsc_property_url` · **อ้างอิง:** ร่าง DR-088 `proposals/2026-11-30-ai-answer-probing.md` §3.0 · migrations `2026-12-04_dr088_*`, `2026-12-23_dr088b_*` · `scripts/gsc-ai/load.mjs`
@@ -361,6 +368,7 @@
 | คีย์เดียวโผล่หลายหน้า / เกตฟ้องคีย์ชน | TV-021 · TV-011 · TV-026 |
 | คีย์ impression น้อยแต่ conversion สูงผิดปกติ | TV-021 |
 | อยากรู้คลิกจาก AI Overviews / AI Mode · ยอดคลิกรวมจาก `seo_gsc_query_daily` ต่ำกว่า Search Console | TV-043 |
+| conversion ต่อคำค้นลดลงเอง หรือผลก่อน/หลังแก้หน้าเปลี่ยนไป ตั้งแต่ 2026-12-25 | TV-044 |
 | traffic จาก ChatGPT/AI ถูกนับเป็น other | TV-017 · TV-018 |
 | h1 สองตัว / CTA attribution เพี้ยน | TV-014 |
 | entity ซ้ำ / ชื่อ entity ในคีย์ไม่ตรง | TV-001 · TV-024 · TV-025 |
